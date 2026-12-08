@@ -473,7 +473,7 @@ function exB(o){
   <p><button class="btn ghost" onclick="window.__back&&window.__back()">← 回到日程表</button></p>`;
 }
 const CAM={hipSide:{t:[-110,860,0],o:[-1700,150,500]},hipBack:{t:[-110,780,-20],o:[-1900,250,-2100]},calfBack:{t:[-90,330,20],o:[-1900,200,-1300]},
-  leg:{t:[-60,520,40],o:[-2500,300,1400]},front:{t:[0,620,60],o:[-300,80,3000]},tfl:{t:[-110,740,70],o:[-1150,120,300]},legBack:{t:[-60,520,0],o:[-1600,300,-2600]}};
+  leg:{t:[-60,520,40],o:[-2500,300,1400]},front:{t:[0,620,60],o:[-300,80,3000]},tfl:{t:[-110,740,70],o:[-1150,120,300]},legBack:{t:[-60,520,0],o:[-1600,300,-2600]},side:{t:[-60,480,60],o:[-2700,250,900]}};
 const SL=[
  {id:'clam',k:'臀中肌',t:'蚌式开合',cam:CAM.hipSide,skin:.15,muscles:'normal',focus:['gmed','gmin'],hl:{gmed:'a',gmin:'a'},glow:0,
   heat:{glute:.95,quad:.4,calf:.4,itb:0},
@@ -519,7 +519,7 @@ const SL=[
    feel:'支撑侧臀部。',
    dose:'第 1 周 12×3（每侧）→ 之后 15×3，可在髋上放哑铃'})},
 
- {id:'band',k:'臀中肌',t:'弹力带侧向走',cam:CAM.front,skin:.2,muscles:'normal',focus:['gmed','gmin'],hl:{gmed:'a'},glow:0,pose:{kR:15,kL:15,hR:12,hL:12},
+ {id:'band',k:'臀中肌',t:'弹力带侧向走',cam:CAM.front,skin:.2,muscles:'normal',focus:['gmed','gmin'],hl:{gmed:'a'},glow:0,pose:{kR:15,kL:15,hR:12,hL:12},plant:8,
   heat:{glute:.95,quad:.6,calf:.4},
   labels:[['gmed','臀中肌：一直在撑','act',-170,-30],['kneeIn','膝盖不往里扣','hot',-160,30]],
   body:exB({target:'<b>臀中肌</b>，站立位的骨盆和膝盖控制',
@@ -530,7 +530,7 @@ const SL=[
    feel:'两侧臀部外上方都会热。',
    dose:'每次力量课热身 12–15 步×3 来回，带子逐周加粗'})},
 
- {id:'sls',k:'平衡',t:'单脚站',cam:CAM.front,skin:.2,muscles:'normal',focus:['gmed','fl'],hl:{gmed:'a',fl:'a'},glow:0,pose:{hL:35,kL:70,kR:8},
+ {id:'sls',k:'平衡',t:'单脚站',cam:CAM.side,skin:.2,muscles:'normal',focus:['gmed','fl'],hl:{gmed:'a',fl:'a'},glow:0,pose:{hL:35,kL:70,kR:8,hR:4},plant:3,
   heat:{glute:.85,quad:.5,calf:.8},
   labels:[['gmed','右臀中肌：拉平骨盆','act',-170,-30],['calf','小腿和踝：一直在微调','act',-170,20]],
   body:exB({target:'<b>臀中肌</b> + <b>小腿和踝</b>的稳定，本体感觉',
@@ -553,7 +553,7 @@ const SL=[
    dose:'第 1 周前几天（小腿还酸）双脚普通提踵 15×3 → 周末起双起单落 12×3 → 第 2 周单腿离心 12×3 → 第 3–4 周手拿哑铃单腿 12×4。左侧单独多加一组',
    stop:'跟腱或小腿出现刺痛（不是酸），或左小腿肿、热。'})},
 
- {id:'bentcalf',k:'小腿',t:'屈膝提踵',cam:CAM.calfBack,skin:.15,muscles:'normal',focus:['sol'],hl:{sol:'a'},glow:0,pose:{kR:25,kL:25,hR:10,hL:10},
+ {id:'bentcalf',k:'小腿',t:'屈膝提踵',cam:CAM.calfBack,skin:.15,muscles:'normal',focus:['sol'],hl:{sol:'a'},glow:0,pose:{kR:25,kL:25,hR:10,hL:10},plant:15,
   heat:{calf:1,glute:.4,quad:.6},
   labels:[['sol','比目鱼肌：屈膝时的主力','act',-180,-10]],
   body:exB({target:'<b>比目鱼肌</b>（小腿深层）',
@@ -563,7 +563,7 @@ const SL=[
    feel:'小腿肚下半部、靠近跟腱上方。',
    dose:'第 1 周 15×3 → 第 2 周起抱哑铃或单腿 15×3'})},
 
- {id:'rdl',k:'臀大肌',t:'单腿硬拉（扶墙入门版）',cam:CAM.hipBack,skin:.15,muscles:'normal',focus:['gmax','bfl','st','sm','gmed'],hl:{gmax:'a',bfl:'a',st:'a',sm:'a'},glow:0,pose:{kR:15,hR:[10,45],hL:[0,-20],kL:5},poseT:4,
+ {id:'rdl',k:'臀大肌',t:'单腿硬拉（扶墙入门版）',cam:CAM.side,skin:.15,muscles:'normal',focus:['gmax','bfl','st','sm','gmed'],hl:{gmax:'a',bfl:'a',st:'a',sm:'a'},glow:0,pose:{kR:15,hR:[8,80],hL:[0,-5],kL:5},plant:5,poseT:4.5,
   heat:{glute:.95,ham:.95,quad:.3,calf:.6},
   labels:[['gmax','臀大肌：控制髋往下弯','act',-170,-20],['ham','腘绳肌：被拉长着用力','act',-170,20]],
   body:exB({target:'<b>臀大肌</b> + <b>腘绳肌</b>的离心控制，单腿稳定',
@@ -574,7 +574,7 @@ const SL=[
    feel:'支撑侧臀部和大腿后侧。',
    dose:'第 1 周 自重 10×3（每侧）→ 第 2 周起手拿哑铃 10×3 → 第 3–4 周 8×3 加重'})},
 
- {id:'step',k:'下坡专项',t:'下台阶（离心控制）',cam:CAM.front,skin:.2,muscles:'normal',focus:['gmed','gmax','vl','rf'],hl:{gmed:'a',vl:'a'},glow:0,pose:{kR:[5,45],hR:[2,22],hL:[0,25],kL:[0,5],drop:0},poseT:3.6,
+ {id:'step',k:'下坡专项',t:'下台阶（离心控制）',cam:CAM.side,skin:.2,muscles:'normal',focus:['gmed','gmax','vl','rf'],hl:{gmed:'a',vl:'a'},glow:0,pose:{kR:[5,60],hR:[3,50],hL:[0,30],kL:[0,10]},plant:[2,25],poseT:4,
   heat:{glute:.95,quad:.9,calf:.6},
   labels:[['gmed','臀中肌：撑住骨盆','act',-170,-30],['quad','股四头肌：慢慢放','act',-170,0],['kneeIn','膝盖对准第二脚趾','hot',-170,30]],
   body:exB({target:'<b>股四头肌</b>的离心控制 + <b>臀中肌 / 臀大肌</b>管住膝盖轨迹',
@@ -597,7 +597,7 @@ const SL=[
    feel:'臀部正中强烈的灼热感。',
    dose:'第 1 周自重/轻哑铃 12×4 → 第 2 周 10×4 加重 → 第 3–4 周 8×4 再加重'})},
 
- {id:'split',k:'单腿力量',t:'保加利亚分腿蹲',cam:CAM.leg,skin:.2,muscles:'normal',focus:['gmax','gmed','vl','rf'],hl:{gmax:'a',gmed:'a'},glow:0,pose:{kR:[5,70],hR:[3,45],hL:[-15,-5],kL:[20,75]},poseT:3.6,
+ {id:'split',k:'单腿力量',t:'保加利亚分腿蹲',cam:CAM.side,skin:.2,muscles:'normal',focus:['gmax','gmed','vl','rf'],hl:{gmax:'a',gmed:'a'},glow:0,pose:{kR:[5,85],hR:[3,75],hL:[-15,-30],kL:[20,95]},plant:[3,20],poseT:4,
   heat:{glute:1,quad:.9,calf:.6},
   labels:[['gmax','臀大肌：往下坐时在刹车','act',-170,-30],['quad','股四头肌：一起出力','act',-170,0],['kneeIn','膝盖对准第二脚趾','hot',-170,30]],
   body:exB({target:'前腿的<b>臀大肌</b>、<b>股四头肌</b>，以及<b>臀中肌</b>的膝盖控制',
@@ -619,7 +619,7 @@ const SL=[
    feel:'下侧臀部外侧，以及腰侧。',
    dose:'第 1 周 屈膝版 30 秒×3 → 第 2 周 直腿 40 秒×3 → 第 3–4 周 侧撑抬腿 12×3'})},
 
- {id:'stepup',k:'单腿力量',t:'负重上台阶',cam:CAM.leg,skin:.2,muscles:'normal',focus:['gmax','gmed','vl'],hl:{gmax:'a',gmed:'a'},glow:0,pose:{hR:[60,5],kR:[85,5],hL:[0,25],kL:[0,40]},poseT:3,
+ {id:'stepup',k:'单腿力量',t:'负重上台阶',cam:CAM.side,skin:.2,muscles:'normal',focus:['gmax','gmed','vl'],hl:{gmax:'a',gmed:'a'},glow:0,pose:{hR:[80,5],kR:[90,5],hL:[0,10],kL:[0,40]},plant:[15,0],poseT:3.6,
   heat:{glute:1,quad:.85,calf:.6},
   labels:[['gmax','臀大肌：把身体推上去','act',-170,-30],['kneeIn','膝盖不往里扣','hot',-170,30]],
   body:exB({target:'<b>臀大肌</b>、<b>股四头肌</b>，单腿稳定',
@@ -673,7 +673,7 @@ const SL=[
    dose:'见日程表',
    stop:'膝外侧 ≥2/10、下楼梯痛或第二天还有残留痛：下一周不进阶。'})},
 
- {id:'test',k:'自测',t:'每周自测（进阶门槛）',cam:CAM.front,skin:.25,muscles:'normal',focus:['gmed','gasl','gasm','sol'],hl:{gmed:'a'},glow:.5,pose:{hL:35,kL:70,kR:[5,30]},poseT:3,
+ {id:'test',k:'自测',t:'每周自测（进阶门槛）',cam:CAM.side,skin:.25,muscles:'normal',focus:['gmed','gasl','gasm','sol'],hl:{gmed:'a'},glow:.5,pose:{hL:35,kL:70,kR:[5,40],hR:[4,30]},plant:[2,18],poseT:3.6,
   heat:{glute:.7,quad:.5,calf:.7},
   labels:[['hot','③ 按痛点：骨凸还是关节缝','hot',-180,10],['gmed','② 单腿下蹲：骨盆平吗','act',-180,-30]],
   body:`<p>每周最后一天做一次，结果决定下一周能不能进阶。也可以在分析页最下方点选结果。</p>
@@ -763,7 +763,7 @@ function placeLabels(now){
     crestTx.setAttribute('x',a[0]+dx+44);crestTx.setAttribute('y',a[1]+4);crestTx.setAttribute('fill',mut);}
   const ph=reduce?0.4:((now||0)%1600)/1600;
   curLabels.forEach(l=>{
-    const v=AN[l.a]().project(camera);const x=(v.x*.5+.5)*w,y=(-v.y*.5+.5)*h;
+    const v=AN[l.a]().applyMatrix4(scene.matrixWorld).project(camera);const x=(v.x*.5+.5)*w,y=(-v.y*.5+.5)*h;
     const ew=l.el.offsetWidth,eh=l.el.offsetHeight;
     let lx=x+l.dx*sc,ly=y+l.dy*sc;
     lx=Math.max(6,Math.min(w-ew-6,l.dx<0?lx-ew:lx));ly=Math.max(40,Math.min(h-eh-44,ly-eh/2));
@@ -856,7 +856,7 @@ const compScene=new THREE.Scene();const quad=new THREE.Mesh(new THREE.PlaneGeome
 const orthoCam=new THREE.Camera();
 function renderHL(now){
   if(!maskScene.children.length)return;
-  maskScene.children.forEach(m=>{const o=m.userData.src;m.position.copy(o.position);m.quaternion.copy(o.quaternion);m.scale.copy(o.scale);});
+  maskScene.position.copy(scene.position);maskScene.rotation.copy(scene.rotation);maskScene.children.forEach(m=>{const o=m.userData.src;m.position.copy(o.position);m.quaternion.copy(o.quaternion);m.scale.copy(o.scale);});
   const sz=renderer.getDrawingBufferSize(new THREE.Vector2());
   if(maskRT.width!==sz.x||maskRT.height!==sz.y){maskRT.setSize(sz.x,sz.y);}
   compMat.uniforms.uRes.value.copy(sz);compMat.uniforms.uPx.value=4.5*renderer.getPixelRatio();
@@ -1147,9 +1147,24 @@ function afterGo(s){
 function phaseFrame(){
   const s=SL[cur];
   leftLeg.visible=!running&&(!!s.leftCalf||(!!s.phase&&PHS[phI].id==='E'));
-  if(s.pose&&!running){const t=reduce?.5:(1-Math.cos(performance.now()/1000*Math.PI*2/(s.poseT||3.2)))/2;for(const q in s.pose){const v=s.pose[q];pose[q]=Array.isArray(v)?v[0]+(v[1]-v[0])*t:v;}}
+  let pt=.5;
+  if(s.pose&&!running){pt=window.__pt!=null?window.__pt:reduce?.5:(1-Math.cos(performance.now()/1000*Math.PI*2/(s.poseT||3.2)))/2;for(const q in s.pose){const v=s.pose[q];pose[q]=Array.isArray(v)?v[0]+(v[1]-v[0])*pt:v;}}
+  plantFrame(s,pt);
   if(running&&!s.pelvis){const dv=s.phase?(phMode==='ideal'?0:PHS[phI].drop):(s.drop||0);
     const st=gaitPh<.38?Math.sin(Math.PI*gaitPh/.38):0;pose.drop=9*dv*st;pose.add=6*dv*st;}
+}
+// 支撑脚踩住地面：把整个模型绕 X 轴转、再平移，让右脚跟回到原位，小腿保持给定的前倾角
+const KNEE_R=new THREE.Vector3(KXR,KY,KZ),XA=new THREE.Vector3(1,0,0);
+const shinAng=(k,h)=>Math.atan2(h.z-k.z,k.y-h.y);   // 小腿下端相对膝盖往前为正
+const SHIN0=shinAng(KNEE_R,CALC_C);
+function plantFrame(s,pt){
+  if(!s.plant||running){if(scene.position.lengthSq()||scene.rotation.x){scene.position.set(0,0,0);scene.rotation.set(0,0,0);scene.updateMatrixWorld();}return;}
+  const L=Array.isArray(s.plant)?s.plant[0]+(s.plant[1]-s.plant[0])*pt:s.plant;
+  const k=defP(KNEE_R,'tibia'),h=defP(CALC_C,'calc');
+  const g=shinAng(k,h)-(SHIN0-L*D2R);
+  scene.rotation.set(g,0,0);
+  scene.position.copy(CALC_C).sub(h.clone().applyAxisAngle(XA,g));
+  scene.updateMatrixWorld();
 }
 window.__phase=i=>setPhase(i);window.__go=i=>go(i);window.__shk=()=>({vis:shock.visible,p:SA.map(g=>g.position.toArray().map(v=>+v.toFixed(2))),s:0,op:SA.map(g=>g.userData.mt.opacity)});
 
