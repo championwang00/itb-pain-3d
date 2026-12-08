@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>清迈 UTMB：这次的痛从哪来</title>
+<style>
+:root{
+  --bg:#eef1f3; --surface:#fff; --ink:#17212a; --muted:#566570; --line:#d5dde2;
+  --accent:#0b6a72; --accent-soft:#ddeff0; --hot:#d23d24; --hot-soft:#fbe4de;
+  --warn:#b7791f; --warn-soft:#fbefd9;
+  --c-glute:#7a4fb0; --c-quad:#3b78c4; --c-calf:#2c9a6a; --c-itb:#d23d24;
+  --f-body:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0c1215; --surface:#141c21; --ink:#e3eaee; --muted:#93a2ac; --line:#26323a;
+  --accent:#5fc3c6; --accent-soft:#163338; --hot:#ff6a48; --hot-soft:#3a1c15;
+  --warn:#e0a84a; --warn-soft:#352a14;
+  --c-glute:#a783d8; --c-quad:#6fa3e6; --c-calf:#4cc590; --c-itb:#ff6a48; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.7}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.25;margin:0 0 4px}
+h2{font-size:20px;margin:0 0 10px;line-height:1.35}
+h3{font-size:15px;margin:0 0 6px}
+p{margin:0 0 8px}
+.sub{color:var(--muted);font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+section{margin-top:18px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;margin-right:6px}
+.tag.hot{background:var(--hot-soft);color:var(--hot)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.hot{color:var(--hot);font-weight:700}
+.act{color:var(--accent);font-weight:700}
+.note{color:var(--muted);font-size:13px}
+blockquote{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--line);color:var(--muted);font-size:14px;background:color-mix(in srgb,var(--bg) 60%,transparent);border-radius:0 8px 8px 0}
+
+/* 结论条 */
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media (max-width:820px){.verdict{grid-template-columns:1fr}}
+.verdict .card{padding:14px 16px}
+.verdict .k{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.04em}
+.verdict .v{font-size:17px;font-weight:800;line-height:1.4;margin-top:2px}
+
+/* 赛道时间线 */
+.race{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px}
+@media (max-width:920px){.race{grid-template-columns:1fr}}
+#profile{width:100%;height:auto;display:block}
+.stops{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.stops button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer}
+.stops button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+.stops button:focus-visible,.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;border:0;background:var(--surface);color:var(--muted);padding:4px 10px;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--surface);font-weight:700}
+
+.bars{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.bar{display:grid;grid-template-columns:88px 1fr 40px;align-items:center;gap:8px;font-size:13px}
+.track{height:14px;border-radius:7px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}
+.fill{height:100%;border-radius:7px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.num{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-align:right}
+.meter{display:flex;align-items:center;gap:10px;margin-top:6px}
+.meter .track{flex:1;height:10px}
+.side h3{margin-top:14px}
+.side h3:first-child{margin-top:0}
+.pain{font-weight:800}
+#phaseTitle{font-size:18px;font-weight:800;line-height:1.35}
+
+/* 因果链 */
+.chain{display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:stretch}
+@media (max-width:920px){.chain{grid-template-columns:1fr}}
+.node{position:relative;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:0 14px 0 0;cursor:pointer;transition:border-color .2s,background .2s}
+.node:last-child{margin-right:0}
+.node::after{content:"→";position:absolute;right:-14px;top:50%;transform:translate(50%,-50%);color:var(--muted);font-weight:900}
+.node:last-child::after{display:none}
+@media (max-width:920px){.node{margin:0 0 18px}.node::after{content:"↓";right:50%;top:auto;bottom:-18px;transform:translate(50%,0)}}
+.node .n{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.node .h{font-weight:800;line-height:1.35;margin:2px 0 4px}
+.node .d{font-size:13px;color:var(--muted);line-height:1.6}
+.node.on{border-color:var(--accent);background:var(--accent-soft)}
+.node.root{border-color:var(--c-glute)}
+.node.end{border-color:var(--hot)}
+#chainDetail{margin-top:12px;min-height:64px}
+
+/* 假设板 */
+.hyps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (max-width:820px){.hyps{grid-template-columns:1fr}}
+.hyp .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.conf{display:flex;gap:3px}
+.conf i{width:12px;height:6px;border-radius:2px;background:var(--line)}
+.conf i.f{background:var(--accent)}
+.hyp ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+.hyp li{margin:2px 0}
+.pro::marker{content:"＋ ";color:var(--accent);font-weight:900}
+.con::marker{content:"－ ";color:var(--hot);font-weight:900}
+.que::marker{content:"？ ";color:var(--warn);font-weight:900}
+
+/* 历次对比 */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:700}
+td.y{color:var(--hot);font-weight:700}
+.scroll{overflow-x:auto}
+
+/* 自测 */
+.tests{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (max-width:820px){.tests{grid-template-columns:1fr}}
+.test label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.test input{margin-top:5px;accent-color:var(--accent)}
+.res{font-size:13px;color:var(--muted);margin:4px 0 0 24px}
+.warnbox{border-color:var(--hot);background:var(--hot-soft)}
+footer{margin-top:22px;font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>清迈 UTMB：这次的痛从哪来</h1>
+  <div class="sub">基于 2026-12-06 赛后笔记 + 《髂筋束恢复记录》+ 3D 讲解页里的疼痛机制 · 个人复盘推演，不是诊断</div>
+</header>
+
+<div class="verdict">
+  <div class="card"><div class="k">刺痛的地方</div><div class="v">右膝外侧：髂胫束压着的<span class="hot">脂肪垫</span></div></div>
+  <div class="card"><div class="k">直接扳机</div><div class="v">小腿在前段下坡被<span class="hot">耗光</span>，后段下坡失去缓冲</div></div>
+  <div class="card"><div class="k">根上的原因</div><div class="v">整场<span class="act">臀部没接上力</span>，刹车全压在小腿和膝外侧</div></div>
+</div>
+
+<!-- ========== 1. 赛程回放 ========== -->
+<section class="card">
+  <h2>① 按赛段回放：刹车的活儿是谁在干</h2>
+  <p class="note">点下面的赛段（或用 ← → 键）。分工比例是按你描述推演的<b>示意值</b>，不是测量数据；里程只标了笔记里出现过的 20 km。</p>
+  <div class="race">
+    <div>
+      <svg id="profile" viewBox="0 0 700 250" role="img" aria-label="赛道剖面示意与当前位置"></svg>
+      <div class="stops" id="stops"></div>
+    </div>
+    <div class="side">
+      <div id="phaseTitle"></div>
+      <div id="phaseText" style="font-size:14px;margin-top:4px"></div>
+      <blockquote id="phaseQuote"></blockquote>
+
+      <h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span>下坡刹车由谁吸收</span>
+        <span class="seg" id="mode"><button class="on" data-m="you">你这次</button><button data-m="ideal">理想分工</button></span>
+      </h3>
+      <div class="bars" id="bars"></div>
+
+      <h3>小腿 / 踝的「油箱」</h3>
+      <div class="meter"><div class="track"><div class="fill" id="tank" style="background:var(--c-calf)"></div></div><span class="num" id="tankN"></span></div>
+
+      <h3>右膝外侧</h3>
+      <div class="meter"><div class="track"><div class="fill" id="painBar" style="background:var(--hot)"></div></div></div>
+      <div class="pain" id="painTxt"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 2. 因果链 ========== -->
+<section class="card">
+  <h2>② 一条链串起来：为什么偏偏是「后段的下坡」</h2>
+  <div class="chain" id="chain"></div>
+  <div id="chainDetail" class="card" style="background:var(--bg)"></div>
+</section>
+
+<!-- ========== 3. 假设板 ========== -->
+<section>
+  <h2 style="margin-left:2px">③ 逐条过证据：每个解释有多站得住</h2>
+  <div class="hyps" id="hyps"></div>
+</section>
+
+<!-- ========== 4. 历次对比 ========== -->
+<section class="card">
+  <h2>④ 不是第一次：四次发作的共同点</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>日期</th><th>路线</th><th>什么时候痛</th><th>后段下坡？</th><th>之后</th></tr></thead>
+    <tbody>
+      <tr><td>10-07</td><td>24 km 山路</td><td>一段快速下坡后右侧痛</td><td class="y">是</td><td>次日走路 / 上下楼约 1/10</td></tr>
+      <tr><td>11-22</td><td>千岛湖</td><td>髂筋束痛（细节未记）</td><td>未记</td><td>做了康复治疗</td></tr>
+      <tr><td>11-29</td><td>小爱心线 10 km</td><td>跑到 10 km、下坡多时</td><td class="y">是</td><td>未记</td></tr>
+      <tr><td>12-06</td><td>清迈 UTMB</td><td>小腿先酸透，再下坡时纯刺痛</td><td class="y">是</td><td>午睡后右 ITB 不痛，左小腿仍痛</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:10px">平路 5 km、11 km 王位山（按补给计划下坡）都没痛过。共同点不是「跑得远」，而是<b>腿已经累了之后还要下坡</b>。这和 3D 讲解页里的机制对得上：下坡每一步落地，膝盖都停在 20–30° 的压迫区里，而累了的臀和小腿又让髂胫束绷得更紧。</p>
+</section>
+
+<!-- ========== 5. 自测 ========== -->
+<section class="card">
+  <h2>⑤ 这几天可以自己验证的 4 件事</h2>
+  <p class="note">每一条对应上面一个假设。做完按结果选一项，下面的判断会跟着变。</p>
+  <div class="tests" id="tests"></div>
+  <div class="card" id="testSum" style="margin-top:12px;background:var(--bg)"></div>
+</section>
+
+<section class="card warnbox">
+  <h3 class="hot">先看医生，而不是继续推演的情况</h3>
+  <p style="font-size:14px;margin:0">膝盖卡住伸不直、打软腿、明显肿热、不能承重或跛行加重；痛点在<b>关节缝上</b>而不是缝上方 2–3 cm 的骨凸；左小腿出现明显肿胀发热、按压剧痛或越来越痛。10 月 29–30 日记过的跛行和卡住感，之后没再确认是否消失，这次也值得一并问医生。</p>
+</section>
+
+<footer>资料来源：Obsidian 《journal/2026-12-06》《health/髂筋束恢复记录》《health/健康日记》，以及本目录的「髂胫束为什么会痛」3D 讲解页。比例与曲线为示意，用来帮助理解，不能替代面诊。</footer>
+</div>
+
+<script>
+// ---------------- 数据：按笔记划分的赛段 ----------------
+// 刹车分工：臀部 / 大腿前侧 / 小腿踝 / 膝外侧被动受压（示意百分比）
+const IDEAL={glute:35,quad:35,calf:25,itb:5};
+const PH=[
+ {id:'A',name:'前段 · 用杖上坡',x0:20,x1:200,
+  title:'前段：用杖上坡，体感还好',
+  text:'上坡主要是往上推，刹车需求很小，杖又分担了一部分，所以这一段没暴露问题。但「臀没出力」的习惯已经在了。',
+  quote:'我用杖上坡的话，体感其实还好',
+  load:{glute:15,quad:30,calf:40,itb:15},tank:[100,85],pain:0,painTxt:'没感觉'},
+ {id:'B',name:'约 20 km · 下坡路跑',x0:200,x1:380,mark:'20 km',
+  title:'约 20 km：大多是下坡的路跑，小腿被打满',
+  text:'下坡跑每一步都要「踩刹车」（离心收缩）。臀没接上，这份刹车大部分由小腿和踝吃掉，所以先爆的是小腿。膝外侧此时还有小腿在前面挡着，暂时没感觉。',
+  quote:'第 20 公里路跑的时候小腿会非常的酸痛……那个时候髂胫束还没什么感觉',
+  load:{glute:10,quad:30,calf:45,itb:15},tank:[85,25],pain:8,painTxt:'还没什么感觉（但已在累积）'},
+ {id:'C',name:'用杖走上坡',x0:380,x1:520,
+  title:'路跑后的上坡：小腿已经痛到跑不快',
+  text:'上坡本来是小腿的主场，这时它已经没油了，只能拄杖慢慢走，脚底也开始痛（同样是小腿 / 足底这条线在过劳）。上坡几乎不压膝外侧，所以髂胫束还是安静的。',
+  quote:'走上坡小腿已经很痛了，就根本跑不快，就只能正常的用杖往上走……脚底也会有点痛',
+  load:{glute:15,quad:30,calf:40,itb:15},tank:[25,12],pain:8,painTxt:'安静'},
+ {id:'D',name:'后段 · 再下坡',x0:520,x1:680,
+  title:'后段再下坡：髂胫束突然纯刺痛',
+  text:'小腿这个「减震器」已经没了，落地冲击直接往上传；臀也没在控骨盆，骨盆下沉、膝内扣，髂胫束被绷得更紧，再叠加下坡落地时膝盖正好停在 20–30° 的压迫区——脂肪垫每一步都被狠狠压一下。',
+  quote:'一旦下坡的时候，髂胫束突然开始非常非常痛，就纯刺痛了……没法任何进行正常的下坡的运动了',
+  load:{glute:10,quad:30,calf:10,itb:50},tank:[12,0],pain:100,painTxt:'纯刺痛，无法下坡'},
+ {id:'E',name:'赛后 · 午睡后',x0:680,x1:680,
+  title:'午睡后：右髂胫束不痛了，左小腿还很痛',
+  text:'一离开「下坡 + 屈膝 20–30°」这个姿势，压迫就解除，所以刺痛来得快、退得也快——这更像受压刺激，而不是结构损伤。小腿是真正被用透的肌肉，所以酸痛留得久。左小腿更痛，提示左边可能替右边多扛了。',
+  quote:'右脚的髂胫束不痛，左脚的小腿还很痛',
+  load:{glute:0,quad:0,calf:0,itb:0},tank:[0,0],pain:0,painTxt:'不痛（正常走路没问题）'}
+];
+const LBL={glute:['臀部（髋）','var(--c-glute)'],quad:['大腿前侧','var(--c-quad)'],calf:['小腿 / 踝','var(--c-calf)'],itb:['膝外侧受压','var(--c-itb)']};
+
+// ---------------- 剖面图 ----------------
+const svg=document.getElementById('profile');
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+// 示意高度：上坡 → 长下坡 → 上坡 → 下坡
+function hy(x){
+  if(x<=200) return 190-(x-20)/180*120;            // 上坡
+  if(x<=380) return 70+(x-200)/180*115;             // 长下坡（路跑）
+  if(x<=520) return 185-(x-380)/140*95;             // 上坡
+  return 90+(x-520)/160*100;                        // 后段下坡
+}
+let d='M20 '+hy(20);for(let x=22;x<=680;x+=2)d+=' L'+x+' '+hy(x).toFixed(1);
+const area=el('path',{d:d+' L680 230 L20 230 Z',fill:'var(--accent-soft)'});
+const segG=el('g',{});
+PH.slice(0,4).forEach((p,i)=>{
+  let s='M'+p.x0+' '+hy(p.x0);for(let x=p.x0+2;x<=p.x1;x+=2)s+=' L'+x+' '+hy(x).toFixed(1);
+  p.path=el('path',{d:s,fill:'none',stroke:'var(--muted)','stroke-width':3,'stroke-linecap':'round'},segG);
+  const t=el('text',{x:(p.x0+p.x1)/2,y:246,'text-anchor':'middle','font-size':12,fill:'var(--muted)'});t.textContent=p.id+' · '+(i%2?'下坡':'上坡');
+});
+el('line',{x1:380,y1:40,x2:380,y2:230,stroke:'var(--line)','stroke-dasharray':'3 4'});
+const t20=el('text',{x:384,y:52,'font-size':12,fill:'var(--muted)','font-family':'var(--f-mono)'});t20.textContent='≈20 km';
+const flash=el('g',{opacity:0});
+el('circle',{cx:600,cy:hy(600),r:22,fill:'var(--hot)',opacity:.18},flash);
+const ft=el('text',{x:600,y:hy(600)-30,'text-anchor':'middle','font-size':13,'font-weight':800,fill:'var(--hot)'},flash);ft.textContent='刺痛';
+const dot=el('circle',{r:8,fill:'var(--ink)',stroke:'var(--surface)','stroke-width':3});
+const bed=el('text',{x:690,y:40,'text-anchor':'end','font-size':13,fill:'var(--accent)','font-weight':700,opacity:0});bed.textContent='赛后 · 午睡 💤';
+
+// ---------------- 侧栏 ----------------
+const barsEl=document.getElementById('bars');const B={};
+for(const k in LBL){const r=document.createElement('div');r.className='bar';
+  r.innerHTML=`<span>${LBL[k][0]}</span><div class="track"><div class="fill" style="background:${LBL[k][1]};width:0"></div></div><span class="num">0%</span>`;
+  barsEl.appendChild(r);B[k]={f:r.querySelector('.fill'),n:r.querySelector('.num')}}
+let mode='you',cur=0,anim=null;
+function renderBars(){
+  const p=PH[cur];const L=mode==='ideal'?IDEAL:p.load;
+  for(const k in B){B[k].f.style.width=L[k]+'%';B[k].n.textContent=(p.id==='E'&&mode!=='ideal')?'—':L[k]+'%'}
+}
+function go(i){
+  cur=(i+PH.length)%PH.length;const p=PH[cur];
+  document.querySelectorAll('#stops button').forEach((b,j)=>{b.classList.toggle('on',j===cur);b.setAttribute('aria-pressed',j===cur)});
+  PH.slice(0,4).forEach((q,j)=>q.path.setAttribute('stroke',j===cur?(q.id==='D'?'var(--hot)':'var(--accent)'):'var(--muted)'));
+  document.getElementById('phaseTitle').textContent=p.title;
+  document.getElementById('phaseText').textContent=p.text;
+  document.getElementById('phaseQuote').textContent='「'+p.quote+'」';
+  renderBars();
+  document.getElementById('painBar').style.width=p.pain+'%';
+  const pt=document.getElementById('painTxt');pt.textContent=p.painTxt;pt.style.color=p.pain>50?'var(--hot)':'var(--muted)';
+  flash.setAttribute('opacity',p.id==='D'?1:0);bed.setAttribute('opacity',p.id==='E'?1:0);
+  // 小圆点沿赛段移动，油箱同步下降
+  cancelAnimationFrame(anim);const t0=performance.now(),dur=p.id==='E'?300:1100;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tankEl=document.getElementById('tank'),tankN=document.getElementById('tankN');
+  (function step(now){
+    let k=reduce?1:Math.min(1,(now-t0)/dur);k=1-Math.pow(1-k,3);
+    const x=p.x0+(p.x1-p.x0)*k;dot.setAttribute('cx',x);dot.setAttribute('cy',hy(x));
+    const tv=p.id==='E'?null:p.tank[0]+(p.tank[1]-p.tank[0])*k;
+    tankEl.style.transition='none';tankEl.style.width=(tv??8)+'%';
+    tankN.textContent=p.id==='E'?'左侧仍痛':Math.round(tv)+'%';
+    if(k<1)anim=requestAnimationFrame(step);
+  })(t0);
+}
+const stops=document.getElementById('stops');
+PH.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.id+'  '+p.name;b.onclick=()=>go(i);stops.appendChild(b)});
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('#mode button').forEach(x=>x.classList.toggle('on',x===b));renderBars()});
+addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+
+// ---------------- 因果链 ----------------
+const CH=[
+ {h:'臀部没接上力',d:'跑完臀和大腿「完全不酸」',cls:'root',
+  x:'<b>证据：</b>「跑完之后其实大腿跟臀部根本就没有任何酸痛，感觉是没有用力」。一场 UTMB 跑下来臀不酸，说明它基本没参与。<br><b>可能的原因：</b>一是老问题，臀中肌 / 臀大肌控制还没练到能撑长距离；二是你自己的怀疑——为了躲髂胫束痛，下意识换了一种「不用髋」的跑法。两者也可能同时存在。'},
+ {h:'刹车转嫁给小腿',d:'下坡路跑约 20 km 时小腿酸透',
+  x:'下坡要靠肌肉一边被拉长一边用力来减速（离心收缩），这是最累的收缩方式。《恢复记录》里早写过：下坡需要小腿、踝、股四头肌、臀中肌一起制动。臀缺席，小腿就被迫多干，于是在长下坡路跑里先被打满。'},
+ {h:'小腿油箱见底',d:'上坡已跑不快、脚底也痛',
+  x:'上坡时小腿已经痛到只能拄杖走，脚底也开始痛——这条「小腿 → 足底」的线已经过劳。这时它不再是能吸收冲击的减震器，后面再下坡就挡不住了。'},
+ {h:'膝外侧被推到前线',d:'骨盆下沉、膝内扣、20–30° 压迫区',
+  x:'对应 3D 讲解页第 6–8 页：臀中肌不撑骨盆 → 对侧骨盆下沉、右膝内扣 → 髂胫束像弓弦一样被拉紧，阔筋膜张肌替班还在拽；下坡落地时膝盖又正好停在屈膝 20–30° 的压迫区。小腿不再缓冲，每一步的冲击更大。'},
+ {h:'脂肪垫被压出刺痛',d:'后段一下坡就纯刺痛，午睡后消失',cls:'end',
+  x:'疼的不是「筋太紧」本身，而是髂胫束深面、股骨外上髁上方那块神经很丰富的<b>脂肪垫</b>被反复压。所以它是「一下坡就刺痛、一停就退」——午睡后右侧走路不痛，正符合受压型刺激，而不是撕裂那种持续痛。'}
+];
+const chain=document.getElementById('chain'),cd=document.getElementById('chainDetail');
+CH.forEach((c,i)=>{const n=document.createElement('div');n.className='node '+(c.cls||'');n.tabIndex=0;
+  n.innerHTML=`<div class="n">0${i+1}</div><div class="h">${c.h}</div><div class="d">${c.d}</div>`;
+  const pick=()=>{chain.querySelectorAll('.node').forEach(x=>x.classList.remove('on'));n.classList.add('on');cd.innerHTML=c.x};
+  n.onclick=pick;n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}};chain.appendChild(n);if(i===0)pick()});
+
+// ---------------- 假设板 ----------------
+const HY=[
+ {t:'臀部控制不足，是根',tag:['主因','hot'],c:4,
+  pro:['跑完臀、大腿「完全不酸，感觉没用力」','《恢复记录》7 月的有效方案核心就是练臀中肌 / 臀大肌，练了之后王位山 11 km 不痛','四次发作都在腿累了的后段——控制最先掉线的时候'],
+  con:[],que:['还不清楚是「练得不够」还是「为了躲痛改了跑法」，自测 ② 可以区分一部分']},
+ {t:'小腿耗尽，是这次的扳机',tag:['触发','warn'],c:4,
+  pro:['顺序很清楚：先小腿酸透 → 上坡跑不动 → 再下坡才刺痛','5 月山路就记过「下山小腿发飘、控制不住」，同一个弱点','左小腿赛后仍很痛，说明它确实被用透了'],
+  con:['小腿累本身不会直接让膝外侧痛，它是撤掉了一道缓冲'],que:[]},
+ {t:'下坡 + 屈膝 20–30°，是机制',tag:['机制',''],c:5,
+  pro:['只在下坡痛，上坡用杖时髂胫束一直安静','痛法是「纯刺痛」，一停就退、午睡后走路不痛，符合受压刺激','和 3D 讲解页的压迫区原理一致'],
+  con:[],que:['刺痛的确切位置没记：如果在关节缝上而不在骨凸上方，就要考虑半月板 / 外侧副韧带']},
+ {t:'左右代偿：右边躲痛，左边多扛',tag:['待验证','warn'],c:2,
+  pro:['赛后是「右 ITB 不痛、左小腿还很痛」，两侧不对称','你自己的直觉：小腿痛可能和躲髂胫束有关'],
+  con:['赛中髂胫束是哪一侧痛没逐项记，不能确定就是右侧','左小腿更痛也可能只是那条腿本来就弱一点'],
+  que:['自测 ① 左右单脚提踵次数差多少，能给答案']},
+ {t:'单纯「跑量不够、多练就好」',tag:['不太像',''],c:1,
+  pro:['UTMB 距离确实远超平时'],
+  con:['平地 5 km、王位山 11 km 都不痛，痛只跟「累了之后下坡」绑定','11-29 那次只有 10 km 也痛了，说明不是距离本身'],que:['要练的更像下坡稳定和下坡量的递增，而不是总跑量']}
+];
+const hy_=document.getElementById('hyps');
+HY.forEach(h=>{const c=document.createElement('div');c.className='card hyp';
+  const li=(a,cls)=>a.map(x=>`<li class="${cls}">${x}</li>`).join('');
+  c.innerHTML=`<div class="top"><h3><span class="tag ${h.tag[1]}">${h.tag[0]}</span>${h.t}</h3><div class="conf" title="把握程度 ${h.c}/5">${[1,2,3,4,5].map(i=>`<i class="${i<=h.c?'f':''}"></i>`).join('')}</div></div>
+  <ul>${li(h.pro,'pro')}${li(h.con,'con')}${li(h.que,'que')}</ul>`;hy_.appendChild(c)});
+
+// ---------------- 自测 ----------------
+const TS=[
+ {t:'① 单脚提踵：左右各做到力竭，数次数',why:'验证小腿是否还没恢复、左右差多少（假设 2、4）',
+  opts:[['两侧都 ≥15 次且差不多','小腿已基本恢复，左右也平衡，下次重点放在臀。'],['左边明显少（差 ≥3 次）','左小腿是短板或这次替右边扛了，提踵训练左侧多加一组。'],['两侧都 <15 次','小腿耐力本身就是瓶颈，长下坡前它会先没油。']]},
+ {t:'② 单腿下蹲：对着镜子，右腿慢慢蹲到 30°',why:'看臀有没有在控骨盆和膝盖（假设 1）',
+  opts:[['膝盖对准第二脚趾、骨盆平','静态控制合格，问题更多在长时间疲劳后掉线，练单腿耐力。'],['膝盖往里扣 / 对侧骨盆掉','和 3D 页第 7–8 页一模一样，臀中肌是首要训练目标。']]},
+ {t:'③ 按一下痛点：在哪里？',why:'区分髂胫束受压和关节里面的问题（假设 3）',
+  opts:[['膝关节缝上方 2–3 cm 的骨凸','符合髂胫束 / 脂肪垫受压，这份分析的逻辑成立。'],['正好在关节缝上，或在膝盖里面','不太像髂胫束，需要找医生排查半月板或外侧副韧带。'],['现在按不到痛','压迫已解除，等下次发作时再确认位置。']]},
+ {t:'④ 下楼梯：连续下 3 层',why:'看刺激是否完全退了（《恢复记录》回退标准）',
+  opts:[['不痛','可以回到平地轻松跑，下坡至少再等一周。'],['外侧痛 ≥2/10','按你的回退标准：停跑 48 小时，只做基础康复。']]}
+];
+const st=document.getElementById('tests'),sum=document.getElementById('testSum');const ans={};
+TS.forEach((t,i)=>{const c=document.createElement('div');c.className='card test';
+  c.innerHTML=`<h3>${t.t}</h3><div class="note" style="margin-bottom:6px">${t.why}</div>`+
+   t.opts.map((o,j)=>`<label><input type="radio" name="t${i}" value="${j}"><span>${o[0]}</span></label>`).join('');
+  c.querySelectorAll('input').forEach(r=>r.onchange=()=>{ans[i]=+r.value;renderSum()});st.appendChild(c)});
+function renderSum(){
+  const k=Object.keys(ans);
+  if(!k.length){sum.innerHTML='<span class="note">还没有结果。做完一项就选一项，判断会出现在这里。</span>';return}
+  let h=k.map(i=>`<p style="margin:0 0 4px"><b>${TS[i].t.slice(0,1)}</b> ${TS[i].opts[ans[i]][1]}</p>`).join('');
+  if(ans[2]===1)h+='<p class="hot" style="margin:6px 0 0">痛点在关节缝上：先别按髂胫束处理，去看运动医学科或骨科。</p>';
+  else if(ans[3]===1)h+='<p class="hot" style="margin:6px 0 0">下楼仍痛：先回退，不急着验证其他项。</p>';
+  sum.innerHTML=h;
+}
+renderSum();go(0);
+</script>
+</body>
+</html>
