@@ -1948,7 +1948,7 @@ const ctr=k=>{const b=P[k].base;let x=0,y=0,z=0;const n=b.length/3;for(let i=0;i
 const CALC_C=ctr('calc'),TIB_C=ctr('tibia'),GAS_C=ctr('gasl').lerp(ctr('gasm'),.5),RF_C=ctr('rf');
 AN.heel=()=>defP(CALC_C,'calc');AN.shin=()=>defP(TIB_C,'tibia');AN.calf=()=>defP(GAS_C,'gasl');AN.quad=()=>defP(RF_C,'rf');
 AN.lcalf=()=>{const c=GAS_C.clone();c.x=-c.x;return c;};
-const HAM_C=ctr('bfl'),SOL_C=ctr('sol');AN.ham=()=>defP(HAM_C,'bfl');AN.sol=()=>defP(SOL_C,'sol');
+const HAM_C=ctr('bfl'),SOL_C=ctr('sol');AN.ham=()=>defP(HAM_C,'bfl');AN.sol=()=>defP(SOL_C,'sol');const FL_C=ctr('fl');AN.fl=()=>defP(FL_C,'fl');
 Object.assign(LK,{calf:['gasl','gasm','sol'],quad:['rf','vl'],heel:['calc'],ham:['bfl','st','sm'],sol:['sol']});
 
 // 左腿：把右腿骨骼和小腿肌肉镜像过去（静止姿势时显示，用来表示左小腿）
