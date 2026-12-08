@@ -412,6 +412,7 @@ let HXR=-0.09;{const f=P.femur.base;let top=-1e9;for(let i=1;i<f.length;i+=3)top
 const KXR=A.knee[0]*0.01;
 function rotZ(x,y,cx,cy,a){const c=Math.cos(a),s=Math.sin(a),dx=x-cx,dy=y-cy;return [cx+dx*c-dy*s,cy+dx*s+dy*c];}
 function armAng(side){const hOpp=side?pose.hL:pose.hR;return .7*(hOpp-15)*D2R;}
+let CLAM_AX=null,CLAM_H=null;
 function xform(x,y,z,wk,wh,s,out){
   const ak=(s*pose.kR+(1-s)*pose.kL)*D2R*wk,ah=-(s*pose.hR+(1-s)*pose.hL)*D2R*wh;
   let r=rotX(y,z,KY,KZ,ak);r=rotX(r[0],r[1],HY,HZ,ah);y=r[0];z=r[1];
@@ -421,11 +422,15 @@ function xform(x,y,z,wk,wh,s,out){
     if(wr){const q=rotZ(x,y,HXR,HY,ad*wr);x=q[0];y=q[1];}
     if(wu){const q=rotZ(x,y,HXR,HY,-dr*wu);x=q[0];y=q[1];}
     tz=-1.5*ad*wsk+ad*wr-dr*wu;}
+  {const w=wh*s;if(w&&pose.abd){const a=-pose.abd*D2R*w,q=rotZ(x,y,HXR,HY,a);x=q[0];y=q[1];tz+=a;}
+   if(w&&pose.clam&&CLAM_AX){const a=pose.clam*D2R*w,c=Math.cos(a),sn=Math.sin(a),k=CLAM_AX,px=x-CLAM_H.x,py=y-CLAM_H.y,pz=z-CLAM_H.z,d=(k.x*px+k.y*py+k.z*pz)*(1-c);
+     x=CLAM_H.x+px*c+(k.y*pz-k.z*py)*sn+k.x*d;y=CLAM_H.y+py*c+(k.z*px-k.x*pz)*sn+k.y*d;z=CLAM_H.z+pz*c+(k.x*py-k.y*px)*sn+k.z*d;}}
   out[0]=x;out[1]=y;out[2]=z;out[3]=ak+ah;out[4]=tz;
 }
 const tmp=[0,0,0,0,0];
 function applyPose(){
-  const key=[pose.kR,pose.hR,pose.kL,pose.hL,pose.drop,pose.add].map(v=>v.toFixed(2)).join();if(key===poseKey)return;poseKey=key;
+  const key=[pose.kR,pose.hR,pose.kL,pose.hL,pose.drop,pose.add,pose.abd||0,pose.clam||0].map(v=>v.toFixed(2)).join();if(key===poseKey)return;poseKey=key;
+  if(pose.clam){const c0=pose.clam;pose.clam=0;CLAM_H=new THREE.Vector3(HXR,HY,HZ);const F=defP(CALC_C,'calc');CLAM_AX=F.sub(CLAM_H).normalize();pose.clam=c0;}
   const dr=pose.drop*D2R;
   for(const {k,p,wk,wh,sr} of rig){const b=p.base,o=p.pos,bn=p.bn,on=p.mesh.geometry.attributes.normal.array;
     if(k==='arms'){const aR=-armAng(1),aL=-armAng(0),cz=Math.cos(-dr),sz=Math.sin(-dr);
@@ -473,9 +478,9 @@ function exB(o){
   <p><button class="btn ghost" onclick="window.__back&&window.__back()">← 回到日程表</button></p>`;
 }
 const CAM={hipSide:{t:[-110,860,0],o:[-1700,150,500]},hipBack:{t:[-110,780,-20],o:[-1900,250,-2100]},calfBack:{t:[-90,330,20],o:[-1900,200,-1300]},
-  leg:{t:[-60,520,40],o:[-2500,300,1400]},front:{t:[0,620,60],o:[-300,80,3000]},tfl:{t:[-110,740,70],o:[-1150,120,300]},legBack:{t:[-60,520,0],o:[-1600,300,-2600]},side:{t:[-60,480,60],o:[-2700,250,900]}};
+  leg:{t:[-60,520,40],o:[-2500,300,1400]},front:{t:[0,620,60],o:[-300,80,3000]},tfl:{t:[-110,740,70],o:[-1150,120,300]},legBack:{t:[-60,520,0],o:[-1600,300,-2600]},lyF:{t:[-300,1000,250],o:[-1200,1150,1600]},lyS:{t:[-100,1020,380],o:[-3000,550,250]},lyT:{t:[-100,800,380],o:[-3000,550,250]},lyP:{t:[-200,1050,100],o:[-300,500,2700]},lyU:{t:[-400,1150,100],o:[-1300,1100,1900]},side:{t:[-60,480,60],o:[-2700,250,900]}};
 const SL=[
- {id:'clam',k:'臀中肌',t:'蚌式开合',cam:CAM.hipSide,skin:.15,muscles:'normal',focus:['gmed','gmin'],hl:{gmed:'a',gmin:'a'},glow:0,
+ {id:'clam',k:'臀中肌',t:'蚌式开合',cam:CAM.lyF,skin:.15,muscles:'normal',focus:['gmed','gmin'],hl:{gmed:'a',gmin:'a'},glow:0,lay:{rz:-90},pose:{hR:45,kR:90,hL:45,kL:90,clam:[0,40]},poseT:3,
   heat:{glute:.95,quad:.4,calf:.4,itb:0},
   labels:[['gmed','臀中肌：主要在练它','act',-180,-30],['tfl','阔筋膜张肌：别让它抢活','',70,-20]],
   body:exB({target:'<b>臀中肌</b>（后部纤维）、臀小肌',
@@ -486,7 +491,7 @@ const SL=[
    feel:'臀部外上方。如果酸的是大腿前外侧（裤兜位置），那是阔筋膜张肌在抢活，幅度减小、骨盆再往前压一点。',
    dose:'第 1 周 膝上套弹力带 15×3（热身用）'})},
 
- {id:'side',k:'臀中肌',t:'侧卧抬腿',cam:CAM.hipSide,skin:.15,muscles:'normal',focus:['gmed','tfl'],hl:{gmed:'a',tfl:'h'},glow:0,
+ {id:'side',k:'臀中肌',t:'侧卧抬腿',cam:CAM.lyU,skin:.15,muscles:'normal',focus:['gmed','tfl'],hl:{gmed:'a',tfl:'h'},glow:0,lay:{rz:-90},pose:{hR:-5,hL:20,kL:40,abd:[0,35]},poseT:3,
   heat:{glute:.95,quad:.4,calf:.4,itb:.1},
   labels:[['gmed','臀中肌：发力点','act',-170,-30],['tfl','阔筋膜张肌：只帮忙，不当主力','hot',70,-20]],
   body:exB({target:'<b>臀中肌</b>，并训练「侧向稳定」',
@@ -497,7 +502,7 @@ const SL=[
    feel:'臀部外上方有灼热感。大腿前外侧发酸说明阔筋膜张肌接手了，图上红色描边就是它。',
    dose:'第 1 周起 15×3，能做 20 次就脚踝加沙袋 / 弹力带'})},
 
- {id:'bridge',k:'臀大肌',t:'臀桥',cam:CAM.hipBack,skin:.15,muscles:'normal',focus:['gmax','bfl','st','sm'],hl:{gmax:'a'},glow:0,
+ {id:'bridge',k:'臀大肌',t:'臀桥',cam:CAM.lyS,skin:.15,muscles:'normal',focus:['gmax','bfl','st','sm'],hl:{gmax:'a'},glow:0,bridge:0,pose:{hR:[60,0],kR:[135,90],hL:[60,0],kL:[135,90]},poseT:3.4,
   heat:{glute:.95,ham:.7,quad:.3,calf:.3},
   labels:[['gmax','臀大肌：主力','act',-160,-20],['ham','腘绳肌：辅助，别让它抢','',-160,20]],
   body:exB({target:'<b>臀大肌</b>，腘绳肌辅助',
@@ -508,7 +513,7 @@ const SL=[
    feel:'臀部正中。腰酸说明在挺腰；大腿后侧抽筋说明脚太远，往回收一点。',
    dose:'第 1 周 15×3，之后由单腿臀桥和臀推接替'})},
 
- {id:'slbridge',k:'臀大肌',t:'单腿臀桥',cam:CAM.hipBack,skin:.15,muscles:'normal',focus:['gmax','gmed'],hl:{gmax:'a',gmed:'a'},glow:0,
+ {id:'slbridge',k:'臀大肌',t:'单腿臀桥',cam:CAM.lyS,skin:.15,muscles:'normal',focus:['gmax','gmed'],hl:{gmax:'a',gmed:'a'},glow:0,bridge:0,pose:{hR:[60,0],kR:[135,90],hL:[60,-2],kL:[25,0]},poseT:3.4,
   heat:{glute:1,ham:.7,quad:.3,calf:.3},
   labels:[['gmax','臀大肌：单侧扛住','act',-170,-20],['gmed','臀中肌：防止骨盆往一边掉','act',-170,-40]],
   body:exB({target:'<b>臀大肌</b> + <b>臀中肌</b>（骨盆稳定）',
@@ -586,7 +591,7 @@ const SL=[
    dose:'第 1 周末 低台阶 10×2（每侧）→ 第 2 周 15 cm 10×3 → 第 3–4 周 20 cm 12×3，可拿哑铃',
    stop:'膝外侧出现 ≥2/10 的痛：降低台阶高度或退回上一周的动作。'})},
 
- {id:'thrust',k:'臀大肌',t:'臀推（负重）',cam:CAM.hipBack,skin:.15,muscles:'normal',focus:['gmax'],hl:{gmax:'a'},glow:0,
+ {id:'thrust',k:'臀大肌',t:'臀推（负重）',cam:CAM.lyT,skin:.15,muscles:'normal',focus:['gmax'],hl:{gmax:'a'},glow:0,bridge:[330,440],pose:{hR:[85,0],kR:[105,90],hL:[85,0],kL:[105,90]},poseT:3.4,
   heat:{glute:1,ham:.6,quad:.4,calf:.3},
   labels:[['gmax','臀大肌：全力收缩','act',-160,-20],['ham','腘绳肌：辅助','',-160,20]],
   body:exB({target:'<b>臀大肌</b>（最大力量）',
@@ -609,7 +614,7 @@ const SL=[
    dose:'第 1 周自重 10×3 → 第 2 周双手哑铃 10×3 → 第 3–4 周 8×4 加重',
    stop:'膝外侧 ≥2/10：减小下蹲深度或去掉负重。'})},
 
- {id:'sideplank',k:'臀中肌',t:'侧平板抬腿',cam:CAM.front,skin:.2,muscles:'normal',focus:['gmed','gmin'],hl:{gmed:'a',gmin:'a'},glow:0,
+ {id:'sideplank',k:'臀中肌',t:'侧平板抬腿',cam:CAM.lyP,skin:.2,muscles:'normal',focus:['gmed','gmin'],hl:{gmed:'a',gmin:'a'},glow:0,lay:{rz:-70},pose:{abd:[0,35]},poseT:3,
   heat:{glute:1,quad:.4,calf:.4},
   labels:[['gmed','下侧臀中肌：撑起骨盆','act',-170,-30],['tfl','阔筋膜张肌：别让它替班','',70,-20]],
   body:exB({target:'<b>臀中肌</b>（高强度）+ 核心侧链',
@@ -1148,6 +1153,7 @@ function phaseFrame(){
   const s=SL[cur];
   leftLeg.visible=!running&&(!!s.leftCalf||(!!s.phase&&PHS[phI].id==='E'));
   let pt=.5;
+  pose.abd=0;pose.clam=0;
   if(s.pose&&!running){pt=window.__pt!=null?window.__pt:reduce?.5:(1-Math.cos(performance.now()/1000*Math.PI*2/(s.poseT||3.2)))/2;for(const q in s.pose){const v=s.pose[q];pose[q]=Array.isArray(v)?v[0]+(v[1]-v[0])*pt:v;}}
   plantFrame(s,pt);
   if(running&&!s.pelvis){const dv=s.phase?(phMode==='ideal'?0:PHS[phI].drop):(s.drop||0);
@@ -1157,16 +1163,31 @@ function phaseFrame(){
 const KNEE_R=new THREE.Vector3(KXR,KY,KZ),XA=new THREE.Vector3(1,0,0);
 const shinAng=(k,h)=>Math.atan2(h.z-k.z,k.y-h.y);   // 小腿下端相对膝盖往前为正
 const SHIN0=shinAng(KNEE_R,CALC_C);
+const SH_C=(()=>{const a=P.arms.base;let top=-1e9;for(let i=1;i<a.length;i+=3)top=Math.max(top,a[i]);return new THREE.Vector3(0,top-0.06,SHZ);})(),Q0=new THREE.Quaternion(),EU=new THREE.Euler();
+const lerpP=(v,pt)=>Array.isArray(v)?v[0]+(v[1]-v[0])*pt:v;
+function resetScene(){if(scene.position.lengthSq()||scene.quaternion.w<0.99999){scene.position.set(0,0,0);scene.quaternion.copy(Q0);scene.updateMatrixWorld();}}
 function plantFrame(s,pt){
-  if(!s.plant||running){if(scene.position.lengthSq()||scene.rotation.x){scene.position.set(0,0,0);scene.rotation.set(0,0,0);scene.updateMatrixWorld();}return;}
-  const L=Array.isArray(s.plant)?s.plant[0]+(s.plant[1]-s.plant[0])*pt:s.plant;
+  if(running||!(s.plant!=null||s.lay||s.bridge!=null)){resetScene();return;}
+  if(s.lay){const l=s.lay;EU.set(lerpP(l.rx||0,pt)*D2R,0,lerpP(l.rz||0,pt)*D2R);scene.quaternion.setFromEuler(EU);
+    const pv=new THREE.Vector3(0,HY,HZ);scene.position.copy(pv).sub(pv.clone().applyQuaternion(scene.quaternion));
+    if(l.y)scene.position.y+=l.y*0.01;scene.updateMatrixWorld();return;}
+  if(s.bridge!=null){ // 肩着地（或靠凳）+ 脚踩地：求绕 X 的转角，让肩比脚跟高 h
+    const h=lerpP(s.bridge,pt)*0.01,hl=defP(CALC_C,'calc'),dy=hl.y-SH_C.y,dz=hl.z-SH_C.z,r=Math.hypot(dy,dz),b=Math.atan2(dz,dy),ac=Math.acos(Math.max(-1,Math.min(1,-h/r)));
+    let g=ac-b;if(dy*Math.sin(g)+dz*Math.cos(g)<0)g=-ac-b;
+    scene.quaternion.setFromAxisAngle(XA,g);
+    const pv=new THREE.Vector3(0,HY,HZ);scene.position.copy(pv).sub(SH_C.clone().applyAxisAngle(XA,g));scene.position.z-=0.6;
+    scene.updateMatrixWorld();return;}
+  const L=lerpP(s.plant,pt);
   const k=defP(KNEE_R,'tibia'),h=defP(CALC_C,'calc');
   const g=shinAng(k,h)-(SHIN0-L*D2R);
-  scene.rotation.set(g,0,0);
+  scene.quaternion.setFromAxisAngle(XA,g);
   scene.position.copy(CALC_C).sub(h.clone().applyAxisAngle(XA,g));
   scene.updateMatrixWorld();
 }
 window.__phase=i=>setPhase(i);window.__go=i=>go(i);window.__shk=()=>({vis:shock.visible,p:SA.map(g=>g.position.toArray().map(v=>+v.toFixed(2))),s:0,op:SA.map(g=>g.userData.mt.opacity)});
+window.__wp=()=>{const o={};for(const n of ['hip','knee','heel','troch','patella']){if(!AN[n])continue;const v=AN[n]().applyMatrix4(scene.matrixWorld);o[n]=[v.x,v.y,v.z].map(a=>Math.round(a*100));}o.SH=[SH_C.x,SH_C.y,SH_C.z].map(a=>Math.round(a*100));return o;};
+window.__cam=(t,o)=>{const s=SL[cur];s.cam={t,o};flyTo(s,true);};
+window.__S=()=>SL[cur];
 
 // ---------- 渲染循环 ----------
 function resize(){const w=viewer.clientWidth,h=viewer.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}

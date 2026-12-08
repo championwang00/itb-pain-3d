@@ -440,6 +440,7 @@ let HXR=-0.09;{const f=P.femur.base;let top=-1e9;for(let i=1;i<f.length;i+=3)top
 const KXR=A.knee[0]*0.01;
 function rotZ(x,y,cx,cy,a){const c=Math.cos(a),s=Math.sin(a),dx=x-cx,dy=y-cy;return [cx+dx*c-dy*s,cy+dx*s+dy*c];}
 function armAng(side){const hOpp=side?pose.hL:pose.hR;return .7*(hOpp-15)*D2R;}
+let CLAM_AX=null,CLAM_H=null;
 function xform(x,y,z,wk,wh,s,out){
   const ak=(s*pose.kR+(1-s)*pose.kL)*D2R*wk,ah=-(s*pose.hR+(1-s)*pose.hL)*D2R*wh;
   let r=rotX(y,z,KY,KZ,ak);r=rotX(r[0],r[1],HY,HZ,ah);y=r[0];z=r[1];
@@ -449,11 +450,15 @@ function xform(x,y,z,wk,wh,s,out){
     if(wr){const q=rotZ(x,y,HXR,HY,ad*wr);x=q[0];y=q[1];}
     if(wu){const q=rotZ(x,y,HXR,HY,-dr*wu);x=q[0];y=q[1];}
     tz=-1.5*ad*wsk+ad*wr-dr*wu;}
+  {const w=wh*s;if(w&&pose.abd){const a=-pose.abd*D2R*w,q=rotZ(x,y,HXR,HY,a);x=q[0];y=q[1];tz+=a;}
+   if(w&&pose.clam&&CLAM_AX){const a=pose.clam*D2R*w,c=Math.cos(a),sn=Math.sin(a),k=CLAM_AX,px=x-CLAM_H.x,py=y-CLAM_H.y,pz=z-CLAM_H.z,d=(k.x*px+k.y*py+k.z*pz)*(1-c);
+     x=CLAM_H.x+px*c+(k.y*pz-k.z*py)*sn+k.x*d;y=CLAM_H.y+py*c+(k.z*px-k.x*pz)*sn+k.y*d;z=CLAM_H.z+pz*c+(k.x*py-k.y*px)*sn+k.z*d;}}
   out[0]=x;out[1]=y;out[2]=z;out[3]=ak+ah;out[4]=tz;
 }
 const tmp=[0,0,0,0,0];
 function applyPose(){
-  const key=[pose.kR,pose.hR,pose.kL,pose.hL,pose.drop,pose.add].map(v=>v.toFixed(2)).join();if(key===poseKey)return;poseKey=key;
+  const key=[pose.kR,pose.hR,pose.kL,pose.hL,pose.drop,pose.add,pose.abd||0,pose.clam||0].map(v=>v.toFixed(2)).join();if(key===poseKey)return;poseKey=key;
+  if(pose.clam){const c0=pose.clam;pose.clam=0;CLAM_H=new THREE.Vector3(HXR,HY,HZ);const F=defP(CALC_C,'calc');CLAM_AX=F.sub(CLAM_H).normalize();pose.clam=c0;}
   const dr=pose.drop*D2R;
   for(const {k,p,wk,wh,sr} of rig){const b=p.base,o=p.pos,bn=p.bn,on=p.mesh.geometry.attributes.normal.array;
     if(k==='arms'){const aR=-armAng(1),aL=-armAng(0),cz=Math.cos(-dr),sz=Math.sin(-dr);
@@ -1025,6 +1030,7 @@ function phaseFrame(){
   const s=SL[cur];
   leftLeg.visible=!running&&(!!s.leftCalf||(!!s.phase&&PHS[phI].id==='E'));
   let pt=.5;
+  pose.abd=0;pose.clam=0;
   if(s.pose&&!running){pt=window.__pt!=null?window.__pt:reduce?.5:(1-Math.cos(performance.now()/1000*Math.PI*2/(s.poseT||3.2)))/2;for(const q in s.pose){const v=s.pose[q];pose[q]=Array.isArray(v)?v[0]+(v[1]-v[0])*pt:v;}}
   plantFrame(s,pt);
   if(running&&!s.pelvis){const dv=s.phase?(phMode==='ideal'?0:PHS[phI].drop):(s.drop||0);
@@ -1034,16 +1040,31 @@ function phaseFrame(){
 const KNEE_R=new THREE.Vector3(KXR,KY,KZ),XA=new THREE.Vector3(1,0,0);
 const shinAng=(k,h)=>Math.atan2(h.z-k.z,k.y-h.y);   // 小腿下端相对膝盖往前为正
 const SHIN0=shinAng(KNEE_R,CALC_C);
+const SH_C=(()=>{const a=P.arms.base;let top=-1e9;for(let i=1;i<a.length;i+=3)top=Math.max(top,a[i]);return new THREE.Vector3(0,top-0.06,SHZ);})(),Q0=new THREE.Quaternion(),EU=new THREE.Euler();
+const lerpP=(v,pt)=>Array.isArray(v)?v[0]+(v[1]-v[0])*pt:v;
+function resetScene(){if(scene.position.lengthSq()||scene.quaternion.w<0.99999){scene.position.set(0,0,0);scene.quaternion.copy(Q0);scene.updateMatrixWorld();}}
 function plantFrame(s,pt){
-  if(!s.plant||running){if(scene.position.lengthSq()||scene.rotation.x){scene.position.set(0,0,0);scene.rotation.set(0,0,0);scene.updateMatrixWorld();}return;}
-  const L=Array.isArray(s.plant)?s.plant[0]+(s.plant[1]-s.plant[0])*pt:s.plant;
+  if(running||!(s.plant!=null||s.lay||s.bridge!=null)){resetScene();return;}
+  if(s.lay){const l=s.lay;EU.set(lerpP(l.rx||0,pt)*D2R,0,lerpP(l.rz||0,pt)*D2R);scene.quaternion.setFromEuler(EU);
+    const pv=new THREE.Vector3(0,HY,HZ);scene.position.copy(pv).sub(pv.clone().applyQuaternion(scene.quaternion));
+    if(l.y)scene.position.y+=l.y*0.01;scene.updateMatrixWorld();return;}
+  if(s.bridge!=null){ // 肩着地（或靠凳）+ 脚踩地：求绕 X 的转角，让肩比脚跟高 h
+    const h=lerpP(s.bridge,pt)*0.01,hl=defP(CALC_C,'calc'),dy=hl.y-SH_C.y,dz=hl.z-SH_C.z,r=Math.hypot(dy,dz),b=Math.atan2(dz,dy),ac=Math.acos(Math.max(-1,Math.min(1,-h/r)));
+    let g=ac-b;if(dy*Math.sin(g)+dz*Math.cos(g)<0)g=-ac-b;
+    scene.quaternion.setFromAxisAngle(XA,g);
+    const pv=new THREE.Vector3(0,HY,HZ);scene.position.copy(pv).sub(SH_C.clone().applyAxisAngle(XA,g));scene.position.z-=0.6;
+    scene.updateMatrixWorld();return;}
+  const L=lerpP(s.plant,pt);
   const k=defP(KNEE_R,'tibia'),h=defP(CALC_C,'calc');
   const g=shinAng(k,h)-(SHIN0-L*D2R);
-  scene.rotation.set(g,0,0);
+  scene.quaternion.setFromAxisAngle(XA,g);
   scene.position.copy(CALC_C).sub(h.clone().applyAxisAngle(XA,g));
   scene.updateMatrixWorld();
 }
 window.__phase=i=>setPhase(i);window.__go=i=>go(i);window.__shk=()=>({vis:shock.visible,p:SA.map(g=>g.position.toArray().map(v=>+v.toFixed(2))),s:0,op:SA.map(g=>g.userData.mt.opacity)});
+window.__wp=()=>{const o={};for(const n of ['hip','knee','heel','troch','patella']){if(!AN[n])continue;const v=AN[n]().applyMatrix4(scene.matrixWorld);o[n]=[v.x,v.y,v.z].map(a=>Math.round(a*100));}o.SH=[SH_C.x,SH_C.y,SH_C.z].map(a=>Math.round(a*100));return o;};
+window.__cam=(t,o)=>{const s=SL[cur];s.cam={t,o};flyTo(s,true);};
+window.__S=()=>SL[cur];
 
 // ---------- 渲染循环 ----------
 function resize(){const w=viewer.clientWidth,h=viewer.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
