@@ -891,7 +891,8 @@ const ctr=k=>{const b=P[k].base;let x=0,y=0,z=0;const n=b.length/3;for(let i=0;i
 const CALC_C=ctr('calc'),TIB_C=ctr('tibia'),GAS_C=ctr('gasl').lerp(ctr('gasm'),.5),RF_C=ctr('rf');
 AN.heel=()=>defP(CALC_C,'calc');AN.shin=()=>defP(TIB_C,'tibia');AN.calf=()=>defP(GAS_C,'gasl');AN.quad=()=>defP(RF_C,'rf');
 AN.lcalf=()=>{const c=GAS_C.clone();c.x=-c.x;return c;};
-Object.assign(LK,{calf:['gasl','gasm','sol'],quad:['rf','vl'],heel:['calc']});
+const HAM_C=ctr('bfl'),SOL_C=ctr('sol');AN.ham=()=>defP(HAM_C,'bfl');AN.sol=()=>defP(SOL_C,'sol');
+Object.assign(LK,{calf:['gasl','gasm','sol'],quad:['rf','vl'],heel:['calc'],ham:['bfl','st','sm'],sol:['sol']});
 
 // 左腿：把右腿骨骼和小腿肌肉镜像过去（静止姿势时显示，用来表示左小腿）
 const leftLeg=new THREE.Group();scene.add(leftLeg);leftLeg.visible=false;
@@ -904,8 +905,9 @@ for(const k of ['femur','tibia','fibula','patella','talus','calc','gasl','gasm',
   leftLeg.add(new THREE.Mesh(g,BONES.includes(k)?lbMat:lcMat));}
 
 // 受力着色：灰 = 没出力，红 = 正常，橙红发光 = 超负荷，紫灰 = 没力气了
-const GROUPS={glute:['gmax','gmed','gmin'],quad:['vl','vi','vm','rf'],calf:['gasl','gasm','sol','fl'],itb:['itb','tfl']};
-const HN={glute:.5,quad:.5,calf:.5,itb:0,tcalf:0,lcalf:0};
+const GROUPS={glute:['gmax','gmed','gmin'],quad:['vl','vi','vm','rf'],calf:['gasl','gasm','sol','fl'],itb:['itb','tfl'],ham:['bfl','bfs','st','sm']};
+const HN={glute:.5,quad:.5,calf:.5,itb:0,tcalf:0,lcalf:0,ham:.5};
+const HDEF={itb:0,tcalf:0,lcalf:0};
 const C_GREY=new THREE.Color(0x8d969e),C_HOT=new THREE.Color(0xff5a1f),C_TIRED=new THREE.Color(0x5d4c7a),C_ITBR=new THREE.Color(0xd23d24);
 const IDEAL_H={glute:.75,quad:.6,calf:.45,itb:.05,tcalf:0,lcalf:0};
 function heatCol(out,base,v,t){if(v<.5)out.copy(C_GREY).lerp(base,v*2);else out.copy(base).lerp(C_HOT,(v-.5)*1.6);if(t)out.lerp(C_TIRED,t*.85);}
@@ -913,7 +915,7 @@ function heatTarget(){const s=SL[cur];if(s.phase)return phMode==='ideal'&&PHS[ph
 const heatLeg=document.getElementById('heatLegend');
 function applyHeat(now){
   const tg=heatTarget();heatLeg.hidden=!tg;if(!tg)return;
-  const k=reduce?1:.06;for(const g in HN)HN[g]+=((tg[g]||0)-HN[g])*k;
+  const k=reduce?1:.06;for(const g in HN){const v=tg[g]!==undefined?tg[g]:(g in HDEF?0:.5);HN[g]+=(v-HN[g])*k;}
   const pulse=reduce?1:.75+.25*Math.sin(now/240);
   for(const g in GROUPS){const v=HN[g];for(const key of GROUPS[g]){const p=P[key];if(!p)continue;const m=p.mat;
     if(key==='itb'){m.color.copy(m.userData.base).lerp(C_ITBR,.75*v);m.emissive.setRGB(.5*v*pulse,.03*v,.02*v);continue;}
@@ -1022,6 +1024,7 @@ function afterGo(s){
 function phaseFrame(){
   const s=SL[cur];
   leftLeg.visible=!running&&(!!s.leftCalf||(!!s.phase&&PHS[phI].id==='E'));
+  if(s.pose&&!running){const t=reduce?.5:(1-Math.cos(performance.now()/1000*Math.PI*2/(s.poseT||3.2)))/2;for(const q in s.pose){const v=s.pose[q];pose[q]=Array.isArray(v)?v[0]+(v[1]-v[0])*t:v;}}
   if(running&&!s.pelvis){const dv=s.phase?(phMode==='ideal'?0:PHS[phI].drop):(s.drop||0);
     const st=gaitPh<.38?Math.sin(Math.PI*gaitPh/.38):0;pose.drop=9*dv*st;pose.add=6*dv*st;}
 }
