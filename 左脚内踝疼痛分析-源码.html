@@ -514,7 +514,7 @@ const SL=[
   <li><b>减少它的工作量</b>：这 1–2 周穿支撑好的鞋，或加足弓支撑鞋垫；先不跑越野、不下坡、不走碎石横坡。平地快走以不加重为准。</li>
   <li><b>痛减轻后再加</b>：两脚跟之间夹一个小球做提踵（夹住球会逼脚跟往内转，专门练胫骨后肌），以及单腿站「三点踩地」。</li>
   <li><b>治本还是臀</b>：臀中肌顶住，膝不内扣，足弓就不被往下压；训练计划里的臀部力量照常做。</li></ul>
-  <p><a class="btn" href="训练计划.html">打开训练计划 →</a></p>
+  <p><a class="btn" href="训练计划.html">打开训练计划 →</a> <a class="btn" href="看医生标注.html">看医生时给医生看的标注图 →</a></p>
   <p class="note">肌腱恢复按<b>周</b>算。轻度的胫骨后肌腱劳损一般 2–6 周明显好转；两周内完全没好转、肿得明显或足弓变低，去运动医学科或足踝外科面诊，可能需要 B 超看一下肌腱。</p>`}
 ];
 
@@ -1051,9 +1051,9 @@ const zone=new THREE.Mesh(new THREE.SphereGeometry(.16,24,16),zoneM);zone.render
 const gMat=new THREE.MeshStandardMaterial({color:0x9aa7b4,transparent:true,opacity:.35,side:THREE.DoubleSide,depthWrite:false});
 const ground=new THREE.Mesh(new THREE.BoxGeometry(5,.03,9),gMat);ground.visible=false;scene.add(ground);
 const T_BASE=new THREE.Color(0xeee3cc),T_HOT=new THREE.Color(0xff4a1a),T_ZONE=new THREE.Color(0xd8261a);
-const MW={mall:new THREE.Vector3(),tp:new THREE.Vector3(),nav:new THREE.Vector3(),top:new THREE.Vector3(),arch:new THREE.Vector3()};
-Object.assign(LK,{mall:['tibia'],tp:['tibia'],nav:['talus'],tpTop:['tibia'],arch:['calc']});
-AN.mall=()=>MW.mall.clone();AN.tp=()=>MW.tp.clone();AN.nav=()=>MW.nav.clone();AN.tpTop=()=>MW.top.clone();AN.arch=()=>MW.arch.clone();
+const MW={mall:new THREE.Vector3(),tp:new THREE.Vector3(),nav:new THREE.Vector3(),top:new THREE.Vector3(),arch:new THREE.Vector3(),tip:new THREE.Vector3()};
+Object.assign(LK,{mall:['tibia'],tp:['tibia'],nav:['talus'],tpTop:['tibia'],arch:['calc'],tip:['tibia']});
+AN.mall=()=>MW.mall.clone();AN.tp=()=>MW.tp.clone();AN.nav=()=>MW.nav.clone();AN.tpTop=()=>MW.top.clone();AN.arch=()=>MW.arch.clone();AN.tip=()=>MW.tip.clone();
 let tKey='',tU=new Float32Array(TN);
 function buildTendon(){
   const aa=-(pose.aR||0)*D2R,key=[pose.aR,pose.kR,pose.hR].map(v=>(v||0).toFixed(2)).join();if(key===tKey)return;tKey=key;
@@ -1069,6 +1069,7 @@ function buildTendon(){
   tGeo.attributes.position.needsUpdate=true;tGeo.computeVertexNormals();tGeo.computeBoundingSphere();
   MW.top.copy(toW(pts[4]));MW.tp.copy(toW(pts[Math.round(TN*.55)]));
   MW.mall.copy(toW(MED.mall.clone().add(new THREE.Vector3(.08,0,0))));
+  MW.tip.copy(toW(MED.tip.clone().add(new THREE.Vector3(.06,-.02,0))));
   const nv=rotA(MED.nav,aa);MW.nav.copy(toW(nv));nav.position.copy(MW.nav);
   MW.arch.copy(toW(rotA(MED.head.clone().add(new THREE.Vector3(.1,-.32,-.1)),aa)));
   zone.position.copy(toW(MED.tip.clone().lerp(rotA(MED.tip,aa),.5).add(new THREE.Vector3(.1,-.12,-.02))));

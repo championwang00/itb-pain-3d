@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>看医生：左脚内踝要检查的地方</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 布局：解剖模型占主体，右侧是逐页讲解卡片；每页切换镜头、高亮对应结构、给出指向标注 */
+:root{
+  --bg:#eef1f3; --surface:#ffffff; --ink:#17212a; --muted:#566570; --line:#d5dde2;
+  --accent:#0b6a72; --accent-soft:#ddeff0; --hot:#d23d24; --hot-soft:#fbe4de;
+  --scene-top:#f7f9fa; --scene-bot:#dfe5e9;
+  --c-muscle:#b8433a; --c-fascia:#9bb6da; --c-bone:#e4d4b2; --c-fat:#efc54a; --c-skin:#e8b89c;
+  --f-body:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c1215; --surface:#141c21; --ink:#e3eaee; --muted:#93a2ac; --line:#26323a;
+  --accent:#5fc3c6; --accent-soft:#163338; --hot:#ff6a48; --hot-soft:#3a1c15;
+  --scene-top:#1a242a; --scene-bot:#0b1013; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1215; --surface:#141c21; --ink:#e3eaee; --muted:#93a2ac; --line:#26323a;
+  --accent:#5fc3c6; --accent-soft:#163338; --hot:#ff6a48; --hot-soft:#3a1c15;
+  --scene-top:#1a242a; --scene-bot:#0b1013; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.7}
+.wrap{max-width:1360px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:14px}
+h1{font-size:clamp(24px,3.2vw,34px);font-weight:900;line-height:1.2;margin:0;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:14px}
+
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;align-items:start}
+@media (max-width:960px){.stage{grid-template-columns:1fr}}
+.viewer{position:relative;height:min(80vh,760px);min-height:460px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(var(--scene-top),var(--scene-bot));min-width:0}
+@media (max-width:960px){.viewer{height:62vh;min-height:380px}}
+#c{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#c:active{cursor:grabbing}
+#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#labels{position:absolute;inset:0;pointer-events:none}
+.lbl{position:absolute;left:0;top:0;font-size:13px;font-weight:500;white-space:nowrap;background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:2px 8px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.lbl.hot{border-color:var(--hot);color:var(--hot);font-weight:700}
+.lbl.act{border-color:var(--accent);color:var(--accent);font-weight:700}
+.tip{position:absolute;left:0;top:0;max-width:260px;background:var(--surface);color:var(--ink);border:2px solid #f2a000;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.5;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.15);display:grid;gap:2px}
+.tip b{font-size:14px}
+.lbl.hov{background:#f2a000;border-color:#f2a000;color:#1d1400;font-weight:700;box-shadow:0 0 0 3px rgba(242,160,0,.35);z-index:2}
+.tip span{color:var(--muted)}
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:2px}
+.tools .seg button{border:0;padding:2px 9px;border-radius:5px}
+.tools .seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface);border:0}
+.tools{flex-wrap:wrap;justify-content:flex-end;left:10px}
+.hint{max-width:45%}
+.gait{position:absolute;right:10px;bottom:52px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.gait.hot{border-color:var(--hot);color:var(--hot);font-weight:700}
+.lbl{pointer-events:auto;cursor:default}
+.story{display:flex;flex-wrap:wrap;gap:5px}
+.story button{font:inherit;font-size:13px;padding:4px 8px;border-radius:7px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer}
+.story button[aria-current="step"]{border-color:var(--accent);background:var(--accent);color:var(--surface);font-weight:700}
+.story button.auto{border-style:dashed}
+.seg2{display:flex;gap:6px}
+.seg2 button{flex:1;font:inherit;font-size:14px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer}
+.seg2 button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);font-weight:700}
+#pState{font-size:14px;padding:6px 10px;border-radius:8px;background:var(--accent-soft)}
+#pState.hot{background:var(--hot-soft)}
+.meter{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.meter i{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden;display:block}
+.meter b{display:block;height:100%;width:10%;background:#9bb6da;border-radius:4px}
+#pInset{width:100%;height:auto;display:block}
+.pip{position:absolute;border:2px solid var(--line);border-radius:10px;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.pip.hot{border-color:var(--hot)}
+.pip span{position:absolute;left:6px;top:6px;font-size:12px;font-weight:700;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.pip.hot span{color:var(--hot);border-color:var(--hot)}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px}
+.legend{position:absolute;left:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:4px 12px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:12px;color:var(--muted);max-width:calc(100% - 20px)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.tools{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+.tools button{font:inherit;font-size:12px;background:var(--surface);color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:3px 9px;cursor:pointer}
+.tools button[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+.hint{position:absolute;left:10px;top:10px;font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:3px 9px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.count{font-family:var(--f-mono);font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+.card h2{font-size:22px;line-height:1.3;margin:0;text-wrap:balance}
+.body{display:grid;gap:10px;font-size:15px}
+.body p{margin:0}
+.body .hot{color:var(--hot);font-weight:700}
+.body .act{color:var(--accent);font-weight:700}
+.body ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.note{font-size:13px;color:var(--muted);background:var(--bg);border-radius:8px;padding:8px 10px}
+.warn{font-size:13px;background:var(--hot-soft);border:1px solid var(--hot);border-radius:8px;padding:8px 10px}
+.warn b{color:var(--hot)}
+.flexbox{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:6px}
+.flexhead{display:flex;justify-content:space-between;align-items:baseline}
+#angOut{font-family:var(--f-mono);font-size:26px;font-variant-numeric:tabular-nums}
+.range{position:relative}
+.range .zone{position:absolute;top:50%;height:10px;transform:translateY(-50%);left:calc(18/90*100%);width:calc(20/90*100%);background:var(--hot-soft);border:1px solid var(--hot);border-radius:3px}
+input[type=range]{position:relative;width:100%;accent-color:var(--accent);margin:4px 0;background:transparent}
+.ticks{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+#stateTxt{font-size:14px;padding:6px 10px;border-radius:8px;background:var(--accent-soft)}
+#stateTxt.hot{background:var(--hot-soft)}
+#inset{width:100%;height:auto;max-width:100%;display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.nav{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.nav .dots{display:flex;gap:5px;flex:1;flex-wrap:wrap;justify-content:center}
+.nav .dots button{width:14px;height:6px;border-radius:3px;border:0;background:var(--line);cursor:pointer;padding:0}
+.nav .dots button[aria-current="step"]{background:var(--accent)}
+.btn{font:inherit;font-size:14px;font-weight:500;border:1px solid var(--accent);background:var(--accent);color:var(--surface);padding:6px 14px;border-radius:8px;cursor:pointer}
+.btn.ghost{background:none;color:var(--accent)}
+.btn:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.foot{margin-top:16px;font-size:12px;color:var(--muted);max-width:110ch}
+.heatleg{position:absolute;right:10px;top:44px;display:grid;gap:3px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;color:var(--muted)}
+.heatleg b{color:var(--ink);font-size:12px}
+.heatleg span{display:inline-flex;align-items:center;gap:6px}
+.heatleg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+#phProf{width:100%;height:auto;display:block}
+#phState{font-size:14px;padding:6px 10px;border-radius:8px;background:var(--accent-soft)}
+#phState.hot{background:var(--hot-soft)}
+#phQuote{margin:0;padding:6px 10px;border-left:3px solid var(--line);color:var(--muted);font-size:13px}
+.story button[aria-current="step"]{border-color:var(--accent);color:var(--ink);background:var(--accent-soft);font-weight:700}
+.meter .pn{font-family:var(--f-mono);font-size:12px;width:34px;text-align:right}
+.more{margin-top:22px;display:grid;gap:14px}
+.more>section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.more h2{font-size:20px;margin:0 0 10px}
+.more h3{font-size:15px;margin:0 0 6px}
+.more p{margin:0 0 8px}
+.more .hot{color:var(--hot);font-weight:700}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;margin-right:6px}
+.tag.hot{background:var(--hot-soft);color:var(--hot)}
+.tag.warn{background:#fbefd9;color:#b7791f}
+.hyps,.tests{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (max-width:820px){.hyps,.tests{grid-template-columns:1fr}}
+.hyp,.test{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.hyp .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.conf{display:flex;gap:3px}.conf i{width:12px;height:6px;border-radius:2px;background:var(--line)}.conf i.f{background:var(--accent)}
+.hyp ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+.pro::marker{content:"＋ ";color:var(--accent);font-weight:900}
+.con::marker{content:"－ ";color:var(--hot);font-weight:900}
+.que::marker{content:"？ ";color:#b7791f;font-weight:900}
+.more table{width:100%;border-collapse:collapse;font-size:14px}
+.more th,.more td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.more th{font-size:12px;color:var(--muted)}
+.more td.y{color:var(--hot);font-weight:700}
+.test label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:14px}
+.test input{margin-top:5px;accent-color:var(--accent)}
+.sm{font-size:13px;color:var(--muted)}
+#testSum{margin-top:12px;background:var(--bg);border-radius:10px;padding:10px 14px}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>看医生：左脚内踝要检查的地方</h1>
+    <span class="sub">基于 12-06 清迈 UTMB 赛后笔记 · 左脚 3D 解剖模型（内侧视角）· 共 3 页，可按 ← → 翻页 · 带给医生看的标注图，不是诊断</span>
+  </header>
+
+  <div class="stage">
+    <div class="viewer" id="viewer">
+      <canvas id="c" aria-label="右腿肌肉骨骼 3D 解剖模型，可拖动旋转"></canvas>
+      <svg id="ov" aria-hidden="true"></svg>
+      <div id="labels"></div>
+      <div class="tip" id="tip" hidden></div>
+      <div class="pip" id="pip" hidden><svg id="pipSvg" width="100%" height="100%" style="position:absolute;inset:0;overflow:visible"></svg><span id="pipCap">膝外侧放大：脂肪垫被挤压</span></div>
+      <div class="gait" id="gait" hidden></div>
+      <div class="loading" id="loading">正在加载解剖模型…</div>
+      <div class="heatleg" id="heatLegend" hidden><b>肌肉颜色 = 扛了多少活</b><span><i style="background:#8d969e"></i>没怎么出力</span><span><i style="background:#b8433a"></i>正常出力</span><span><i style="background:#ff5a1f"></i>超负荷</span><span><i style="background:#5d4c7a"></i>没力气了</span></div>
+      <div class="hint">拖动旋转 · 滚轮缩放 · 鼠标移到结构上看名称（手机点一下）</div>
+      <div class="tools">
+        <div class="seg" role="group" aria-label="视角模式"><button id="mStill" aria-pressed="true">静止视角</button><button id="mRun" aria-pressed="false">跑步视角</button></div>
+        <button id="btnSkin" aria-pressed="true">皮肤</button>
+        <button id="btnReset">回到本页视角</button>
+      </div>
+      <div class="legend" aria-label="颜色图例">
+        <span><i style="background:var(--c-muscle)"></i>肌肉</span>
+        <span><i style="background:var(--c-fascia)"></i>筋膜 / 肌腱</span>
+        <span><i style="background:var(--c-bone)"></i>骨</span>
+        <span><i style="background:var(--c-fat)"></i>脂肪垫</span>
+        <span><i style="background:var(--hot)"></i>受刺激处</span>
+        <span><i style="background:var(--c-skin);opacity:.6"></i>皮肤（半透明）</span>
+        <span><i style="background:transparent;border:2px solid #0aa1aa"></i>正在讲的结构</span>
+        <span><i style="background:transparent;border:2px solid #f2a000"></i>鼠标所指</span>
+      </div>
+    </div>
+
+    <section class="card" aria-live="polite">
+      <div class="count"><span id="kicker"></span><span id="pg"></span></div>
+      <h2 id="title"></h2>
+      <div class="body" id="body"></div>
+      <div class="flexbox" id="pelvbox" hidden>
+        <div class="story" id="story" role="group" aria-label="四步"><button data-i="0">① 双脚站</button><button data-i="1">② 抬起左脚</button><button data-i="2">③ 右臀中肌发力</button><button data-i="3">④ 如果它没力</button><button id="stPlay" class="auto">自动播放中</button></div>
+        <div class="seg2" role="group" aria-label="对比"><button id="pStrong" aria-pressed="false">臀中肌有力</button><button id="pWeak" aria-pressed="true">臀中肌无力</button></div>
+        <div id="pState"></div>
+        <div class="meter"><span>髂胫束张力</span><i><b id="tBar"></b></i></div>
+        <svg id="pInset" viewBox="0 0 300 222" role="img" aria-label="正面示意图：右脚单脚站时骨盆是否往左侧下沉，以及髂胫束被拉紧"></svg>
+      </div>
+      <div class="flexbox" id="phasebox" hidden>
+        <div class="story" id="phBtns" role="group" aria-label="赛段"></div>
+        <svg id="phProf" viewBox="0 0 700 200" role="img" aria-label="赛道剖面示意与当前赛段"></svg>
+        <div id="phState"></div>
+        <p id="phQuote"></p>
+        <div class="flexhead"><b>下坡刹车由谁吸收</b><div class="seg2" id="phMode" role="group" aria-label="对比"><button data-m="you" aria-pressed="true">你这次</button><button data-m="ideal" aria-pressed="false">理想分工</button></div></div>
+        <div id="phBars" style="display:grid;gap:4px"></div>
+        <div class="meter"><span style="width:72px">小腿力气</span><i><b id="phTank" style="background:#2c9a6a;transition:width .8s"></b></i><span class="pn" id="phTankN"></span></div>
+        <div class="meter"><span style="width:72px">右膝外侧</span><i><b id="phPain" style="transition:width .6s"></b></i></div>
+        <div id="phPainT" style="font-size:13px;font-weight:700"></div>
+      </div>
+      <div class="flexbox" id="flexbox" hidden>
+        <div class="flexhead"><b>屈膝角度</b><output id="angOut">0°</output></div>
+        <div class="range"><div class="zone" aria-hidden="true"></div><input type="range" id="flex" min="0" max="90" value="0" aria-label="屈膝角度"></div>
+        <div class="ticks"><span>0° 伸直</span><span>30°</span><span>60°</span><span>90°</span></div>
+        <div id="stateTxt"></div>
+        <svg id="inset" viewBox="0 0 300 200" role="img" aria-label="膝外侧示意图：随屈膝角度，髂胫束相对外上髁的位置变化"></svg>
+        <div class="row"><button class="btn ghost" id="play">播放跑步动作</button><button class="btn ghost" id="to30">停在 30°</button></div>
+      </div>
+      <div class="nav">
+        <button class="btn ghost" id="prev">上一页</button>
+        <div class="dots" id="dots"></div>
+        <button class="btn" id="next">下一页</button>
+      </div>
+    </section>
+  </div>
+
+  <p class="foot">解剖模型来自 BodyParts3D，© The Database Center for Life Science，CC BY-SA 2.1 Japan（本页截取下半身、镜像成左腿并重新着色）。胫骨后肌腱、足舟骨和坡面是按解剖位置示意添加的；颜色和受力比例是按 12-06 笔记推演的示意，不是测量数据。资料来源：Obsidian《journal/2026-12-06》《health/健康日记》。本页不能代替医生面诊。</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(async function(){
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mm=a=>new THREE.Vector3(a[0]*0.01,a[1]*0.01,a[2]*0.01);
+const viewer=document.getElementById('viewer'),canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(30,1,0.05,200);
+const controls=new THREE.OrbitControls(camera,canvas);
+controls.enableDamping=true;controls.dampingFactor=.08;controls.minDistance=.4;controls.maxDistance=40;
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a8f96,0.65));
+const kl=new THREE.DirectionalLight(0xffffff,1.0);kl.position.set(-6,10,8);scene.add(kl);
+const fl=new THREE.DirectionalLight(0xffffff,0.45);fl.position.set(8,4,6);scene.add(fl);
+const bl=new THREE.DirectionalLight(0xdfeefa,0.5);bl.position.set(-2,6,-10);scene.add(bl);
+
+// ---------- 数据 ----------
+const loading=document.getElementById('loading');
+let meta,buf;
+try{
+  let b64;
+  if(window.__ANAT_META__){meta=window.__ANAT_META__;b64=window.__ANAT_B64__;}
+  else{meta=await (await fetch('data/anat.json')).json();
+    const r=await fetch('data/anat.b64.txt');if(!r.ok)throw new Error(r.status);b64=await r.text();}
+  const bin=atob(b64.replace(/\s+/g,''));
+  const u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);buf=u8.buffer;
+}catch(e){loading.textContent='模型加载失败，请刷新重试';return;}
+loading.hidden=true;
+
+const BONES=['hip','hipL','sacrum','l5','femur','tibia','fibula','patella','talus','calc'];
+const MUSCLE_SHADE={tfl:0xc2493d,gmax:0xb03f37,gmed:0xbe4a3e,gmin:0xa93c35,vl:0xb8433a,vi:0xa63a33,vm:0xb8433a,rf:0xbf473d,sart:0xb24139,bfl:0xa43b35,bfs:0xa93d36,st:0xad3f37,sm:0xa33a34,gasl:0xb3423a,gasm:0xb3423a,ta:0xbb463c,fl:0xb5443b,sol:0xa93d36,addm:0xa53b34,addl:0xae3f37,grac:0xb2423a};
+
+function fiberize(mat,axis,amp,period){
+  const a=axis.clone().normalize();
+  const ref=Math.abs(a.y)<0.9?new THREE.Vector3(0,1,0):new THREE.Vector3(1,0,0);
+  const u1=new THREE.Vector3().crossVectors(a,ref).normalize(),u2=new THREE.Vector3().crossVectors(a,u1).normalize();
+  mat.onBeforeCompile=sh=>{
+    sh.uniforms.uU1={value:u1};sh.uniforms.uU2={value:u2};sh.uniforms.uAmp={value:amp};sh.uniforms.uF={value:2*Math.PI/period};
+    sh.vertexShader='varying vec3 vWP;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWP=(modelMatrix*vec4(transformed,1.0)).xyz;');
+    sh.fragmentShader='varying vec3 vWP;uniform vec3 uU1;uniform vec3 uU2;uniform float uAmp;uniform float uF;\n'+sh.fragmentShader.replace('#include <color_fragment>',
+      '#include <color_fragment>\nfloat s1=abs(sin(dot(vWP,uU1)*uF));float s2=abs(sin(dot(vWP,uU2)*uF*1.13+1.7));diffuseColor.rgb*=1.0-uAmp*(1.0-s1*s2);');
+  };
+}
+function pca(pos){
+  const n=pos.length/3;let cx=0,cy=0,cz=0;for(let i=0;i<n;i++){cx+=pos[i*3];cy+=pos[i*3+1];cz+=pos[i*3+2];}cx/=n;cy/=n;cz/=n;
+  let xx=0,xy=0,xz=0,yy=0,yz=0,zz=0;
+  for(let i=0;i<n;i++){const x=pos[i*3]-cx,y=pos[i*3+1]-cy,z=pos[i*3+2]-cz;xx+=x*x;xy+=x*y;xz+=x*z;yy+=y*y;yz+=y*z;zz+=z*z;}
+  let v=new THREE.Vector3(0.1,1,0.1);
+  for(let k=0;k<30;k++){v=new THREE.Vector3(xx*v.x+xy*v.y+xz*v.z,xy*v.x+yy*v.y+yz*v.z,xz*v.x+yz*v.y+zz*v.z).normalize();}
+  return {c:new THREE.Vector3(cx,cy,cz),axis:v};
+}
+
+const P={};
+const mn=meta.min,mx=meta.max;
+for(const p of meta.parts){
+  const q=new Int16Array(buf,p.vo,p.vn*3);const pos=new Float32Array(p.vn*3);
+  for(let i=0;i<p.vn*3;i++){const ax=i%3;pos[i]=((q[i]+32767)/65534*(mx[ax]-mn[ax])+mn[ax])*0.01;}
+  const idx=new Uint32Array(buf,p.io,p.in);
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(new THREE.BufferAttribute(idx,1));g.computeVertexNormals();
+  const info=pca(pos);
+  let m;
+  if(p.k==='arms'&&P.skin){m=P.skin.mat;}
+  else if(p.k==='skin'){
+    m=new THREE.MeshStandardMaterial({color:0xe8b89c,roughness:.55,transparent:true,depthWrite:false});
+    m.userData.op={value:.4};
+    m.onBeforeCompile=sh=>{sh.uniforms.uOp=m.userData.op;
+      sh.fragmentShader='uniform float uOp;\n'+sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\nfloat rim=1.0-abs(dot(normal,normalize(vViewPosition)));gl_FragColor.a=clamp(uOp*(0.28+1.7*pow(rim,2.4)),0.0,0.92);');};
+  }else if(p.k==='itb'){
+    m=new THREE.MeshStandardMaterial({color:0x9bb6da,roughness:.3,metalness:.22,side:THREE.DoubleSide});
+    fiberize(m,info.axis,.22,0.022);
+  }else if(BONES.includes(p.k)){
+    m=new THREE.MeshStandardMaterial({color:0xe4d4b2,roughness:.7});
+  }else{
+    m=new THREE.MeshStandardMaterial({color:MUSCLE_SHADE[p.k]||0xb8433a,roughness:.5,side:THREE.DoubleSide});
+    fiberize(m,info.axis,.28,0.03);
+  }
+  if(!m.userData.base)m.userData.base=m.color.clone();
+  const mesh=new THREE.Mesh(g,m);mesh.userData.k=p.k;
+  if(p.k==='skin'||p.k==='arms')mesh.renderOrder=6;
+  if(p.k==='itb')mesh.renderOrder=4;
+  scene.add(mesh);
+  P[p.k]={mesh,mat:m,pos,base:pos.slice(),kind:(p.k==='skin'||p.k==='arms')?'skin':p.k==='itb'?'fascia':BONES.includes(p.k)?'bone':'muscle'};
+}
+
+// 脂肪垫（示意，位于髂胫束与股骨外上髁之间）
+const A=meta.anchors;
+const PAD=[A.epi[0]-2,A.epi[1]+1,A.epi[2]+6];
+// 让髂胫束在脂肪垫上方整片向外拱起，刚好盖住脂肪垫而不穿模（顺序：骨 → 脂肪垫 → 髂胫束 → 皮肤）
+const PAD_S=[.018,.095,.11];
+{const it=P.itb,b=it.base,ey=PAD[1]*.01,ez=PAD[2]*.01,limit=(PAD[0]*.01-PAD_S[0])-.0015;
+ const ell=(y,z)=>Math.hypot((y-ey)/PAD_S[1],(z-ez)/PAD_S[2]);   // 1 = 脂肪垫边缘
+ let need=0;for(let i=0;i<b.length;i+=3){if(ell(b[i+1],b[i+2])<1.15&&b[i]>limit)need=Math.max(need,b[i]-limit);}
+ for(let i=0;i<b.length;i+=3){const e=ell(b[i+1],b[i+2]);if(e<2.6&&b[i]>limit-.02){const f=e<1.15?1:.5+.5*Math.cos(Math.PI*(e-1.15)/1.45);b[i]-=need*f;}}
+ it.pos.set(b);it.mesh.geometry.attributes.position.needsUpdate=true;it.mesh.geometry.computeVertexNormals();}
+const padMat=new THREE.MeshStandardMaterial({color:0xefc54a,roughness:.45});padMat.userData.base=padMat.color.clone();
+const pad=new THREE.Mesh(new THREE.SphereGeometry(1,32,20),padMat);pad.scale.set(PAD_S[0],PAD_S[1],PAD_S[2]);pad.position.copy(mm(PAD));scene.add(pad);
+P.pad={mesh:pad,mat:padMat,kind:'fat'};pad.userData.k='pad';
+
+// 刺激光晕
+function glowTex(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,0,64,64,64);
+  g.addColorStop(0,'rgba(255,70,40,1)');g.addColorStop(.35,'rgba(240,50,30,.65)');g.addColorStop(1,'rgba(220,40,20,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);}
+const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),transparent:true,depthTest:false,depthWrite:false}));
+glow.position.copy(mm(PAD));glow.renderOrder=20;scene.add(glow);
+
+// 箭头（诱因页）
+const arrows=new THREE.Group();scene.add(arrows);arrows.visible=false;
+function arrow(from,dir,len,color){const g=new THREE.Group();const mt=new THREE.MeshBasicMaterial({color,depthTest:false,transparent:true});
+  const sh=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,len*.7,16),mt);sh.position.y=len*.35;const hd=new THREE.Mesh(new THREE.ConeGeometry(.1,len*.3,20),mt);hd.position.y=len*.85;
+  g.add(sh,hd);g.position.copy(from);g.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.clone().normalize());g.traverse(o=>o.renderOrder=21);arrows.add(g);}
+arrow(mm([110,1090,60]),new THREE.Vector3(0,-1,0),.9,0xd23d24);
+arrow(mm([-200,395,90]),new THREE.Vector3(1,0,0),.7,0xd23d24);
+arrow(mm([0,1190,60]),new THREE.Vector3(0,-1,0),.8,0x6b747b);
+arrow(mm([-125,1010,62]),new THREE.Vector3(0,-1,0),.75,0x0aa1aa);
+const ARW=[[[110,1090,60],'hip'],[[-200,395,90],'femur'],[[0,1190,60],'hip'],[[-125,1010,62],'hip']];
+
+// ---------- 骨架变形：双侧髋、膝 + 手臂摆动 ----------
+const KY=(A.epi[1]-3)*0.01,KZ=(A.knee[2]-4)*0.01;
+let HY,HZ;{const f=P.femur.base;let top=-1e9;for(let i=1;i<f.length;i+=3)top=Math.max(top,f[i]);
+  const pts=[];for(let i=0;i<f.length;i+=3)if(f[i+1]>top-0.07)pts.push([f[i],f[i+1],f[i+2]]);pts.sort((a,b)=>b[0]-a[0]);
+  const q=pts.slice(0,Math.max(5,Math.floor(pts.length*.3)));HY=q.reduce((t,v)=>t+v[1],0)/q.length-0.02;HZ=q.reduce((t,v)=>t+v[2],0)/q.length;}
+let SHY=1.42,SHZ=0;{const a=P.arms.base;let top=-1e9,zs=0,n=0;for(let i=1;i<a.length;i+=3)top=Math.max(top,a[i]);for(let i=1;i<a.length;i+=3)if(a[i]>top-0.03){zs+=a[i+1];n++;}SHZ=n?zs/n:0;}
+const PELVIS=['hip','hipL','sacrum','l5'];
+const RIGIDB={femur:0,tibia:1,fibula:1,talus:1,calc:1,patella:.55,pad:0};
+const ss=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
+function wts(k,x,y){
+  if(PELVIS.includes(k))return [0,0,1];
+  const sR=(k==='skin')?ss((0.03-x)/0.06):1;
+  if(RIGIDB[k]!==undefined)return [RIGIDB[k],1,sR];
+  return [ss((KY+0.1-y)/0.42),ss((HY+0.06-y)/0.34),sR];
+}
+const rig=[];
+for(const k in P){if(k==='pad')continue;const p=P[k];const n=p.base.length/3;
+  const wk=new Float32Array(n),wh=new Float32Array(n),sr=new Float32Array(n);
+  for(let i=0;i<n;i++){const w=k==='arms'?[0,1,p.base[i*3]<0?1:0]:wts(k,p.base[i*3],p.base[i*3+1]);wk[i]=w[0];wh[i]=w[1];sr[i]=w[2];}
+  const g=p.mesh.geometry;p.bn=g.attributes.normal.array.slice();g.computeBoundingSphere();g.boundingSphere.radius*=1.8;
+  rig.push({k,p,wk,wh,sr});}
+function rotX(y,z,cy,cz,a){const c=Math.cos(a),s=Math.sin(a),dy=y-cy,dz=z-cz;return [cy+dy*c-dz*s,cz+dy*s+dz*c];}
+const D2R=Math.PI/180;
+let pose={kR:0,hR:0,kL:0,hL:0,drop:0,add:0},poseKey='';
+let HXR=-0.09;{const f=P.femur.base;let top=-1e9;for(let i=1;i<f.length;i+=3)top=Math.max(top,f[i]);const xs=[];for(let i=0;i<f.length;i+=3)if(f[i+1]>top-0.07)xs.push(f[i]);xs.sort((a,b)=>b-a);const q=xs.slice(0,Math.max(5,Math.floor(xs.length*.3)));HXR=q.reduce((t,v)=>t+v,0)/q.length;}
+const KXR=A.knee[0]*0.01;
+function rotZ(x,y,cx,cy,a){const c=Math.cos(a),s=Math.sin(a),dx=x-cx,dy=y-cy;return [cx+dx*c-dy*s,cy+dx*s+dy*c];}
+function armAng(side){const hOpp=side?pose.hL:pose.hR;return .7*(hOpp-15)*D2R;}
+let CLAM_AX=null,CLAM_H=null,XK='',AY=0,AZ=0;{const t=P.talus.base;let top=-1e9,zs=0,n=0;for(let i=1;i<t.length;i+=3){top=Math.max(top,t[i]);zs+=t[i+1];n++;}AY=top-0.12;AZ=zs/n;}
+function xform(x,y,z,wk,wh,s,out){
+  let aa=0;if(pose.aR||pose.aL){const wa=(XK==='tibia'||XK==='fibula')?0:(XK==='talus'||XK==='calc')?1:ss((AY+0.12-y)/0.3);if(wa){aa=-(s*(pose.aR||0)+(1-s)*(pose.aL||0))*D2R*wa;const r=rotX(y,z,AY,AZ,aa);y=r[0];z=r[1];}}
+  const ak=(s*pose.kR+(1-s)*pose.kL)*D2R*wk,ah=-(s*pose.hR+(1-s)*pose.hL)*D2R*wh;
+  let r=rotX(y,z,KY,KZ,ak);r=rotX(r[0],r[1],HY,HZ,ah);y=r[0];z=r[1];
+  let tz=0;
+  if(pose.drop||pose.add){const ad=pose.add*D2R,dr=pose.drop*D2R,wr=wh*s,wsk=wk*s,wu=1-wr;
+    if(wsk){const q=rotZ(x,y,KXR,KY,-1.5*ad*wsk);x=q[0];y=q[1];}
+    if(wr){const q=rotZ(x,y,HXR,HY,ad*wr);x=q[0];y=q[1];}
+    if(wu){const q=rotZ(x,y,HXR,HY,-dr*wu);x=q[0];y=q[1];}
+    tz=-1.5*ad*wsk+ad*wr-dr*wu;}
+  {const w=wh*s;if(w&&pose.abd){const a=-pose.abd*D2R*w,q=rotZ(x,y,HXR,HY,a);x=q[0];y=q[1];tz+=a;}
+   if(w&&pose.clam&&CLAM_AX){const a=pose.clam*D2R*w,c=Math.cos(a),sn=Math.sin(a),k=CLAM_AX,px=x-CLAM_H.x,py=y-CLAM_H.y,pz=z-CLAM_H.z,d=(k.x*px+k.y*py+k.z*pz)*(1-c);
+     x=CLAM_H.x+px*c+(k.y*pz-k.z*py)*sn+k.x*d;y=CLAM_H.y+py*c+(k.z*px-k.x*pz)*sn+k.y*d;z=CLAM_H.z+pz*c+(k.x*py-k.y*px)*sn+k.z*d;}}
+  out[0]=x;out[1]=y;out[2]=z;out[3]=ak+ah+aa;out[4]=tz;
+}
+const tmp=[0,0,0,0,0];
+function applyPose(){
+  const key=[pose.kR,pose.hR,pose.kL,pose.hL,pose.drop,pose.add,pose.abd||0,pose.clam||0,pose.aR||0,pose.aL||0].map(v=>v.toFixed(2)).join();if(key===poseKey)return;poseKey=key;
+  if(pose.clam){const c0=pose.clam;pose.clam=0;CLAM_H=new THREE.Vector3(HXR,HY,HZ);const F=defP(CALC_C,'calc');CLAM_AX=F.sub(CLAM_H).normalize();pose.clam=c0;}
+  const dr=pose.drop*D2R;
+  for(const {k,p,wk,wh,sr} of rig){XK=k;const b=p.base,o=p.pos,bn=p.bn,on=p.mesh.geometry.attributes.normal.array;
+    if(k==='arms'){const aR=-armAng(1),aL=-armAng(0),cz=Math.cos(-dr),sz=Math.sin(-dr);
+      for(let i=0;i<wk.length;i++){const a=sr[i]?aR:aL,j=i*3;const r=rotX(b[j+1],b[j+2],SHY,SHZ,a);let x=b[j],y=r[0];
+        if(dr){const q=rotZ(x,y,HXR,HY,-dr);x=q[0];y=q[1];}o[j]=x;o[j+1]=y;o[j+2]=r[1];
+        const c=Math.cos(a),s=Math.sin(a);let ny=bn[j+1]*c-bn[j+2]*s,nz=bn[j+1]*s+bn[j+2]*c,nx=bn[j];
+        on[j]=nx*cz-ny*sz;on[j+1]=nx*sz+ny*cz;on[j+2]=nz;}}
+    else for(let i=0;i<wk.length;i++){const j=i*3;
+      xform(b[j],b[j+1],b[j+2],wk[i],wh[i],sr[i],tmp);o[j]=tmp[0];o[j+1]=tmp[1];o[j+2]=tmp[2];
+      const t=tmp[3],c=Math.cos(t),sn=Math.sin(t);let nx=bn[j],ny=bn[j+1]*c-bn[j+2]*sn,nz=bn[j+1]*sn+bn[j+2]*c;
+      if(tmp[4]){const cz=Math.cos(tmp[4]),sz=Math.sin(tmp[4]);const x2=nx*cz-ny*sz;ny=nx*sz+ny*cz;nx=x2;}
+      on[j]=nx;on[j+1]=ny;on[j+2]=nz;}
+    p.mesh.geometry.attributes.position.needsUpdate=true;p.mesh.geometry.attributes.normal.needsUpdate=true;}
+  const pv=defP(mm(PAD),'pad');pad.position.copy(pv);pad.rotation.x=-pose.hR*D2R;
+  glow.position.copy(defP(mm(PAD),'femur'));
+}
+function defP(v,k){XK=k;const w=wts(k,v.x,v.y);xform(v.x,v.y,v.z,w[0],w[1],w[2],tmp);return new THREE.Vector3(tmp[0],tmp[1],tmp[2]);}
+// 跑步步态（右腿；左腿相位差半个周期），单位：度
+const GH=[[0,30],[.3,-5],[.45,-12],[.62,10],[.82,45],[1,30]],GK=[[0,18],[.12,42],[.38,15],[.62,105],[.85,35],[1,18]];
+function curve(K,t){t=((t%1)+1)%1;for(let i=0;i<K.length-1;i++){const [t0,v0]=K[i],[t1,v1]=K[i+1];if(t<=t1){const u=(t-t0)/(t1-t0);return v0+(v1-v0)*(1-Math.cos(Math.PI*u))/2;}}return K[0][1];}
+let flexDeg=0,running=false,runT0=0,gaitPh=0;
+
+// ---------- 标注锚点 ----------
+const ap=(a,k)=>()=>defP(mm(a),k);
+const AN={
+  hot:ap([A.epi[0]-14,A.epi[1],A.epi[2]+6],'femur'),epi:ap(A.epi,'femur'),pad:ap(PAD,'femur'),troch:ap(A.troch,'femur'),itbTop:ap(A.itbTop,'hip'),itb:ap([A.itb[0]-4,A.itb[1],A.itb[2]],'itb'),
+  itbKnee:ap([A.epi[0]-6,A.epi[1]+60,A.epi[2]+10],'femur'),
+  gerdy:ap(A.itbLow,'tibia'),patella:ap(A.patella,'patella'),
+  tfl:ap(A.tfl,'tfl'),gmax:ap([A.gmax[0]-30,A.gmax[1]+20,A.gmax[2]-40],'gmax'),gmed:ap([A.gmed[0]-25,A.gmed[1]+20,A.gmed[2]],'gmed'),vl:ap([A.vl[0]-8,A.vl[1],A.vl[2]+12],'femur'),
+  hip:ap([A.itbTop[0]+10,A.itbTop[1]+10,A.itbTop[2]-10],'hip'),femur:ap([-85,600,78],'femur'),fibula:ap([-105,300,50],'fibula'),
+  pelvisL:ap([110,1100,60],'hip'),hipJ:()=>defP(new THREE.Vector3(HXR,HY,HZ),'hip'),pelvisC:ap([0,1060,60],'hip'),crestR:ap([A.itbTop[0]+20,A.itbTop[1]+15,A.itbTop[2]],'hip'),crestL:ap([-A.itbTop[0]-20,A.itbTop[1]+15,A.itbTop[2]],'hip'),itbMid:ap([A.itb[0]-4,A.itb[1]+40,A.itb[2]],'itb'),itbTopD:ap(A.itbTop,'itb'),kneeIn:ap([-200,395,90],'femur')
+};
+
+// ---------- 幻灯片 ----------
+const AC={med:{t:[45,10,40],o:[-560,90,-160]},medLo:{t:[45,0,60],o:[-520,-20,260]},medUp:{t:[45,120,30],o:[-900,160,-300]},leg:{t:[60,350,0],o:[1500,300,-1400]},back:{t:[60,60,20],o:[-200,150,-900]}};
+const SL=[
+ {k:'要看的地方',t:'请医生检查这 5 个位置（左脚，从内侧看）',cam:AC.med,skin:.12,muscles:'normal',focus:['tibia','talus','calc'],hl:{},glow:0,
+  pose:{aR:0},tload:.3,tzone:true,pain:true,
+  heat:{calf:.5,glute:.3,quad:.3,itb:0},
+  labels:[['tpTop','④ 内踝后上方：肌腱沿线','',-240,-60],['mall','② 内踝骨头本身','',-230,-25],['tp','① 主要痛点：内踝后下方','hot',-250,15],['nav','③ 足舟骨（肌腱止点）','',-200,55],['arch','⑤ 足底内侧 / 跗管','',-190,95]],
+  body:`<p><b>给医生的一句话：</b>12 月 6 日跑完清迈 UTMB（约 20 km 下坡路跑 + 拄杖上坡）后，<span class="hot">左脚内踝下方</span>痛。按软组织痛；抗阻内翻痛；单腿踮脚时脚跟还能往内转。</p>
+  <ol class="steps">
+  <li><span class="hot"><b>内踝后下方（红色光斑）</b></span>：胫骨后肌腱拐弯处，我按着最痛的地方。<b>请医生确认是不是胫骨后肌腱或腱鞘炎。</b></li>
+  <li><b>内踝骨头本身</b>：请医生按一下骨头。如果骨头压痛，要排除应力性骨折、三角韧带损伤。</li>
+  <li><b>足舟骨（足弓内侧最高的骨头）</b>：胫骨后肌腱的止点。看止点是否压痛、有没有副舟骨。</li>
+  <li><b>内踝后上方</b>：沿肌腱往上按，看痛的范围有多长、有没有肿。</li>
+  <li><b>足底内侧 / 跗管</b>：比赛当天脚底也痛过。请医生查有没有神经受压（麻、烧灼）。</li></ol>
+  <p class="note">模型已镜像成左脚。白色那根是胫骨后肌腱，足舟骨和肌腱是按解剖位置示意画的。</p>`},
+
+ {k:'从后面看',t:'站着从后面看：请医生比较左右脚跟和足弓',cam:AC.back,skin:.14,muscles:'normal',focus:['tibia','talus','calc'],hl:{},glow:0,
+  pose:{aR:[-25,5]},poseT:2.4,tload:[.2,.8],tzone:true,pain:true,
+  heat:{calf:.6,glute:.3,quad:.3,itb:0},
+  labels:[['tp','① 痛点','hot',-180,0],['mall','② 内踝','',-150,-45]],
+  body:`<p>请医生在你<b>站着和单腿踮脚</b>时看这几点：</p>
+  <ul><li><b>脚跟是否往外歪</b>：左脚跟比右脚更往外歪吗？</li>
+  <li><b>足弓高度</b>：左足弓是否比右边低？</li>
+  <li><b>单腿踮脚</b>：左脚能不能踮到和右脚一样高？脚跟是否往内转（你自测是会转）？能连续做几次（右脚 ___ 次，左脚 ___ 次）？</li>
+  <li><b>鞋</b>：把比赛那双鞋带上，让医生看左鞋后跟和中底内侧是否塌了。</li></ul>
+  <p class="note">动画是单腿踮脚：脚跟抬起时这根肌腱用力把足弓锁住。</p>`},
+
+ {k:'检查清单',t:'可以请医生做的检查，和顺便要提的事',cam:AC.medLo,skin:.12,muscles:'normal',focus:['tibia','talus','calc'],hl:{},glow:0,
+  pose:{aR:0},tload:.3,tzone:true,pain:true,
+  heat:{calf:.5,glute:.3,quad:.3,itb:0},
+  labels:[['tp','① 胫骨后肌腱：做 B 超','hot',-230,0],['tip','② 骨头压痛时：拍片','',-210,-45],['nav','③ 足舟骨','',-170,45]],
+  body:`<p><b>检查：</b></p>
+  <ul><li><b>B 超</b>：看胫骨后肌腱有没有增粗、腱鞘积液、撕裂（①③）。首选，便宜也快。</li>
+  <li><b>X 光</b>：只有骨头压痛时才需要（②③），排除骨折、副舟骨。必要时 MRI。</li>
+  <li><b>神经检查</b>：如果脚底发麻、烧灼，请医生在内踝后下方叩一下看有没有过电感（⑤）。</li></ul>
+  <p><b>可以问医生：</b></p>
+  <ul><li>是胫骨后肌腱劳损，还是屈趾肌腱、韧带、神经的问题？</li>
+  <li>需不需要足弓支撑鞋垫？要不要停跑，多久可以恢复越野？</li>
+  <li>现在每天做「胫骨后肌等长内翻」30–45 秒 × 5，可以继续吗？</li></ul>
+  <p><b>顺便提一下：</b></p>
+  <ul><li><b>右膝外侧 / 髂胫束</b>：比赛后段刺痛；现在坐久了起来，髂胫束边上会发胀。</li>
+  <li><b>右脚</b>坐着时外侧先着地，左右脚落地方式不一样。</li></ul>`}
+];
+
+// ---------- 状态与视觉 ----------
+const muted=new THREE.Color(0x9a9a9a);
+let cur=-1,skinOn=true,glowTarget=0,glowNow=0,itbPulse=false;
+function setLook(s){
+  for(const k in P){const p=P[k];const m=p.mat;if(p.kind==='skin')continue;
+    const isF=s.focus.includes(k);
+    let mode='normal';
+    if(p.kind==='muscle'||p.kind==='fascia'||p.kind==='fat')mode=isF?'focus':(s.muscles==='hide'?'hide':(s.muscles==='ghost'?'ghost':'normal'));
+    if(p.kind==='bone')mode=isF?'focus':(s.focus.length?'dim':'normal');
+    if(k==='pad'&&!isF)mode=s.muscles==='hide'?'hide':'normal';
+    p.mesh.visible=mode!=='hide';
+    m.color.copy(m.userData.base);m.emissive.setRGB(0,0,0);
+    m.transparent=false;m.opacity=1;m.depthWrite=true;
+    if(mode==='ghost'){m.color.lerp(muted,.3);m.transparent=true;m.opacity=s.ghostOp||.26;m.depthWrite=false;}
+    if(mode==='dim'){m.color.lerp(muted,.35);}
+    if(mode==='focus'&&p.kind!=='bone'){m.emissive.copy(m.userData.base).multiplyScalar(k==='itb'?.25:.15);}
+    if(k==='itb'&&isF&&s.itbAlpha){m.transparent=true;m.opacity=s.itbAlpha;m.depthWrite=false;}
+    m.needsUpdate=true;
+  }
+  P.skin.mat.userData.op.value=s.skin;
+  P.skin.mesh.visible=P.arms.mesh.visible=skinOn;
+  arrows.visible=!!s.arrows;
+  itbPulse=!!s.arrows;
+  setHL(s.hl);
+}
+let fly=null;
+function camFor(s){
+  const t=mm(s.cam.t),o=mm(s.cam.o);
+  const asp=viewer.clientWidth/viewer.clientHeight;const f=asp<.75?1.55:asp<1.05?1.25:1;
+  return {t,p:t.clone().add(o.multiplyScalar(f))};
+}
+function flyTo(s,instant){const c=camFor(s);
+  if(instant||reduce){camera.position.copy(c.p);controls.target.copy(c.t);fly=null;return;}
+  fly={p0:camera.position.clone(),t0:controls.target.clone(),p1:c.p,t1:c.t,s:performance.now()};}
+
+const elK=document.getElementById('kicker'),elPg=document.getElementById('pg'),elT=document.getElementById('title'),elB=document.getElementById('body'),flexbox=document.getElementById('flexbox');
+const dots=document.getElementById('dots');
+SL.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','第 '+(i+1)+' 页：'+s.t);b.addEventListener('click',()=>go(i));dots.appendChild(b);});
+const labelsEl=document.getElementById('labels'),ov=document.getElementById('ov');
+let curLabels=[];
+function buildLabels(s){
+  labelsEl.innerHTML='';ov.innerHTML='';
+  const NS='http://www.w3.org/2000/svg';
+  curLabels=s.labels.map(([a,txt,kind,dx,dy,ring])=>{ring=0;
+    const el=document.createElement('div');el.className='lbl'+(kind?' '+kind:'');el.textContent=txt;labelsEl.appendChild(el);
+    const lk=(LK[a]||[a])[0];
+    if(P[lk]&&DESC[lk]){const on=()=>{const r=el.getBoundingClientRect(),v=viewer.getBoundingClientRect();setHoverKey(lk,r.left-v.left,r.bottom-v.top-10);};
+      el.addEventListener('mouseenter',on);el.addEventListener('mouseleave',()=>setHoverKey(null));el.addEventListener('click',on);el.style.cursor='help';}
+    const ln=document.createElementNS(NS,'line');ln.setAttribute('stroke-width','1.8');
+    const dot=document.createElementNS(NS,'circle');let pr=null;
+    if(ring){pr=document.createElementNS(NS,'circle');pr.setAttribute('fill','none');pr.setAttribute('stroke-width','2');ov.appendChild(pr);dot.setAttribute('stroke-width','3.5');}
+    else dot.setAttribute('r','4.5');
+    ov.appendChild(ln);ov.appendChild(dot);
+    return {a,el,ln,dot,pr,dx,dy,kind,ring:!!ring};
+  });
+  if(s.pelvis){crestRef=document.createElementNS(NS,'line');crestRef.setAttribute('stroke-dasharray','6 5');crestRef.setAttribute('stroke-width','2');crestLn=document.createElementNS(NS,'line');crestLn.setAttribute('stroke-width','3');crestTx=document.createElementNS(NS,'text');crestTx.setAttribute('font-size','12');crestTx.textContent='水平线';ov.appendChild(crestRef);ov.appendChild(crestLn);ov.appendChild(crestTx);}else{crestRef=crestLn=crestTx=null;}
+  setLabelColors();
+}
+let crestRef=null,crestLn=null,crestTx=null;
+function setLabelColors(){const cs=getComputedStyle(document.documentElement);
+  curLabels.forEach(l=>{const c=l.hov?'#f2a000':(l.kind==='hot'?cs.getPropertyValue('--hot'):l.kind==='act'?cs.getPropertyValue('--accent'):cs.getPropertyValue('--ink')).trim();
+    l.ln.setAttribute('stroke',c);l.ln.setAttribute('stroke-width',l.hov?'3':'1.8');
+    if(l.ring){l.dot.setAttribute('fill',c);l.dot.setAttribute('fill-opacity','.14');l.dot.setAttribute('stroke',c);l.pr.setAttribute('stroke',c);}
+    else{l.dot.setAttribute('fill',c);l.dot.setAttribute('stroke',cs.getPropertyValue('--surface').trim());l.dot.setAttribute('stroke-width','1.5');}});
+  if(cur>=0&&SL[cur].flex)drawInset(flexDeg);}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',setLabelColors);
+new MutationObserver(setLabelColors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+function placeLabels(now){
+  const w=viewer.clientWidth,h=viewer.clientHeight,sc=w<560?.62:1,R=w<560?14:18;
+  if(crestLn){const cs=getComputedStyle(document.documentElement);const pr=v=>{const q=v.project(camera);return [(q.x*.5+.5)*w,(-q.y*.5+.5)*h];};
+    const a=pr(AN.crestR()),b=pr(AN.crestL()),hot=cs.getPropertyValue('--hot').trim(),mut=cs.getPropertyValue('--muted').trim();
+    const dx=b[0]-a[0];crestRef.setAttribute('x1',a[0]-30);crestRef.setAttribute('y1',a[1]);crestRef.setAttribute('x2',a[0]+dx+40);crestRef.setAttribute('y2',a[1]);crestRef.setAttribute('stroke',mut);
+    crestLn.setAttribute('x1',a[0]-30);crestLn.setAttribute('y1',a[1]-(b[1]-a[1])*30/dx);crestLn.setAttribute('x2',b[0]+40);crestLn.setAttribute('y2',b[1]+(b[1]-a[1])*40/dx);crestLn.setAttribute('stroke',pD>.15&&weak?hot:mut);
+    crestTx.setAttribute('x',a[0]+dx+44);crestTx.setAttribute('y',a[1]+4);crestTx.setAttribute('fill',mut);}
+  const ph=reduce?0.4:((now||0)%1600)/1600;
+  curLabels.forEach(l=>{
+    const v=AN[l.a]().applyMatrix4(scene.matrixWorld).project(camera);const x=(v.x*.5+.5)*w,y=(-v.y*.5+.5)*h;
+    const ew=l.el.offsetWidth,eh=l.el.offsetHeight;
+    let lx=x+l.dx*sc,ly=y+l.dy*sc;
+    lx=Math.max(6,Math.min(w-ew-6,l.dx<0?lx-ew:lx));ly=Math.max(40,Math.min(h-eh-44,ly-eh/2));
+    l.el.style.transform='translate('+lx+'px,'+ly+'px)';
+    const ax=lx+ew/2<x?lx+ew:lx,ay=ly+eh/2;
+    let sx=x,sy=y;
+    if(l.ring){const dx=ax-x,dy=ay-y,d=Math.hypot(dx,dy)||1;sx=x+dx/d*R;sy=y+dy/d*R;
+      l.dot.setAttribute('r',R);l.pr.setAttribute('cx',x);l.pr.setAttribute('cy',y);l.pr.setAttribute('r',R+ph*14);l.pr.setAttribute('opacity',(1-ph)*.9);}
+    l.ln.setAttribute('x1',sx);l.ln.setAttribute('y1',sy);l.ln.setAttribute('x2',ax);l.ln.setAttribute('y2',ay);
+    l.dot.setAttribute('cx',x);l.dot.setAttribute('cy',y);
+  });
+}
+
+function go(i){
+  i=Math.max(0,Math.min(SL.length-1,i));if(i===cur)return;if(secOn)setSection(false);if(liftOn)setLift(false);const first=cur<0;cur=i;const s=SL[i];
+  glow.material.depthTest=!!s.glowDepth;glow.material.needsUpdate=true;
+  elK.textContent=s.k;elPg.textContent=(i+1)+' / '+SL.length;elT.textContent=s.t;elB.innerHTML=s.body;
+  flexbox.hidden=!s.flex;pelvbox.hidden=!s.pelvis;if(s.pelvis&&s.pelvis!=='balance')setWeak(true);if(s.pelvis==='balance'){stIdx=0;stAuto=true;stT0=performance.now();stCur.lift=0;stCur.drop=0;stCur.g=0;markStory();}
+  [...dots.children].forEach((b,j)=>{if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+  document.getElementById('prev').disabled=i===0;
+  document.getElementById('next').disabled=i===SL.length-1;
+  stopPlay();setFlex(s.flex?28:0);
+  setHoverKey(null);setLook(s);buildLabels(s);flyTo(s,first);
+  glowTarget=s.glow==='flex'?null:s.glow;
+  afterGo(s);
+}
+document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+document.getElementById('next').addEventListener('click',()=>go(cur+1));
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+document.getElementById('btnReset').addEventListener('click',()=>flyTo(SL[cur]));
+document.getElementById('btnSkin').addEventListener('click',e=>{skinOn=!skinOn;P.skin.mesh.visible=P.arms.mesh.visible=skinOn;e.currentTarget.setAttribute('aria-pressed',skinOn);});
+
+// ---------- 屈膝控件与示意图 ----------
+const flexIn=document.getElementById('flex'),angOut=document.getElementById('angOut'),stateTxt=document.getElementById('stateTxt'),inset=document.getElementById('inset');
+const zoneI=d=>Math.exp(-Math.pow((d-28)/10,2));
+function setFlex(d){flexDeg=d;angOut.textContent=Math.round(d)+'°';if(document.activeElement!==flexIn)flexIn.value=Math.round(d);
+  if(d<15){stateTxt.className='';stateTxt.textContent='接近伸直：髂胫束在外上髁前方，脂肪垫几乎不受压。';}
+  else if(d<=40){stateTxt.className='hot';stateTxt.textContent='压迫区：髂胫束正压在外上髁上，脂肪垫被挤得最紧。跑步落地就在这个角度。';}
+  else{stateTxt.className='';stateTxt.textContent='深屈膝：髂胫束转到外上髁后方，压力下降。所以深蹲到底常不痛，半蹲、下坡反而痛。';}
+  drawInset(d);}
+flexIn.addEventListener('input',()=>{if(running)setRun(false);stopPlay();setFlex(+flexIn.value);});
+let playing=false,pt0=0;const playBtn=document.getElementById('play');
+function stopPlay(){playing=false;playBtn.textContent='播放跑步动作';}
+playBtn.addEventListener('click',()=>{if(running)setRun(false);if(playing){stopPlay();return;}playing=true;pt0=performance.now();playBtn.textContent='停止';});
+document.getElementById('to30').addEventListener('click',()=>{if(running)setRun(false);stopPlay();setFlex(28);});
+function drawInset(d){
+  const cs=getComputedStyle(document.documentElement);const ink=cs.getPropertyValue('--ink').trim(),mut=cs.getPropertyValue('--muted').trim(),hot=cs.getPropertyValue('--hot').trim();
+  const K=[150,112],a=d*Math.PI/180,g0=[26,50];
+  const gx=K[0]+g0[0]*Math.cos(a)-g0[1]*Math.sin(a),gy=K[1]+g0[0]*Math.sin(a)+g0[1]*Math.cos(a);
+  const top=[152,4],E=[148,96],I=zoneI(d);
+  const r=Math.round(239+(210-239)*I),g=Math.round(197+(61-197)*I),b=Math.round(74+(36-74)*I);
+  inset.innerHTML=`
+  <text x="8" y="16" font-size="11" fill="${mut}">膝外侧示意（从外侧看）</text>
+  <text x="14" y="112" font-size="11" fill="${mut}">← 后</text><text x="256" y="112" font-size="11" fill="${mut}">前 →</text>
+  <rect x="132" y="0" width="34" height="100" fill="#e4d4b2" stroke="#b9a983"/>
+  <circle cx="${K[0]}" cy="${K[1]}" r="30" fill="#e4d4b2" stroke="#b9a983"/>
+  <circle cx="${E[0]}" cy="${E[1]}" r="9" fill="#d9c69e" stroke="#b9a983"/>
+  <g transform="rotate(${d} ${K[0]} ${K[1]})"><rect x="128" y="${K[1]+26}" width="44" height="80" rx="6" fill="#e4d4b2" stroke="#b9a983"/>
+   <circle cx="${K[0]+g0[0]}" cy="${K[1]+g0[1]}" r="5" fill="#d9c69e" stroke="#b9a983"/></g>
+  <ellipse cx="${E[0]}" cy="${E[1]}" rx="${11-4*I}" ry="${15-3*I}" fill="rgb(${r},${g},${b})" opacity=".92"/>
+  ${I>.3?`<circle cx="${E[0]}" cy="${E[1]}" r="${18+6*I}" fill="none" stroke="${hot}" stroke-width="2" opacity="${I.toFixed(2)}"/>`:''}
+  <line x1="${top[0]}" y1="${top[1]}" x2="${gx}" y2="${gy}" stroke="#9fb4cd" stroke-width="9" stroke-linecap="round" opacity=".9"/>
+  <line x1="${top[0]}" y1="${top[1]}" x2="${gx}" y2="${gy}" stroke="#d6e1ee" stroke-width="3" stroke-linecap="round"/>
+  <text x="176" y="40" font-size="11" fill="${ink}">髂胫束</text>
+  <text x="124" y="50" text-anchor="end" font-size="11" fill="${ink}">股骨</text>
+  <text x="${E[0]-34}" y="${E[1]+4}" text-anchor="end" font-size="11" fill="${I>.3?hot:ink}">脂肪垫 + 外上髁</text>
+  <text x="200" y="190" font-size="11" fill="${ink}">胫骨</text>`;
+}
+
+// ---------- 描边高亮（屏幕空间轮廓）与悬停 ----------
+const maskScene=new THREE.Scene();
+const MM={a:0xff0000,h:0x00ff00,v:0x0000ff};
+for(const c in MM)MM[c]=new THREE.MeshBasicMaterial({color:MM[c],depthTest:false,depthWrite:false,side:THREE.DoubleSide});
+let hlMeshes=[],hoverMesh=null;
+function mkMask(k,ch){const src=P[k].mesh;const m=new THREE.Mesh(src.geometry,MM[ch]);m.userData.src=src;m.position.copy(src.position);m.scale.copy(src.scale);m.quaternion.copy(src.quaternion);m.renderOrder=ch==='a'?1:ch==='h'?2:3;m.frustumCulled=false;maskScene.add(m);return m;}
+function setHL(hl){hlMeshes.forEach(m=>maskScene.remove(m));hlMeshes=Object.entries(hl||{}).map(([k,c])=>mkMask(k,c));}
+const maskRT=new THREE.WebGLRenderTarget(2,2);
+const compMat=new THREE.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,
+  uniforms:{tMask:{value:maskRT.texture},uRes:{value:new THREE.Vector2(2,2)},uPx:{value:5},uA:{value:new THREE.Color(0x0aa1aa)},uH:{value:new THREE.Color(0xff3b1f)},uV:{value:new THREE.Color(0xf2a000)},uT:{value:0}},
+  vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}',
+  fragmentShader:`uniform sampler2D tMask;uniform vec2 uRes;uniform float uPx;uniform vec3 uA;uniform vec3 uH;uniform vec3 uV;uniform float uT;varying vec2 vUv;
+  void main(){vec4 c=texture2D(tMask,vUv);vec3 m=vec3(0.0);
+    for(int i=0;i<24;i++){float an=float(i)*0.2617994;vec2 d=vec2(cos(an),sin(an));
+      for(int j=1;j<=3;j++){vec4 t=texture2D(tMask,vUv+d*uPx*float(j)/3.0/uRes);m=max(m,t.rgb);}}
+    vec3 e=m*(1.0-step(0.5,c.rgb));vec3 col=vec3(0.0);float al=0.0;
+    if(e.b>0.01){col=uV;al=e.b;}else if(e.g>0.01){col=uH;al=e.g;}else if(e.r>0.01){col=uA;al=e.r;}
+    else if(c.b>0.5){col=uV;al=0.22;}else if(c.g>0.5){col=uH;al=0.16+0.12*uT;}else if(c.r>0.5){col=uA;al=0.12;}
+    gl_FragColor=vec4(col,al);}`});
+const compScene=new THREE.Scene();const quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),compMat);quad.frustumCulled=false;compScene.add(quad);
+const orthoCam=new THREE.Camera();
+function renderHL(now){
+  if(!maskScene.children.length)return;
+  maskScene.position.copy(scene.position);maskScene.rotation.copy(scene.rotation);maskScene.scale.copy(scene.scale);maskScene.children.forEach(m=>{const o=m.userData.src;m.position.copy(o.position);m.quaternion.copy(o.quaternion);m.scale.copy(o.scale);});
+  const sz=renderer.getDrawingBufferSize(new THREE.Vector2());
+  if(maskRT.width!==sz.x||maskRT.height!==sz.y){maskRT.setSize(sz.x,sz.y);}
+  compMat.uniforms.uRes.value.copy(sz);compMat.uniforms.uPx.value=4.5*renderer.getPixelRatio();
+  compMat.uniforms.uT.value=reduce?.5:.5+.5*Math.sin(now/260);
+  const cc=renderer.getClearColor(new THREE.Color()),ca=renderer.getClearAlpha();
+  renderer.setRenderTarget(maskRT);renderer.setClearColor(0x000000,0);renderer.clear();renderer.render(maskScene,camera);renderer.setRenderTarget(null);renderer.setClearColor(cc,ca);
+  renderer.autoClear=false;renderer.render(compScene,orthoCam);renderer.autoClear=true;
+}
+const DESC={hip:['右髋骨','骨盆的一侧。上缘是髂嵴，髂胫束和阔筋膜张肌从这里起始。'],hipL:['左髋骨','骨盆的另一侧，作参照。'],sacrum:['骶骨','骨盆后方正中的骨头。'],l5:['第 5 腰椎','腰椎最下面一节。'],
+ femur:['股骨','大腿骨。上端外侧是大转子，下端外侧是外上髁，痛点就在外上髁表面。'],tibia:['胫骨','小腿主骨。前外侧的 Gerdy 结节是髂胫束的止点。'],fibula:['腓骨','小腿外侧的细骨，股二头肌止于腓骨头。'],patella:['髌骨','膝盖骨，嵌在股四头肌腱里。'],talus:['距骨','脚踝处的骨头。'],calc:['跟骨','脚后跟的骨头。'],
+ itb:['髂胫束','又厚又韧的筋膜带，从髂嵴到胫骨 Gerdy 结节。不是肌肉，自己不能收缩。'],tfl:['阔筋膜张肌','髋前外侧的小肌肉，向下并入髂胫束，收缩时把它拉紧。'],gmax:['臀大肌','臀部最大的肌肉，大部分浅层纤维汇入髂胫束。'],gmed:['臀中肌','髋外侧的主要外展肌，单腿站时稳住骨盆。它无力是髂胫束疼痛的常见诱因。'],gmin:['臀小肌','在臀中肌深面，协助外展髋关节。'],
+ vl:['股外侧肌','股四头肌的外侧部分，就在髂胫束深面。泡沫轴滚大腿外侧主要压的是它。'],vi:['股中间肌','股四头肌最深的一块，贴着股骨前面。'],vm:['股内侧肌','股四头肌的内侧部分，膝盖内上方的「泪滴」。'],rf:['股直肌','股四头肌正前方的一块，跨过髋和膝。'],sart:['缝匠肌','从髋前方斜跨大腿到膝内侧，人体最长的肌肉。'],
+ bfl:['股二头肌长头','腘绳肌外侧，止于腓骨头，在髂胫束后方。'],bfs:['股二头肌短头','起于股骨，和长头一起止于腓骨头。'],st:['半腱肌','腘绳肌内侧的一块。'],sm:['半膜肌','腘绳肌内侧、较深的一块。'],gasl:['腓肠肌（外侧头）','小腿肚，起于股骨髁后方，向下形成跟腱。'],gasm:['腓肠肌（内侧头）','小腿肚，起于股骨髁后方，向下形成跟腱。'],
+ ta:['胫骨前肌','小腿前外侧，负责勾脚。'],fl:['腓骨长肌','小腿外侧，帮助脚外翻、稳住脚踝。'],sol:['比目鱼肌','在腓肠肌深面，小腿肚的主力。'],addm:['大收肌','大腿内侧最大的内收肌。'],addl:['长收肌','大腿内侧，把腿往里收。'],grac:['股薄肌','大腿最内侧的细长肌肉。'],pad:['脂肪垫（示意）','夹在髂胫束与股骨外上髁之间的脂肪和疏松组织，神经丰富，是疼痛的来源。']};
+const tip=document.getElementById('tip');
+const LK={hipJ:['femur'],itbMid:['itb'],hot:['pad','itb'],epi:['femur'],troch:['femur'],femur:['femur'],itbTop:['itb','hip'],itb:['itb'],itbKnee:['itb'],gerdy:['tibia','itb'],patella:['patella'],hip:['hip'],pad:['pad'],tfl:['tfl'],gmax:['gmax'],gmed:['gmed'],vl:['vl'],fibula:['fibula']};
+const hray=new THREE.Raycaster();const hptr=new THREE.Vector2();let hoverKey=null,hoverEv=null,lastPick=0,downXY=null;
+function setHoverKey(k,x,y){
+  if(k!==hoverKey){if(hoverMesh){maskScene.remove(hoverMesh);hoverMesh=null;}if(k)hoverMesh=mkMask(k,'v');hoverKey=k;
+    if(k){tip.innerHTML='<b>'+DESC[k][0]+'</b><span>'+DESC[k][1]+'</span>';}tip.hidden=!k;canvas.style.cursor=k?'pointer':'';curLabels.forEach(l=>{l.hov=!!k&&(LK[l.a]||[l.a]).includes(k);l.el.classList.toggle('hov',l.hov);});setLabelColors();}
+  if(k){const w=viewer.clientWidth,h=viewer.clientHeight;const tw=tip.offsetWidth,th=tip.offsetHeight;
+    let tx=x+16,ty=y+16;if(tx+tw>w-8)tx=x-tw-16;if(ty+th>h-8)ty=y-th-16;tip.style.transform='translate('+Math.max(8,tx)+'px,'+Math.max(8,ty)+'px)';}
+}
+function pickAt(cx,cy){if(secOn){setHoverKey(null);return;}const r=canvas.getBoundingClientRect();hptr.set((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1);hray.setFromCamera(hptr,camera);
+  const list=[];for(const k in P){if(P[k].kind!=='skin'&&P[k].mesh.visible&&DESC[k])list.push(P[k].mesh);}
+  const hit=hray.intersectObjects(list,false)[0];setHoverKey(hit?hit.object.userData.k:null,cx-r.left,cy-r.top);}
+canvas.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(e.buttons){setHoverKey(null);return;}hoverEv=[e.clientX,e.clientY];});
+canvas.addEventListener('pointerleave',()=>{hoverEv=null;setHoverKey(null);});
+canvas.addEventListener('pointerdown',e=>{downXY=[e.clientX,e.clientY];});
+canvas.addEventListener('pointerup',e=>{if(!downXY)return;const d=Math.hypot(e.clientX-downXY[0],e.clientY-downXY[1]);downXY=null;if(d<6&&e.pointerType!=='mouse')pickAt(e.clientX,e.clientY);});
+
+// ---------- 横切面：在膝外上髁高度横切，从上往下看层次 ----------
+let secOn=false,secGroup=null;
+function sectionLoops(pos,idx,yc){
+  const pt=new Map(),segs=[];const ek=(a,b)=>a<b?a*1e7+b:b*1e7+a;
+  for(let t=0;t<idx.length;t+=3){const v=[idx[t],idx[t+1],idx[t+2]],hits=[];
+    for(let e=0;e<3;e++){const a=v[e],b=v[(e+1)%3],ya=pos[a*3+1]-yc,yb=pos[b*3+1]-yc;
+      if((ya<0)!==(yb<0)){const k=ek(a,b);if(!pt.has(k)){const u=ya/(ya-yb);pt.set(k,[pos[a*3]+(pos[b*3]-pos[a*3])*u,pos[a*3+2]+(pos[b*3+2]-pos[a*3+2])*u]);}hits.push(k);}}
+    if(hits.length===2)segs.push(hits);}
+  const adj=new Map();segs.forEach(([a,b],i)=>{if(!adj.has(a))adj.set(a,[]);if(!adj.has(b))adj.set(b,[]);adj.get(a).push(i);adj.get(b).push(i);});
+  const used=new Uint8Array(segs.length),loops=[];
+  for(let i=0;i<segs.length;i++){if(used[i])continue;used[i]=1;const loop=[segs[i][0]];let c=segs[i][1];
+    while(c!==loop[0]){loop.push(c);const nx=(adj.get(c)||[]).find(j=>!used[j]);if(nx===undefined)break;used[nx]=1;c=segs[nx][0]===c?segs[nx][1]:segs[nx][0];}
+    if(loop.length>=3)loops.push(loop.map(k=>pt.get(k)));}
+  return loops;
+}
+const SEC_Y=PAD[1]*0.01,secAnchor={};
+function buildSection(){
+  const g=new THREE.Group(),yc=SEC_Y;
+  const addLoop=(L,col,ro,op)=>{const sh=new THREE.Shape(L.map(([x,z])=>new THREE.Vector2(x,-z)));
+    const m=new THREE.Mesh(new THREE.ShapeGeometry(sh),new THREE.MeshBasicMaterial({color:col,side:THREE.DoubleSide,transparent:true,opacity:op,depthTest:false,depthWrite:false}));
+    m.rotation.x=-Math.PI/2;m.position.y=yc;m.renderOrder=ro;g.add(m);
+    const ln=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(L.map(([x,z])=>new THREE.Vector3(x,yc,z))),new THREE.LineBasicMaterial({color:new THREE.Color(col).multiplyScalar(.55),depthTest:false,transparent:true}));
+    ln.renderOrder=ro+.5;g.add(ln);};
+  const minX=(loops)=>{let best=null;loops.forEach(L=>L.forEach(q=>{if(q[0]<0&&(!best||q[0]<best[0]))best=q;}));return best;};
+  for(const k in P){if(k==='arms'||k==='pad')continue;const p=P[k];if(!p.mesh.visible&&p.kind!=='skin'&&p.kind!=='muscle')continue;
+    const col=p.kind==='skin'?0xe0a98a:p.kind==='bone'?0xdcc497:p.kind==='fascia'?0x3f7fd6:0xc04a3f;
+    const ro=p.kind==='skin'?30:p.kind==='muscle'?31:p.kind==='bone'?32:33;
+    const loops=sectionLoops(p.pos,p.mesh.geometry.index.array,yc).filter(L=>L.length>8);
+    loops.forEach(L=>addLoop(L,col,ro,p.kind==='skin'?.28:p.kind==='muscle'?.85:1));
+    if(k==='itb')loops.forEach(L=>{const pts=L.filter((_,i)=>i%2===0).map(([x,z])=>new THREE.Vector3(x,yc,z));if(pts.length<4)return;
+      const tube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,true),Math.max(40,pts.length*2),.0016,8,true),new THREE.MeshBasicMaterial({color:0x2f6fd0,depthTest:false,transparent:true}));tube.renderOrder=35;g.add(tube);});
+    if(k==='itb'&&loops.length){let best=null,bd=1e9;const pc=[PAD[0]*.01,PAD[2]*.01];loops.forEach(L=>L.forEach(q=>{const d=Math.hypot(q[0]-pc[0],q[1]-pc[1]);if(q[0]<pc[0]&&d<bd){bd=d;best=q;}}));if(best)secAnchor.itb=new THREE.Vector3(best[0]-.001,yc,best[1]);}
+    if(k==='femur'){const q=minX(loops);if(q)secAnchor.bone=new THREE.Vector3(q[0]+.006,yc,q[1]);}
+    if(k==='skin'){const q=minX(loops);if(q)secAnchor.skin=new THREE.Vector3(q[0],yc,q[1]);}}
+  // 脂肪垫（椭球）截面
+  const c=pad.position,sy=pad.scale.y,dy=(yc-c.y)/sy;
+  if(Math.abs(dy)<1){const f=Math.sqrt(1-dy*dy),rx=pad.scale.x*f,rz=pad.scale.z*f,L=[];for(let i=0;i<48;i++){const a=i/48*Math.PI*2;L.push([c.x+rx*Math.cos(a),c.z+rz*Math.sin(a)]);}
+    addLoop(L,0xf2b632,34,1);secAnchor.pad=new THREE.Vector3(c.x,yc,c.z);}
+  return g;
+}
+AN.secItb=()=>(secAnchor.itb||mm(PAD)).clone();AN.secPad=()=>(secAnchor.pad||mm(PAD)).clone();AN.secBone=()=>(secAnchor.bone||mm(A.epi)).clone();AN.secSkin=()=>(secAnchor.skin||mm(PAD)).clone();
+const SEC_LABELS=[['secSkin','皮肤（最外层）','',-120,-40],['secItb','髂胫束（外面压）','act',-150,-110],['secPad','脂肪垫（夹在中间）','hot',-150,110],['secBone','股骨外上髁（里面顶）','',140,-30]];
+const secPlane=new THREE.Plane(new THREE.Vector3(0,-1,0),SEC_Y);
+function setSection(on){
+  if(on===secOn)return;secOn=on;const btn=document.getElementById('secBtn');
+  if(on){if(running)setRun(false);stopPlay();setHoverKey(null);setHL({});
+    if(secGroup)scene.remove(secGroup);secGroup=buildSection();scene.add(secGroup);
+    for(const k in P){P[k].secVis=P[k].mesh.visible;P[k].mesh.visible=false;}
+    buildLabels({labels:SEC_LABELS});
+    const t=new THREE.Vector3(PAD[0]*.01+.004,SEC_Y,PAD[2]*.01+.01);
+    const asp=viewer.clientWidth/viewer.clientHeight,f=asp<.75?1.5:asp<1.05?1.2:1;
+    fly={p0:camera.position.clone(),t0:controls.target.clone(),p1:t.clone().add(new THREE.Vector3(-.02,.78,.12).multiplyScalar(f)),t1:t,s:performance.now()};
+    if(btn)btn.textContent='回到立体视角';}
+  else{if(secGroup){scene.remove(secGroup);secGroup=null;}
+    for(const k in P){if(P[k].secVis!==undefined)P[k].mesh.visible=P[k].secVis;}
+    setLook(SL[cur]);buildLabels(SL[cur]);flyTo(SL[cur]);if(btn)btn.textContent='横切面：看清里外层次';}
+}
+window.__section=setSection;
+// ---------- 爆炸图：膝外侧 骨 → 脂肪垫 → 髂胫束 → 皮肤 沿内外方向一层层拉开 ----------
+let liftOn=false,lift=0;
+const EX={pad:-.2,itb:-.55,skin:-.95};
+const LIFT_DX=EX.itb;
+// 只取膝外侧一小片皮肤，避免整张皮肤平移
+const skinPatch=(()=>{const p=P.skin,pos=p.base,idx=p.mesh.geometry.index.array,c=mm(PAD),R=.42,keep=[];
+  const ok=i=>{const x=pos[i*3],y=pos[i*3+1],z=pos[i*3+2];return x<c.x-.05&&Math.hypot(y-c.y,z-c.z)<R;};
+  for(let t=0;t<idx.length;t+=3)if(ok(idx[t])&&ok(idx[t+1])&&ok(idx[t+2]))keep.push(idx[t],idx[t+1],idx[t+2]);
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos.slice(),3));g.setIndex(keep);g.computeVertexNormals();
+  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0xe8b89c,roughness:.6,transparent:true,opacity:.55,side:THREE.DoubleSide,depthWrite:false}));
+  m.visible=false;m.renderOrder=7;scene.add(m);return m;})();
+const skinAnchor=(()=>{const c=mm(PAD),pos=P.skin.base;let best=null,bd=1e9;for(let i=0;i<pos.length;i+=3){if(pos[i]>c.x)continue;const d=Math.hypot(pos[i+1]-c.y,pos[i+2]-c.z);if(d<bd){bd=d;best=new THREE.Vector3(pos[i],pos[i+1],pos[i+2]);}}return best||c;})();
+AN.liftItb=()=>AN.itbKnee().add(new THREE.Vector3(EX.itb*lift,0,0));
+AN.expPad=()=>AN.pad().add(new THREE.Vector3(EX.pad*lift,0,0));
+AN.expSkin=()=>skinAnchor.clone().add(new THREE.Vector3(EX.skin*lift,0,0));
+AN.expItb=()=>{const c=mm(PAD);return new THREE.Vector3(c.x-.075+EX.itb*lift,c.y,c.z);};
+const LIFT_LABELS=[['expSkin','① 皮肤（最外层）','',-120,-120],['liftItb','② 髂胫束（从外面压）','act',-150,-60],['expPad','③ 脂肪垫（夹在中间，会疼）','hot',-130,110],['epi','④ 股骨外上髁（最里面的骨头）','',150,60]];
+let expLine=null;
+function setLift(on){
+  if(on===liftOn)return;liftOn=on;const btn=document.getElementById('liftBtn');
+  if(on){if(running)setRun(false);stopPlay();setHoverKey(null);buildLabels({labels:LIFT_LABELS});
+    for(const k in P){if(P[k].kind==='muscle')P[k].mesh.visible=false;}P.itb.mat.opacity=.9;
+    expLine=document.createElementNS('http://www.w3.org/2000/svg','polyline');expLine.setAttribute('fill','none');expLine.setAttribute('stroke-dasharray','6 6');expLine.setAttribute('stroke-width','1.6');ov.insertBefore(expLine,ov.firstChild);
+    const t=mm(PAD).add(new THREE.Vector3(-.55,0,0));
+    const asp=viewer.clientWidth/viewer.clientHeight,f=asp<.75?1.6:asp<1.05?1.25:1;
+    fly={p0:camera.position.clone(),t0:controls.target.clone(),p1:t.clone().add(new THREE.Vector3(-.95,.75,2.6).multiplyScalar(f)),t1:t,s:performance.now()};
+    if(btn)btn.textContent='合回去';}
+  else{expLine=null;setLook(SL[cur]);buildLabels(SL[cur]);flyTo(SL[cur]);if(btn)btn.textContent='爆炸图：把这几层拉开看';}
+}
+function drawExpLine(){if(!expLine)return;const w=viewer.clientWidth,h=viewer.clientHeight;
+  const pts=[AN.epi(),AN.expPad(),AN.expItb(),AN.expSkin()].map(v=>{const q=v.project(camera);return ((q.x*.5+.5)*w).toFixed(1)+','+((-q.y*.5+.5)*h).toFixed(1);});
+  expLine.setAttribute('points',pts.join(' '));expLine.setAttribute('stroke',getComputedStyle(document.documentElement).getPropertyValue('--muted').trim());}
+window.__lift=setLift;window.__explode=setLift;window.__dbg2=()=>JSON.stringify({cam:camera.position.toArray().map(v=>+v.toFixed(3)),tg:controls.target.toArray().map(v=>+v.toFixed(3)),fly:!!fly,lift,liftOn,itbx:P.itb.mesh.position.x,cur});window.__secDbg=()=>JSON.stringify({a:secAnchor,p:pad.position,y:SEC_Y,n:secGroup&&secGroup.children.length});
+elB.addEventListener('click',e=>{if(e.target&&e.target.id==='liftBtn')setLift(!liftOn);});
+
+// ---------- 膝外侧放大小窗（第 8、9 页）：实时显示脂肪垫被挤压 ----------
+let sq=0,pT=0;
+const pipCam=new THREE.PerspectiveCamera(28,1,.02,60),pipEl=document.getElementById('pip'),pipCap=document.getElementById('pipCap');
+function renderPip(){
+  const md=SL[cur].pelvis,on=((md==='drop'||md==='itb')||(!!SL[cur].phase&&PHS[phI].id==='D'&&running)||(!!SL[cur].shock))&&!secOn&&lift<.02;pipEl.hidden=!on;if(!on)return;
+  const w=viewer.clientWidth,h=viewer.clientHeight,pw=Math.round(window.__pipBig?w*.8:Math.min(w*.32,360)),ph=Math.round(pw*.9),px=w-pw-12,pb=Math.min(70,h*.1);
+  pipEl.style.left=px+'px';pipEl.style.bottom=pb+'px';pipEl.style.width=pw+'px';pipEl.style.height=ph+'px';
+  pipEl.classList.toggle('hot',pT>.4);pipCap.textContent=pT>.4?'膝外侧放大：脂肪垫被压得更狠':'膝外侧放大：脂肪垫';
+  const t=defP(mm(PAD),'pad');const tc=t.clone().add(new THREE.Vector3(-.06,0,0));pipCam.position.copy(tc).add(new THREE.Vector3(-.12,.06,1.35));pipCam.lookAt(tc);pipCam.aspect=pw/ph;pipCam.updateProjectionMatrix();
+  const keep={skin:P.skin.mesh.visible,arms:P.arms.mesh.visible,arr:arrows.visible,op:P.itb.mat.opacity,tr:P.itb.mat.transparent,dw:P.itb.mat.depthWrite,gs:glow.scale.x,mv:{}};
+  P.skin.mesh.visible=P.arms.mesh.visible=false;arrows.visible=false;P.itb.mat.transparent=true;P.itb.mat.opacity=.8;P.itb.mat.depthWrite=false;glow.scale.setScalar(keep.gs*.35);
+  for(const k in P){if(P[k].kind==='muscle'){keep.mv[k]=P[k].mesh.visible;P[k].mesh.visible=false;}}
+  const bg=new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--scene-top').trim()||'#f7f9fa');
+  const cc=renderer.getClearColor(new THREE.Color()),ca=renderer.getClearAlpha();
+  renderer.setScissorTest(true);renderer.setViewport(px,pb,pw,ph);renderer.setScissor(px,pb,pw,ph);
+  renderer.setClearColor(bg,1);renderer.autoClear=false;renderer.clear(true,true,false);renderer.render(scene,pipCam);
+  renderer.setScissorTest(false);renderer.setViewport(0,0,w,h);renderer.setClearColor(cc,ca);renderer.autoClear=true;
+  P.skin.mesh.visible=keep.skin;P.arms.mesh.visible=keep.arms;arrows.visible=keep.arr;P.itb.mat.opacity=keep.op;P.itb.mat.transparent=keep.tr;P.itb.mat.depthWrite=keep.dw;glow.scale.setScalar(keep.gs);
+  for(const k in keep.mv)P[k].mesh.visible=keep.mv[k];
+  // 两侧往里夹的箭头：左边来自髂胫束，右边来自骨头
+  const q=t.clone().project(pipCam),cx=(q.x*.5+.5)*pw,cy=(-q.y*.5+.5)*ph,L=18+26*pT,g=10+6*(1-pT),sw=(2.5+3*pT).toFixed(1),op=(.25+.75*pT).toFixed(2);
+  const hot=getComputedStyle(document.documentElement).getPropertyValue('--hot').trim();
+  const arr=(x0,x1)=>{const d=Math.sign(x1-x0);return `<path d="M${x0},${cy} L${x1},${cy} M${x1-7*d},${cy-6} L${x1},${cy} L${x1-7*d},${cy+6}" stroke="${hot}" stroke-width="${sw}" fill="none" stroke-linecap="round" opacity="${op}"/>`;};
+  document.getElementById('pipSvg').innerHTML=arr(cx-g-L,cx-g)+arr(cx+g+L,cx+g)+
+    `<text x="${cx-g-L}" y="${cy-12}" font-size="11" fill="${hot}" opacity="${op}">髂胫束压</text><text x="${cx+g+4}" y="${cy-12}" font-size="11" fill="${hot}" opacity="${op}">骨头顶</text><text x="${cx}" y="${cy+30}" font-size="12" font-weight="700" text-anchor="middle" fill="${hot}">脂肪垫（痛点）</text>`;
+}
+window.__pipInfo=()=>({sq,pT});
+
+// ---------- 清迈分析：受力热力图、左腿镜像、冲击箭头、赛段回放 ----------
+const ctr=k=>{const b=P[k].base;let x=0,y=0,z=0;const n=b.length/3;for(let i=0;i<b.length;i+=3){x+=b[i];y+=b[i+1];z+=b[i+2];}return new THREE.Vector3(x/n,y/n,z/n);};
+const CALC_C=ctr('calc'),TIB_C=ctr('tibia'),GAS_C=ctr('gasl').lerp(ctr('gasm'),.5),RF_C=ctr('rf');
+AN.heel=()=>defP(CALC_C,'calc');AN.shin=()=>defP(TIB_C,'tibia');AN.calf=()=>defP(GAS_C,'gasl');AN.quad=()=>defP(RF_C,'rf');
+AN.lcalf=()=>{const c=GAS_C.clone();c.x=-c.x;return c;};
+const HAM_C=ctr('bfl'),SOL_C=ctr('sol');AN.ham=()=>defP(HAM_C,'bfl');AN.sol=()=>defP(SOL_C,'sol');const FL_C=ctr('fl');AN.fl=()=>defP(FL_C,'fl');
+Object.assign(LK,{calf:['gasl','gasm','sol'],quad:['rf','vl'],heel:['calc'],ham:['bfl','st','sm'],sol:['sol']});
+
+// 左腿：把右腿骨骼和小腿肌肉镜像过去（静止姿势时显示，用来表示左小腿）
+const leftLeg=new THREE.Group();scene.add(leftLeg);leftLeg.visible=false;
+const lcMat=new THREE.MeshStandardMaterial({color:0xb3423a,roughness:.5,side:THREE.DoubleSide});lcMat.userData.base=lcMat.color.clone();
+const lbMat=new THREE.MeshStandardMaterial({color:0xe4d4b2,roughness:.7});
+for(const k of ['femur','tibia','fibula','patella','talus','calc','gasl','gasm','sol']){
+  const b=P[k].base,pos=new Float32Array(b.length);for(let i=0;i<b.length;i++)pos[i]=i%3===0?-b[i]:b[i];
+  const src=P[k].mesh.geometry.index.array,idx=new Uint32Array(src.length);for(let i=0;i<src.length;i+=3){idx[i]=src[i];idx[i+1]=src[i+2];idx[i+2]=src[i+1];}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(new THREE.BufferAttribute(idx,1));g.computeVertexNormals();
+  leftLeg.add(new THREE.Mesh(g,BONES.includes(k)?lbMat:lcMat));}
+
+// 受力着色：灰 = 没出力，红 = 正常，橙红发光 = 超负荷，紫灰 = 没力气了
+const GROUPS={glute:['gmax','gmed','gmin'],quad:['vl','vi','vm','rf'],calf:['gasl','gasm','sol','fl'],itb:['itb','tfl'],ham:['bfl','bfs','st','sm']};
+const HN={glute:.5,quad:.5,calf:.5,itb:0,tcalf:0,lcalf:0,ham:.5};
+const HDEF={itb:0,tcalf:0,lcalf:0};
+const C_GREY=new THREE.Color(0x8d969e),C_HOT=new THREE.Color(0xff5a1f),C_TIRED=new THREE.Color(0x5d4c7a),C_ITBR=new THREE.Color(0xd23d24);
+const IDEAL_H={glute:.75,quad:.6,calf:.45,itb:.05,tcalf:0,lcalf:0};
+function heatCol(out,base,v,t){if(v<.5)out.copy(C_GREY).lerp(base,v*2);else out.copy(base).lerp(C_HOT,(v-.5)*1.6);if(t)out.lerp(C_TIRED,t*.85);}
+function heatTarget(){const s=SL[cur];if(s.phase)return phMode==='ideal'&&PHS[phI].id!=='E'?IDEAL_H:PHS[phI].heat;return s.heat;}
+const heatLeg=document.getElementById('heatLegend');
+function applyHeat(now){
+  const tg=heatTarget();heatLeg.hidden=!tg;if(!tg)return;
+  const k=reduce?1:.06;for(const g in HN){const v=tg[g]!==undefined?tg[g]:(g in HDEF?0:.5);HN[g]+=(v-HN[g])*k;}
+  const pulse=reduce?1:.75+.25*Math.sin(now/240);
+  for(const g in GROUPS){const v=HN[g];for(const key of GROUPS[g]){const p=P[key];if(!p)continue;const m=p.mat;
+    if(key==='itb'){m.color.copy(m.userData.base).lerp(C_ITBR,.75*v);m.emissive.setRGB(.5*v*pulse,.03*v,.02*v);continue;}
+    const t=g==='calf'?HN.tcalf:0;heatCol(m.color,m.userData.base,v,t);
+    m.emissive.copy(C_HOT).multiplyScalar(.45*Math.max(0,v-.6)/.4*(1-t)*pulse);}}
+  heatCol(lcMat.color,lcMat.userData.base,HN.lcalf,0);lcMat.emissive.copy(C_HOT).multiplyScalar(.45*Math.max(0,HN.lcalf-.6)/.4*pulse);
+}
+
+// 冲击箭头：从脚跟沿小腿往上传到膝盖
+const shock=new THREE.Group();scene.add(shock);shock.visible=false;
+function mkArr(){const g=new THREE.Group();const mt=new THREE.MeshBasicMaterial({color:0xff2200,depthTest:false,transparent:true});
+  const sh=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,1,14),mt);const hd=new THREE.Mesh(new THREE.ConeGeometry(.22,.45,20),mt);
+  g.add(sh,hd);g.traverse(o=>o.renderOrder=21);g.userData={mt,sh,hd};shock.add(g);return g;}
+const SA=[mkArr(),mkArr()];
+function placeArr(g,a,b){const d=b.clone().sub(a);const len=d.length(),L=Math.max(.1,len-.45);g.position.copy(a);g.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());const u=g.userData;u.sh.scale.y=L;u.sh.position.y=L/2;u.hd.position.y=L+.22;}
+function updShock(){
+  const s=SL[cur],on=!!s.shock||(!!s.phase&&PHS[phI].id==='D'&&phMode!=='ideal');shock.visible=on;if(!on)return;
+  const off=new THREE.Vector3(-.5,0,.9),h=AN.heel().add(off),sn=AN.shin().add(off),kn=AN.epi().add(off);
+  placeArr(SA[0],h,h.clone().lerp(sn,.92));placeArr(SA[1],sn,sn.clone().lerp(kn,.8));
+  const st=running&&gaitPh<.38?Math.sin(Math.PI*gaitPh/.38):running?0:.8;
+  SA[0].userData.mt.opacity=.25+.75*st;SA[1].userData.mt.opacity=.2+.8*Math.max(0,st-.15);
+}
+
+// ---------- 赛段回放 ----------
+const PHS=[
+ {id:'A',name:'A 前段上坡',x0:20,x1:200,run:false,drop:0,glow:0,tank:100,pain:0,painTxt:'安静',
+  heat:{glute:.2,quad:.45,calf:.6,itb:.05},share:{glute:15,quad:30,calf:40,itb:15},
+  t:'前段：用杖上坡，体感还好',
+  d:'上坡主要是往上推，几乎不用刹车，杖又分担了一部分，所以这一段没暴露问题。但臀不出力的习惯这时候已经在了（灰色）。',
+  q:'我用杖上坡的话，体感其实还好',
+  lab:{gmax:'臀：没怎么出力',quad:'大腿前侧：正常',calf:'小腿：主力在推',hot:'膝外侧：安静'}},
+ {id:'B',name:'B ≈20 km 下坡路跑',x0:200,x1:380,run:true,drop:.4,glow:.12,tank:25,pain:8,painTxt:'还没什么感觉（但在累积）',
+  heat:{glute:.08,quad:.6,calf:1,tcalf:.15,itb:.25},share:{glute:10,quad:30,calf:45,itb:15},
+  t:'约 20 km：大多是下坡的路跑，小腿被打满',
+  d:'下坡跑每一步都要踩刹车。臀没出力，这份刹车大多压在小腿上（橙红发光），所以它最先爆。膝外侧前面还有小腿挡着，暂时没感觉。',
+  q:'第 20 公里路跑的时候小腿会非常的酸痛……那个时候髂胫束还没什么感觉',
+  lab:{gmax:'臀：几乎没出力',quad:'大腿前侧：在刹车',calf:'小腿：刹车主力，快打满',hot:'膝外侧：还没感觉'}},
+ {id:'C',name:'C 用杖走上坡',x0:380,x1:520,run:false,drop:0,glow:0,tank:12,pain:8,painTxt:'安静',
+  heat:{glute:.15,quad:.4,calf:.9,tcalf:.55,itb:.05},share:{glute:15,quad:30,calf:40,itb:15},
+  t:'路跑后的上坡：小腿已经痛到跑不快',
+  d:'上坡本来就主要靠小腿发力，可它这时已经快没力气了（开始发紫），只能拄杖慢慢走，脚底也开始痛。上坡几乎不压膝外侧，所以髂胫束还是安静的。',
+  q:'走上坡小腿已经很痛了，就根本跑不快，就只能正常的用杖往上走……脚底也会有点痛',
+  lab:{gmax:'臀：没怎么出力',quad:'大腿前侧：正常',calf:'小腿：痛到跑不动',hot:'膝外侧：安静'}},
+ {id:'D',name:'D 后段再下坡',x0:520,x1:680,run:true,drop:1,glow:null,tank:0,pain:100,painTxt:'纯刺痛，没法下坡',
+  heat:{glute:.04,quad:.7,calf:.3,tcalf:1,itb:1},share:{glute:10,quad:30,calf:10,itb:50},
+  t:'后段再下坡：髂胫束突然纯刺痛',
+  d:'小腿没力气了（紫灰），冲击沿红色箭头直接往上传；臀也不在，骨盆往下掉、膝往里扣，髂胫束被绷紧（变红）。下坡落地时膝盖又正好在 20–30° 的压迫区，右下角小窗里的脂肪垫每一步都被狠狠压一下。',
+  q:'一旦下坡的时候，髂胫束突然开始非常非常痛，就纯刺痛了……没法任何进行正常的下坡的运动了',
+  lab:{gmax:'臀：还是没出力，骨盆在掉',quad:'大腿前侧：硬撑',calf:'小腿：没力气了',hot:'膝外侧：纯刺痛'}},
+ {id:'E',name:'E 赛后午睡',x0:680,x1:680,run:false,drop:0,glow:0,tank:null,pain:0,painTxt:'不痛（正常走路没问题）',cam:{t:[0,380,0],o:[-800,250,-3400]},
+  heat:{glute:0,quad:.15,calf:.35,tcalf:.6,itb:0,lcalf:1},share:null,
+  t:'午睡后：右膝外侧不痛了，左小腿还很痛',
+  d:'一离开下坡这个姿势，压迫就解除了，所以刺痛来得快、退得也快。小腿是真正被用透的肌肉，酸痛留得久。左小腿（镜头转到背后能看到）比右边更痛，可能是它替右边多扛了。',
+  q:'右脚的髂胫束不痛，左脚的小腿还很痛',
+  lab:{gmax:'臀：完全不酸',quad:'大腿：不酸',calf:'右小腿：酸',hot:'右膝外侧：不痛了',lcalf:'左小腿：还很痛'}}
+];
+const IDEAL_SHARE={glute:35,quad:35,calf:25,itb:5};
+const IDEAL_LAB={gmax:'臀：主力刹车',quad:'大腿前侧：分担',calf:'小腿：分担',hot:'膝外侧：几乎不受力'};
+let phI=0,phMode='you',phCamWas=false;
+const phBtns=document.getElementById('phBtns'),phProf=document.getElementById('phProf');
+PHS.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.name;b.addEventListener('click',()=>setPhase(i));phBtns.appendChild(b);});
+const SHL={glute:['臀部（髋）','#7a4fb0'],quad:['大腿前侧','#3b78c4'],calf:['小腿 / 踝','#2c9a6a'],itb:['膝外侧受压','#d23d24']};
+const phBars=document.getElementById('phBars');const PB={};
+for(const k in SHL){const r=document.createElement('div');r.className='meter';r.innerHTML=`<span style="width:72px">${SHL[k][0]}</span><i><b style="background:${SHL[k][1]};transition:width .5s"></b></i><span class="pn">0%</span>`;phBars.appendChild(r);PB[k]={b:r.querySelector('b'),n:r.querySelector('.pn')};}
+function hy(x){if(x<=200)return 150-(x-20)/180*100;if(x<=380)return 50+(x-200)/180*95;if(x<=520)return 145-(x-380)/140*80;return 65+(x-520)/160*85;}
+function drawProf(){
+  const cs=getComputedStyle(document.documentElement),mut=cs.getPropertyValue('--muted').trim(),acc=cs.getPropertyValue('--accent').trim(),hot=cs.getPropertyValue('--hot').trim(),soft=cs.getPropertyValue('--accent-soft').trim();
+  let d='M20 '+hy(20);for(let x=24;x<=680;x+=4)d+=' L'+x+' '+hy(x).toFixed(1);
+  let seg='';PHS.slice(0,4).forEach((p,i)=>{let s='M'+p.x0+' '+hy(p.x0);for(let x=p.x0+4;x<=p.x1;x+=4)s+=' L'+x+' '+hy(x).toFixed(1);
+    const on=i===phI;seg+=`<path d="${s}" fill="none" stroke="${on?(p.id==='D'?hot:acc):mut}" stroke-width="${on?7:4}" stroke-linecap="round"/><text x="${(p.x0+p.x1)/2}" y="192" text-anchor="middle" font-size="22" fill="${on?acc:mut}" font-weight="${on?700:400}">${p.id}</text>`;});
+  const p=PHS[phI],mx=p.id==='E'?680:(p.x0+p.x1)/2;
+  phProf.innerHTML=`<path d="${d} L680 170 L20 170 Z" fill="${soft}"/>${seg}
+   <line x1="380" y1="30" x2="380" y2="170" stroke="${mut}" stroke-dasharray="4 6" opacity=".6"/><text x="386" y="40" font-size="20" fill="${mut}">≈20 km</text>
+   ${p.id==='D'?`<circle cx="600" cy="${hy(600)}" r="22" fill="${hot}" opacity=".2"/><text x="600" y="${hy(600)-28}" text-anchor="middle" font-size="20" font-weight="800" fill="${hot}">刺痛</text>`:''}
+   <circle cx="${mx}" cy="${hy(mx)}" r="10" fill="${p.id==='E'?acc:mut}" stroke="#fff" stroke-width="3"/>
+   ${p.id==='E'?`<text x="672" y="${hy(680)-18}" text-anchor="end" font-size="20" fill="${acc}" font-weight="700">赛后 · 午睡</text>`:''}`;
+}
+function setPhase(i){
+  phI=i;const p=PHS[i],ideal=phMode==='ideal'&&p.id!=='E';
+  [...phBtns.children].forEach((b,j)=>{if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+  document.getElementById('phState').className=p.id==='D'&&!ideal?'hot':'';
+  document.getElementById('phState').innerHTML='<b>'+p.t+'</b><br>'+(ideal?'理想情况下：臀主力刹车、骨盆保持水平，小腿和大腿前侧分担，膝外侧几乎不受力。下坡落地时膝盖照样会经过 20–30°，但髂胫束没被绷紧，脂肪垫只是轻轻被碰一下。':p.d);
+  document.getElementById('phQuote').textContent='「'+p.q+'」';
+  const sh=ideal?IDEAL_SHARE:p.share;for(const k in PB){PB[k].b.style.width=(sh?sh[k]:0)+'%';PB[k].n.textContent=sh?sh[k]+'%':'—';}
+  document.getElementById('phMode').hidden=p.id==='E';
+  const tk=document.getElementById('phTank');tk.style.width=(p.tank==null?0:ideal?Math.max(55,p.tank):p.tank)+'%';
+  document.getElementById('phTankN').textContent=p.tank==null?'左侧仍痛':(ideal?Math.max(55,p.tank):p.tank)+'%';
+  const pv=ideal?Math.min(p.pain,8):p.pain;document.getElementById('phPain').style.width=pv+'%';document.getElementById('phPain').style.background=pv>50?'var(--hot)':'#9bb6da';
+  const pt=document.getElementById('phPainT');pt.textContent=ideal?(p.pain>50?'轻微受压，不会刺痛':p.painTxt):p.painTxt;pt.style.color=pv>50?'var(--hot)':'var(--muted)';
+  setRun(!!p.run);glowTarget=p.glow;
+  const L=ideal?IDEAL_LAB:p.lab;curLabels.forEach(l=>{if(L[l.a])l.el.textContent=L[l.a];});
+  if(p.id==='E'&&!curLabels.some(l=>l.a==='lcalf')){buildLabels({labels:SL[cur].labels.concat([['lcalf',p.lab.lcalf,'hot',110,-10]])});curLabels.forEach(l=>{if(L[l.a])l.el.textContent=L[l.a];});}
+  if(p.id!=='E'&&curLabels.some(l=>l.a==='lcalf')){buildLabels(SL[cur]);curLabels.forEach(l=>{if(L[l.a])l.el.textContent=L[l.a];});}
+  if(p.cam){flyTo({cam:p.cam});phCamWas=true;}else if(phCamWas){flyTo(SL[cur]);phCamWas=false;}
+  drawProf();
+}
+document.querySelectorAll('#phMode button').forEach(b=>b.addEventListener('click',()=>{phMode=b.dataset.m;document.querySelectorAll('#phMode button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));setPhase(phI);}));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(SL[cur].phase)drawProf();});
+let autoWas=false;
+function afterGo(s){
+  document.getElementById('phasebox').hidden=!s.phase;
+  if(s.phase){phCamWas=false;setPhase(phI);autoWas=true;}
+  else if(s.autoRun){setRun(true);autoWas=true;}
+  else if(autoWas){setRun(false);autoWas=false;}
+}
+function phaseFrame(){
+  const s=SL[cur];
+  leftLeg.visible=!running&&(!!s.leftCalf||(!!s.phase&&PHS[phI].id==='E'));
+  let pt=.5;
+  pose.abd=0;pose.clam=0;pose.aR=0;pose.aL=0;
+  if(s.pose&&!running){pt=window.__pt!=null?window.__pt:reduce?.5:(1-Math.cos(performance.now()/1000*Math.PI*2/(s.poseT||3.2)))/2;for(const q in s.pose){const v=s.pose[q];pose[q]=Array.isArray(v)?v[0]+(v[1]-v[0])*pt:v;}}
+  plantFrame(s,pt);
+  if(running&&!s.pelvis){const dv=s.phase?(phMode==='ideal'?0:PHS[phI].drop):(s.drop||0);
+    const st=gaitPh<.38?Math.sin(Math.PI*gaitPh/.38):0;pose.drop=9*dv*st;pose.add=6*dv*st;}
+}
+// 支撑脚踩住地面：把整个模型绕 X 轴转、再平移，让右脚跟回到原位，小腿保持给定的前倾角
+const KNEE_R=new THREE.Vector3(KXR,KY,KZ),XA=new THREE.Vector3(1,0,0);
+const shinAng=(k,h)=>Math.atan2(h.z-k.z,k.y-h.y);   // 小腿下端相对膝盖往前为正
+const ANK_R=new THREE.Vector3(KXR,AY,AZ);const SHIN0=shinAng(KNEE_R,ANK_R);
+const SH_C=(()=>{const a=P.arms.base;let top=-1e9;for(let i=1;i<a.length;i+=3)top=Math.max(top,a[i]);return new THREE.Vector3(0,top-0.06,SHZ);})(),Q0=new THREE.Quaternion(),EU=new THREE.Euler();
+const lerpP=(v,pt)=>Array.isArray(v)?v[0]+(v[1]-v[0])*pt:v;
+function resetScene(){if(scene.position.lengthSq()||scene.quaternion.w<0.99999){scene.position.set(0,0,0);scene.quaternion.copy(Q0);scene.updateMatrixWorld();}}
+function plantFrame(s,pt){
+  if(running||!(s.plant!=null||s.lay||s.bridge!=null)){resetScene();return;}
+  if(s.lay){const l=s.lay;EU.set(lerpP(l.rx||0,pt)*D2R,0,lerpP(l.rz||0,pt)*D2R);scene.quaternion.setFromEuler(EU);
+    const pv=new THREE.Vector3(0,HY,HZ);scene.position.copy(pv).sub(pv.clone().applyQuaternion(scene.quaternion));
+    if(l.y)scene.position.y+=l.y*0.01;scene.updateMatrixWorld();return;}
+  if(s.bridge!=null){ // 肩着地（或靠凳）+ 脚踩地：求绕 X 的转角，让肩比脚跟高 h
+    const h=lerpP(s.bridge,pt)*0.01,hl=defP(CALC_C,'calc'),dy=hl.y-SH_C.y,dz=hl.z-SH_C.z,r=Math.hypot(dy,dz),b=Math.atan2(dz,dy),ac=Math.acos(Math.max(-1,Math.min(1,-h/r)));
+    let g=ac-b;if(dy*Math.sin(g)+dz*Math.cos(g)<0)g=-ac-b;
+    scene.quaternion.setFromAxisAngle(XA,g);
+    const pv=new THREE.Vector3(0,HY,HZ);scene.position.copy(pv).sub(SH_C.clone().applyAxisAngle(XA,g));scene.position.z-=0.6;
+    scene.updateMatrixWorld();return;}
+  const L=lerpP(s.plant,pt);
+  const k=defP(KNEE_R,'tibia'),a=defP(ANK_R,'tibia'),h=defP(CALC_C,'calc');
+  const g=shinAng(k,a)-(SHIN0-L*D2R);
+  scene.quaternion.setFromAxisAngle(XA,g);
+  scene.position.copy(CALC_C).sub(h.clone().applyAxisAngle(XA,g));
+  scene.updateMatrixWorld();
+}
+window.__phase=i=>setPhase(i);window.__go=i=>go(i);window.__shk=()=>({vis:shock.visible,p:SA.map(g=>g.position.toArray().map(v=>+v.toFixed(2))),s:0,op:SA.map(g=>g.userData.mt.opacity)});
+window.__wp=()=>{const o={};for(const n of ['hip','knee','heel','troch','patella']){if(!AN[n])continue;const v=AN[n]().applyMatrix4(scene.matrixWorld);o[n]=[v.x,v.y,v.z].map(a=>Math.round(a*100));}o.SH=[SH_C.x,SH_C.y,SH_C.z].map(a=>Math.round(a*100));return o;};
+window.__cam=(t,o)=>{const s=SL[cur];s.cam={t,o};flyTo(s,true);};
+window.__S=()=>SL[cur];
+// ---------- 左脚内踝下方：左右镜像、内踝、胫骨后肌腱、足舟骨、坡面 ----------
+scene.scale.x=-1;  // 整个模型镜像成左腿
+const MED={};
+{ // 基准姿势（右腿）坐标：内侧 = x 变大的方向（靠近身体中线）
+  const t=P.tibia.base;let mi=0,my=1e9;for(let i=0;i<t.length;i+=3)if(t[i+1]<my){my=t[i+1];mi=i;}
+  let cx=0,cy=0,cz=0,n=0,pzMin=1e9;for(let i=0;i<t.length;i+=3)if(t[i+1]<my+0.3){cx+=t[i];cy+=t[i+1];cz+=t[i+2];n++;pzMin=Math.min(pzMin,t[i+2]);}
+  MED.tip=new THREE.Vector3(t[mi],my,t[mi+2]);                 // 内踝尖
+  MED.mall=new THREE.Vector3(cx/n,cy/n,cz/n);                   // 内踝中心
+  const a=P.talus.base;let hz=-1e9,hi=0;for(let i=0;i<a.length;i+=3)if(a[i+2]>hz){hz=a[i+2];hi=i;}
+  MED.head=new THREE.Vector3(a[hi],a[hi+1],a[hi+2]);            // 距骨头（最前端）
+  MED.nav=MED.head.clone().add(new THREE.Vector3(0.12,-0.12,0.16)); // 足舟骨结节（示意）
+  const mz=MED.mall.z,px=MED.tip.x+0.06;
+  // 胫骨后肌腱走行：内踝后方往下 → 绕过内踝尖下方 → 向前到足舟骨
+  MED.path=[
+    {p:new THREE.Vector3(px-0.03,MED.mall.y+0.9,pzMin-0.02),f:0},
+    {p:new THREE.Vector3(px,MED.mall.y+0.35,pzMin-0.05),f:0},
+    {p:new THREE.Vector3(px+0.02,MED.tip.y+0.02,mz-0.2),f:0.3},
+    {p:new THREE.Vector3(px+0.04,MED.tip.y-0.14,mz+0.02),f:0.8},
+    {p:new THREE.Vector3(MED.nav.x,MED.nav.y+0.02,MED.nav.z-0.18),f:1},
+    {p:MED.nav.clone(),f:1}];
+}
+const rotA=(v,a)=>{const r=rotX(v.y,v.z,AY,AZ,a);return new THREE.Vector3(v.x,r[0],r[1]);};
+const toW=v=>{XK='tibia';xform(v.x,v.y,v.z,1,1,1,tmp);return new THREE.Vector3(tmp[0],tmp[1],tmp[2]);};
+const TN=48,TR=12;
+const tGeo=new THREE.BufferGeometry();
+const tPos=new Float32Array(TN*TR*3),tCol=new Float32Array(TN*TR*3);
+{const idx=[];for(let i=0;i<TN-1;i++)for(let j=0;j<TR;j++){const a=i*TR+j,b=i*TR+(j+1)%TR,c=(i+1)*TR+j,d=(i+1)*TR+(j+1)%TR;idx.push(a,c,b,b,c,d);}tGeo.setIndex(idx);}
+tGeo.setAttribute('position',new THREE.BufferAttribute(tPos,3));tGeo.setAttribute('color',new THREE.BufferAttribute(tCol,3));
+const tMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.4,side:THREE.DoubleSide});
+const tendon=new THREE.Mesh(tGeo,tMat);tendon.renderOrder=4;scene.add(tendon);
+const boneM=new THREE.MeshStandardMaterial({color:0xe9dcc0,roughness:.7});
+const nav=new THREE.Mesh(new THREE.SphereGeometry(.13,22,16),boneM);nav.scale.set(1.1,.8,.75);scene.add(nav);
+const zoneM=new THREE.MeshBasicMaterial({color:0xff3a1a,transparent:true,opacity:.5,depthTest:false});
+const zone=new THREE.Mesh(new THREE.SphereGeometry(.16,24,16),zoneM);zone.renderOrder=22;scene.add(zone);
+const gMat=new THREE.MeshStandardMaterial({color:0x9aa7b4,transparent:true,opacity:.35,side:THREE.DoubleSide,depthWrite:false});
+const ground=new THREE.Mesh(new THREE.BoxGeometry(5,.03,9),gMat);ground.visible=false;scene.add(ground);
+const T_BASE=new THREE.Color(0xeee3cc),T_HOT=new THREE.Color(0xff4a1a),T_ZONE=new THREE.Color(0xd8261a);
+const MW={mall:new THREE.Vector3(),tp:new THREE.Vector3(),nav:new THREE.Vector3(),top:new THREE.Vector3(),arch:new THREE.Vector3(),tip:new THREE.Vector3()};
+Object.assign(LK,{mall:['tibia'],tp:['tibia'],nav:['talus'],tpTop:['tibia'],arch:['calc'],tip:['tibia']});
+AN.mall=()=>MW.mall.clone();AN.tp=()=>MW.tp.clone();AN.nav=()=>MW.nav.clone();AN.tpTop=()=>MW.top.clone();AN.arch=()=>MW.arch.clone();AN.tip=()=>MW.tip.clone();
+let tKey='',tU=new Float32Array(TN);
+function buildTendon(){
+  const aa=-(pose.aR||0)*D2R,key=[pose.aR,pose.kR,pose.hR].map(v=>(v||0).toFixed(2)).join();if(key===tKey)return;tKey=key;
+  const pts0=MED.path.map(q=>q.p.clone().lerp(rotA(q.p,aa),q.f));
+  const cur=new THREE.CatmullRomCurve3(pts0,false,'centripetal');
+  const pts=cur.getSpacedPoints(TN-1);
+  const side=new THREE.Vector3(1,0,0),up=new THREE.Vector3(0,1,0),nrm=new THREE.Vector3(),tg=new THREE.Vector3(),sd=new THREE.Vector3();
+  for(let i=0;i<TN;i++){const u=i/(TN-1);tU[i]=u;
+    tg.copy(cur.getTangentAt(u));const ref=Math.abs(tg.x)>.8?up:side;sd.copy(ref).addScaledVector(tg,-ref.dot(tg)).normalize();nrm.crossVectors(tg,sd).normalize();
+    const r=u>.9?.045+.2*(u-.9):.04;
+    for(let j=0;j<TR;j++){const a=j/TR*Math.PI*2;const p=pts[i].clone().addScaledVector(sd,Math.cos(a)*r).addScaledVector(nrm,Math.sin(a)*r*.8);
+      const q=toW(p),o=(i*TR+j)*3;tPos[o]=q.x;tPos[o+1]=q.y;tPos[o+2]=q.z;}}
+  tGeo.attributes.position.needsUpdate=true;tGeo.computeVertexNormals();tGeo.computeBoundingSphere();
+  MW.top.copy(toW(pts[4]));MW.tp.copy(toW(pts[Math.round(TN*.55)]));
+  MW.mall.copy(toW(MED.mall.clone().add(new THREE.Vector3(.08,0,0))));
+  MW.tip.copy(toW(MED.tip.clone().add(new THREE.Vector3(.06,-.02,0))));
+  const nv=rotA(MED.nav,aa);MW.nav.copy(toW(nv));nav.position.copy(MW.nav);
+  MW.arch.copy(toW(rotA(MED.head.clone().add(new THREE.Vector3(.1,-.32,-.1)),aa)));
+  zone.position.copy(toW(MED.tip.clone().lerp(rotA(MED.tip,aa),.5).add(new THREE.Vector3(.1,-.12,-.02))));
+}
+let tLoadNow=0;
+function achFrame(now){
+  const s=SL[cur],pt=window.__pt!=null?window.__pt:reduce?.5:(1-Math.cos(performance.now()/1000*Math.PI*2/(s.poseT||3.2)))/2;
+  buildTendon();
+  const L=s.tload==null?.15:Array.isArray(s.tload)?s.tload[0]+(s.tload[1]-s.tload[0])*pt:s.tload;
+  tLoadNow+=(L-tLoadNow)*(reduce?1:.15);
+  const pulse=reduce?1:.7+.3*Math.sin(now/230);
+  const c=new THREE.Color();
+  for(let i=0;i<TN;i++){c.copy(T_BASE).lerp(T_HOT,Math.min(1,tLoadNow)*.8);
+    if(s.tzone&&tU[i]>.38&&tU[i]<.72)c.lerp(T_ZONE,.5+.4*pulse);
+    for(let j=0;j<TR;j++){const o=(i*TR+j)*3;tCol[o]=c.r;tCol[o+1]=c.g;tCol[o+2]=c.b;}}
+  tGeo.attributes.color.needsUpdate=true;
+  zone.visible=!!s.pain;zoneM.opacity=.25+.3*pulse;
+  ground.visible=s.ground!=null;
+  if(ground.visible){let lo=1e9,li=0;const b=P.calc.base;for(let i=1;i<b.length;i+=3)if(b[i]<lo){lo=b[i];li=i-1;}
+    const hb=defP(new THREE.Vector3(b[li],b[li+1],b[li+2]),'calc');
+    const qs=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),-(s.ground||0)*D2R);
+    ground.quaternion.copy(scene.quaternion).invert().multiply(qs);
+    ground.position.copy(hb).add(new THREE.Vector3(0,-.02,1.2).applyQuaternion(ground.quaternion));}
+}
+window.__med=()=>{const f=v=>v.toArray().map(x=>Math.round(x*100));return {tip:f(MED.tip),mall:f(MED.mall),head:f(MED.head),nav:f(MED.nav),AY:Math.round(AY*100),AZ:Math.round(AZ*100)};};
+
+// ---------- 渲染循环 ----------
+function resize(){const w=viewer.clientWidth,h=viewer.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(viewer);resize();
+const lastD=new THREE.Vector3();
+const gaitEl=document.getElementById('gait'),mStill=document.getElementById('mStill'),mRun=document.getElementById('mRun');
+function setRun(on){running=on;runT0=performance.now();mStill.setAttribute('aria-pressed',String(!on));mRun.setAttribute('aria-pressed',String(on));gaitEl.hidden=!on;
+  if(on)stopPlay();else setFlex(SL[cur].flex?28:0);}
+mStill.addEventListener('click',()=>setRun(false));mRun.addEventListener('click',()=>setRun(true));
+function updGait(){const k=pose.kR,ph=gaitPh<.12?'右脚落地缓冲':gaitPh<.38?'右脚支撑蹬地':gaitPh<.88?'右腿腾空摆动':'右脚即将落地';
+  const hot=k>=18&&k<=38&&gaitPh<.38;gaitEl.className='gait'+(hot?' hot':'');gaitEl.textContent='右膝 '+Math.round(k)+'° · '+ph+(hot?' · 压迫区':'');}
+const pelvbox=document.getElementById('pelvbox'),pState=document.getElementById('pState'),tBar=document.getElementById('tBar'),pInset=document.getElementById('pInset');
+let weak=true,pT0=performance.now(),pD=0,pLift=1,pPh='R';
+function setWeak(w){weak=w;pT0=performance.now();document.getElementById('pStrong').setAttribute('aria-pressed',String(!w));document.getElementById('pWeak').setAttribute('aria-pressed',String(w));}
+document.getElementById('pStrong').addEventListener('click',()=>setWeak(false));document.getElementById('pWeak').addEventListener('click',()=>setWeak(true));
+const STORY=[
+ {lift:0,drop:0,g:0,t:'① 双脚站',cap:'两条腿像两根柱子，一左一右顶住骨盆。重心在正中间，两边都撑着，骨盆很稳，臀中肌几乎不用出力。'},
+ {lift:1,drop:4.5,g:0,t:'② 抬起左脚（跑步时右脚落地那一刻）',cap:'只剩右腿一根柱子，而且它顶在骨盆的右边，不在正中间。重心（灰色箭头）在支点的左边，骨盆就想往左歪。'},
+ {lift:1,drop:0,g:1,t:'③ 右臀中肌发力',cap:'右臀中肌一头连骨盆右边，一头连右大腿骨。它收紧，把骨盆右边往下拉住，就像握棍子时手腕往下压，左边就翘回来，骨盆水平。'},
+ {lift:1,drop:9,g:-1,t:'④ 如果右臀中肌没力',cap:'拉不住，骨盆左边就掉下去。肌肉在右边，掉的却是左边，所以叫「对侧骨盆下沉」。它只发生在右脚单独着地的那一下，左脚落地后就回平。'}];
+let stIdx=0,stAuto=true,stT0=performance.now();const stCur={lift:0,drop:0,g:0};
+function markStory(){document.querySelectorAll('#story button[data-i]').forEach(b=>{if(+b.dataset.i===stIdx)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+  const pb=document.getElementById('stPlay');pb.textContent=stAuto?'自动播放中':'继续自动播放';pb.setAttribute('aria-pressed',String(stAuto));}
+document.querySelectorAll('#story button[data-i]').forEach(b=>b.addEventListener('click',()=>{stIdx=+b.dataset.i;stAuto=false;markStory();}));
+document.getElementById('stPlay').addEventListener('click',()=>{stAuto=true;stT0=performance.now();markStory();});
+markStory();
+function drawStory(now){
+  const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--ink').trim(),mut=cs.getPropertyValue('--muted').trim(),acc=cs.getPropertyValue('--accent').trim(),hot=cs.getPropertyValue('--hot').trim();
+  const L=stCur.lift,dr=stCur.drop,gOn=Math.max(0,stCur.g),gW=Math.max(0,-stCur.g),H=[112,80];
+  const R=(x,y)=>{const a=dr*D2R,dx=x-H[0],dy=y-H[1];return [H[0]+dx*Math.cos(a)-dy*Math.sin(a),H[1]+dx*Math.sin(a)+dy*Math.cos(a)];};
+  const P2=a=>a[0].toFixed(1)+','+a[1].toFixed(1);
+  const hipL=R(188,80),kneeL=[hipL[0]+4*L,hipL[1]+62-20*L],footL=[kneeL[0],kneeL[1]+60-28*L];
+  const cg=R(150,62),pulse=reduce?0:3*Math.sin(now/200);
+  pInset.innerHTML=`
+  <text x="6" y="12" font-size="10" fill="${mut}">正面示意：画面左边是他的右腿</text>
+  <line x1="40" y1="44" x2="270" y2="44" stroke="${mut}" stroke-dasharray="4 4"/><text x="272" y="47" font-size="10" fill="${mut}">水平</text>
+  <line x1="20" y1="206" x2="290" y2="206" stroke="${mut}"/><text x="250" y="218" font-size="10" fill="${mut}">地面</text>
+  <path d="M${P2(R(78,42))} Q${P2(R(150,22))} ${P2(R(222,42))} L${P2(R(212,72))} Q${P2(R(188,98))} ${P2(R(150,100))} Q${P2(R(112,98))} ${P2(R(88,72))} Z" fill="#e4d4b2" stroke="#b9a983"/>
+  <text x="${R(140,80)[0]}" y="${R(140,80)[1]}" font-size="11" fill="${ink}">骨盆</text>
+  <line x1="112" y1="80" x2="116" y2="150" stroke="#d9c69e" stroke-width="11" stroke-linecap="round"/>
+  <line x1="116" y1="150" x2="116" y2="204" stroke="#d9c69e" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="98" cy="88" r="6" fill="#d9c69e"/>
+  <line x1="${hipL[0]}" y1="${hipL[1]}" x2="${kneeL[0]}" y2="${kneeL[1]}" stroke="#d9c69e" stroke-width="11" stroke-linecap="round" opacity="${1-.35*L}"/>
+  <line x1="${kneeL[0]}" y1="${kneeL[1]}" x2="${footL[0]}" y2="${footL[1]}" stroke="#d9c69e" stroke-width="10" stroke-linecap="round" opacity="${1-.35*L}"/>
+  <text x="124" y="196" font-size="11" fill="${ink}" font-weight="700">右腿</text>
+  <text x="${footL[0]+10}" y="${footL[1]-4}" font-size="11" fill="${ink}" font-weight="700">左腿${L>.5?'（抬起）':''}</text>
+  <path d="M112,80 l-11,18 h22 z" fill="${ink}" opacity=".85"/>
+  <text x="6" y="112" font-size="11" fill="${ink}" font-weight="700">支点：右髋 →</text>
+  <path d="M${P2(R(86,46))} L${P2(R(110,50))} L102,86 L94,84 Z" fill="#be4a3e" opacity="${.45+.55*gOn-.3*gW}"/>
+  <text x="4" y="34" font-size="11" fill="${acc}" font-weight="700">右臀中肌${gOn>.5?'：往下拉住':gW>.5?'：没力':''}</text>
+  ${gOn>.3?`<path d="M74,${52+pulse} v26 m-6,-8 l6,8 l6,-8" stroke="${acc}" stroke-width="3" fill="none"/>`:''}
+  <path d="M${cg[0]},${cg[1]-42} V${cg[1]-6} m-7,-9 l7,9 l7,-9" stroke="${mut}" stroke-width="3" fill="none"/>
+  <text x="${cg[0]+8}" y="${cg[1]-30}" font-size="10" fill="${mut}">重心（身体重量）</text>
+  ${stIdx===1&&L>.5?`<path d="M232,48 q12,18 0,34" stroke="${hot}" stroke-width="2" fill="none"/><path d="M226,78 l6,6 l4,-8" stroke="${hot}" stroke-width="2" fill="none"/><text x="236" y="98" font-size="10" fill="${hot}">想往左歪</text>`:''}
+  ${stIdx===3&&dr>5?`<text x="${R(222,42)[0]-20}" y="${R(222,42)[1]+30}" font-size="11" fill="${hot}" font-weight="700">左边掉下去</text>`:''}`;
+}
+function pelvisFrame(now){
+  const md=SL[cur].pelvis;
+  document.querySelector('#pelvbox .seg2').hidden=md==='balance';document.querySelector('#pelvbox .meter').hidden=md==='balance';
+  document.getElementById('story').hidden=md!=='balance';
+  if(md==='balance'){
+    if(stAuto&&now-stT0>3300){stIdx=(stIdx+1)%4;stT0=now;markStory();}
+    const tg=STORY[stIdx];for(const k of ['lift','drop','g'])stCur[k]+=(tg[k]-stCur[k])*(reduce?1:.07);
+    if(!running){pose.hL=35*stCur.lift;pose.kL=70*stCur.lift;pose.kR=6+6*stCur.lift;pose.hR=3*stCur.lift;}
+    let dropNow=stCur.drop;
+    if(running){const st=gaitPh<.38?Math.sin(Math.PI*gaitPh/.38):0;dropNow=(stIdx===3?9:stIdx===1?4.5:0)*st;}
+    pD=dropNow/9;pose.drop=dropNow;pose.add=dropNow*.6;
+    P.itb.mat.emissive.setRGB(0,0,0);P.itb.mat.color.copy(P.itb.mat.userData.base);
+    const gm=P.gmed.mat,gOn=Math.max(0,stCur.g),gWeak=Math.max(0,-stCur.g);
+    gm.color.copy(gm.userData.base).lerp(new THREE.Color(0x9a9a9a),.6*gWeak);
+    gm.emissive.copy(gm.userData.base).multiplyScalar(.12+.45*gOn*(reduce?1:.7+.3*Math.sin(now/180)));
+    pState.className=stIdx===3?'hot':'';pState.innerHTML='<b>'+tg.t+'</b><br>'+tg.cap;
+    drawStory(now);return;}
+  // d: 0 = 骨盆水平，1 = 左侧下沉到底
+  let d;
+  if(running){const ph=gaitPh;pPh=ph<.38?'R':'X';pLift=ph<.38?1:0;d=weak&&ph<.38?Math.sin(Math.PI*ph/.38):0;}
+  else{const ph=(((now-pT0)/1000)/(reduce?7:3.6))%1;
+    // 前半拍：右脚单独着地、左脚抬起；后半拍：左脚落地，两脚都撑
+    if(ph<.55){const u=ph/.55;pLift=Math.min(1,Math.sin(Math.PI*u)*1.6);d=weak?Math.sin(Math.PI*u):0;pPh='R';}
+    else{pLift=0;d=0;pPh='B';}
+    pose.hL=35*pLift;pose.kL=70*pLift;pose.kR=6+8*pLift+8*d;pose.hR=3*pLift;}
+  pD=d;pose.drop=9*d;pose.add=6*d;
+  const T=weak?d:0;pT=T;glowTarget=.15+.85*T;
+  P.itb.mat.emissive.setRGB(.55*T,.04*T,.02*T);P.itb.mat.color.copy(P.itb.mat.userData.base).lerp(new THREE.Color(0xd23d24),.65*T);
+  tBar.style.width=(12+80*T)+'%';tBar.style.background=T>.5?'var(--hot)':'#9bb6da';
+  pState.className=T>.4?'hot':'';
+  const beat=pPh==='R'?'<b>此刻：右脚单独着地，左脚在空中</b><br>':pPh==='B'?'<b>此刻：左脚也落地了，两只脚都撑着</b><br>':'<b>此刻：右脚离地</b><br>';
+  pState.innerHTML=beat+(pPh!=='R'?'骨盆回到水平。下一次右脚单独着地时，才会再掉一下。':!weak?'右臀中肌拉得住，骨盆保持水平，右膝对准脚尖，髂胫束不额外受力。'
+    :(T>.4?'右臀中肌拉不住：左侧骨盆往下掉，右大腿往里收、右膝往里扣，大腿外侧的髂胫束被拉长绷紧。':'右臀中肌拉不住，骨盆开始往左边掉…'));
+  drawPelvis(T,d,md);
+}
+function drawBalance(now){
+  const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--ink').trim(),mut=cs.getPropertyValue('--muted').trim(),acc=cs.getPropertyValue('--accent').trim();
+  const pulse=reduce?0:4*Math.sin(now/300);
+  pInset.innerHTML=`
+  <text x="6" y="12" font-size="10" fill="${mut}">正面示意：画面左边是他的右腿</text>
+  <line x1="40" y1="44" x2="270" y2="44" stroke="${mut}" stroke-dasharray="4 4"/><text x="272" y="47" font-size="10" fill="${mut}">水平</text>
+  <path d="M78,42 Q150,22 222,42 L212,72 Q188,98 150,100 Q112,98 88,72 Z" fill="#e4d4b2" stroke="#b9a983"/>
+  <text x="138" y="70" font-size="11" fill="${ink}">骨盆</text>
+  <path d="M112,80 l-12,20 h24 z" fill="${ink}" opacity=".85"/>
+  <text x="8" y="116" font-size="11" fill="${ink}" font-weight="700">支点：右髋 →</text>
+  <line x1="112" y1="100" x2="116" y2="150" stroke="#d9c69e" stroke-width="11" stroke-linecap="round"/>
+  <line x1="116" y1="150" x2="116" y2="202" stroke="#d9c69e" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="98" cy="88" r="6" fill="#d9c69e"/>
+  <path d="M86,46 L110,50 L102,86 L94,84 Z" fill="#be4a3e"/>
+  <path d="M74,${50+pulse} v28 m-6,-8 l6,8 l6,-8" stroke="${acc}" stroke-width="3" fill="none"/>
+  <text x="6" y="70" font-size="11" fill="${acc}" font-weight="700">臀中肌</text><text x="6" y="84" font-size="11" fill="${acc}" font-weight="700">往下拉</text>
+  <path d="M206,${8-pulse/2} v28 m-7,-9 l7,9 l7,-9" stroke="${mut}" stroke-width="3" fill="none"/>
+  <text x="218" y="24" font-size="11" fill="${ink}" font-weight="700">体重往下压</text>
+  <line x1="188" y1="80" x2="194" y2="122" stroke="#e6dcc8" stroke-width="10" stroke-linecap="round" opacity=".75"/>
+  <line x1="194" y1="122" x2="194" y2="154" stroke="#e6dcc8" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+  <text x="204" y="140" font-size="10" fill="${mut}">左脚抬起，没撑着</text>
+  <text x="124" y="214" font-size="10" fill="${mut}">右脚支撑</text>
+  <text x="150" y="190" font-size="11" fill="${acc}" font-weight="700">两边平衡 → 骨盆水平</text>`;
+}
+function drawPelvis(T,d,md){
+  const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--ink').trim(),mut=cs.getPropertyValue('--muted').trim(),hot=cs.getPropertyValue('--hot').trim(),acc=cs.getPropertyValue('--accent').trim();
+  const ang=9*d,H=[112,80];
+  const R=(x,y)=>{const a=ang*D2R,dx=x-H[0],dy=y-H[1];return [H[0]+dx*Math.cos(a)-dy*Math.sin(a),H[1]+dx*Math.sin(a)+dy*Math.cos(a)];};
+  const P2=a=>a[0].toFixed(1)+','+a[1].toFixed(1);
+  const knee=[120+12*d,150],foot=[116,202],troch=[98,88];
+  const crR=R(80,44),crL=R(220,44),hipL=R(188,80);
+  const L=pLift,kneeL=[hipL[0]+4*L,hipL[1]+62-20*L],footL=[kneeL[0],kneeL[1]+60-28*L];
+  const col=`rgb(${Math.round(155+(210-155)*T)},${Math.round(182+(61-182)*T)},${Math.round(218+(36-218)*T)})`;
+  const itb=[R(76,48),[knee[0]-13,knee[1]-4],[knee[0]-9,knee[1]+12]];
+  pInset.innerHTML=`
+  <text x="6" y="12" font-size="10" fill="${mut}">正面示意：画面左边是他的右腿</text>
+  <line x1="40" y1="44" x2="270" y2="44" stroke="${mut}" stroke-dasharray="4 4"/><text x="272" y="47" font-size="10" fill="${mut}">水平</text>
+  <line x1="${P2(crR).split(',')[0]}" y1="${crR[1]}" x2="${crL[0]}" y2="${crL[1]}" stroke="${d>.2&&weak?hot:mut}" stroke-width="1.5"/>
+  <path d="M${P2(R(78,42))} Q${P2(R(150,22))} ${P2(R(222,42))} L${P2(R(212,72))} Q${P2(R(188,98))} ${P2(R(150,100))} Q${P2(R(112,98))} ${P2(R(88,72))} Z" fill="#e4d4b2" stroke="#b9a983"/>
+  <text x="${R(150,70)[0]-12}" y="${R(150,70)[1]}" font-size="11" fill="${ink}">骨盆</text>
+  <line x1="${hipL[0]}" y1="${hipL[1]}" x2="${kneeL[0]}" y2="${kneeL[1]}" stroke="#e6dcc8" stroke-width="10" stroke-linecap="round" opacity=".75"/>
+  <line x1="${kneeL[0]}" y1="${kneeL[1]}" x2="${footL[0]}" y2="${footL[1]}" stroke="#e6dcc8" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+  <text x="${footL[0]+10}" y="${footL[1]-4}" font-size="10" fill="${mut}">${L>.5?'左脚在空中':'左脚着地'}</text><line x1="20" y1="206" x2="290" y2="206" stroke="${mut}"/>
+  <line x1="${H[0]}" y1="${H[1]}" x2="${knee[0]}" y2="${knee[1]}" stroke="#d9c69e" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="${troch[0]}" cy="${troch[1]}" r="6" fill="#d9c69e"/>
+  <line x1="${knee[0]}" y1="${knee[1]}" x2="${foot[0]}" y2="${foot[1]}" stroke="#d9c69e" stroke-width="10" stroke-linecap="round"/>
+  <text x="${foot[0]+12}" y="${foot[1]}" font-size="10" fill="${mut}">右脚支撑</text>
+  <path d="M${P2(R(86,46))} L${P2(R(110,50))} L${troch[0]+4},${troch[1]-2} L${troch[0]-4},${troch[1]-4} Z" fill="#be4a3e" opacity="${weak?.45:.95}"/>
+  <text x="4" y="34" font-size="11" fill="${acc}" font-weight="700">右臀中肌</text><line x1="50" y1="34" x2="${R(92,50)[0]}" y2="${R(92,50)[1]}" stroke="${acc}" stroke-width="1"/>
+  ${md==='itb'?`<polyline points="76,48 ${120-13},${150-4} ${120-9},${150+12}" fill="none" stroke="${mut}" stroke-width="2" stroke-dasharray="4 3"/><text x="4" y="214" font-size="10" fill="${mut}">灰色虚线：髂胫束原来的位置</text>`:''}
+  ${md==='itb'?`<path d="M${P2(R(98,52))} L${P2(R(106,56))} L${itb[0][0]+10},${itb[0][1]+40} L${itb[0][0]+5},${itb[0][1]+38} Z" fill="#c2493d" opacity="${.6+.4*T}"/><text x="4" y="150" font-size="11" fill="${acc}" font-weight="700">阔筋膜张肌${T>.4?'替班拽':''}</text><line x1="${T>.4?82:62}" y1="146" x2="${itb[0][0]+8}" y2="${itb[0][1]+30}" stroke="${acc}" stroke-width="1"/>`:''}
+  <polyline points="${itb.map(P2).join(' ')}" fill="none" stroke="${col}" stroke-width="${4+3*T}" stroke-linecap="round" stroke-linejoin="round"/>
+  ${T>.3?`<path d="M${itb[0][0]-1},${itb[0][1]-2} l-5,-9 l9,3z M${itb[2][0]},${itb[2][1]+3} l-2,10 l-5,-7z" fill="${hot}"/>`:''}
+  <text x="4" y="110" font-size="11" fill="${T>.4?hot:ink}" font-weight="${T>.4?700:400}">髂胫束${T>.4?'被拉紧':''}</text>
+  ${weak&&d>.3?`<path d="M${crL[0]+14},${crL[1]-8} v16 m-4,-5 l4,5 l4,-5" stroke="${hot}" stroke-width="2" fill="none"/><text x="${crL[0]-6}" y="${crL[1]+26}" font-size="10" fill="${hot}" font-weight="700">左侧下沉</text>`:''}
+  ${weak&&d>.3?`<path d="M${knee[0]-26},${knee[1]} h14 m-4,-4 l4,4 l-4,4" stroke="${hot}" stroke-width="2" fill="none"/><text x="${knee[0]+12}" y="${knee[1]+4}" font-size="10" fill="${hot}" font-weight="700">右膝内扣</text>`:''}`;
+}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function loop(now){
+  if(fly){const t=Math.min(1,(now-fly.s)/1000),e=ease(t);camera.position.lerpVectors(fly.p0,fly.p1,e);controls.target.lerpVectors(fly.t0,fly.t1,e);if(t>=1)fly=null;}
+  if(playing){const per=reduce?3.4:1.3,ph=((now-pt0)/1000/per)%1;
+    setFlex(ph<.4?8+32*Math.sin(Math.PI*ph/.4):8+72*Math.sin(Math.PI*(ph-.4)/.6));}
+  if(running){gaitPh=window.__ph!=null?window.__ph:((now-runT0)/1000/(reduce?3:1.15))%1;
+    pose.kR=curve(GK,gaitPh);pose.hR=curve(GH,gaitPh);pose.kL=curve(GK,gaitPh+.5);pose.hL=curve(GH,gaitPh+.5);
+    setFlex(pose.kR);updGait();}
+  else{pose.kR=flexDeg;pose.hR=0;pose.kL=0;pose.hL=0;}
+  pose.drop=0;pose.add=0;phaseFrame();
+  if(SL[cur].pelvis)pelvisFrame(now);
+  applyPose();
+  if(arrows.visible){arrows.children.forEach((g,i)=>{const [pp,kk]=ARW[i];g.position.copy(defP(mm(pp),kk));const md=SL[cur].pelvis;g.visible=md==='balance'?(i===2||(i===3&&stCur.g>.5)):(i<2&&(!md||(weak&&pD>.15)));});}
+  {const fk=SL[cur].follow;const d=fk?AN[fk]().sub(mm(A[fk])):new THREE.Vector3();
+   if(fly){camera.position.add(d);controls.target.add(d);}else{const sh=d.clone().sub(lastD);camera.position.add(sh);controls.target.add(sh);}lastD.copy(d);}
+  let gt=(secOn||lift>.02)?0:glowTarget===null?0.15+0.85*zoneI(flexDeg):glowTarget;if(SL[cur].phase&&glowTarget===null)gt*=HN.itb;
+  glowNow+=(gt-glowNow)*.15;
+  const pulse=reduce?1:.8+.2*Math.sin(now/220);
+  glow.material.opacity=Math.min(1,glowNow*pulse);glow.visible=glowNow>.02;
+  const gs=.22+.12*glowNow;glow.scale.set(gs,gs,gs);
+  const md=SL[cur].pelvis;sq=window.__sq!=null?window.__sq:glowTarget===null?zoneI(flexDeg):(md==='drop'||md==='itb')?pT:0;
+  if(SL[cur].phase)sq*=HN.itb;if(!SL[cur].pelvis)pT=sq;applyHeat(now);updShock();achFrame(now);
+  pad.scale.set(PAD_S[0]*(1-.55*sq),PAD_S[1]*(1+.18*sq),PAD_S[2]*(1+.18*sq));
+  padMat.color.copy(padMat.userData.base).lerp(new THREE.Color(0xd23d24),sq*.85);
+  if(itbPulse&&!SL[cur].pelvis){P.itb.mat.emissive.setRGB(.35*(.5+.5*Math.sin(now/260)),0.02,0.02);}
+  if(hoverEv&&now-lastPick>40){lastPick=now;pickAt(hoverEv[0],hoverEv[1]);hoverEv=null;}
+  {const tg=window.__expLevel!=null?window.__expLevel:(liftOn?1:0);lift+=(tg-lift)*(reduce?1:.05);if(Math.abs(tg-lift)<.002)lift=tg;
+   P.itb.mesh.position.x=EX.itb*lift;pad.position.copy(defP(mm(PAD),'pad'));pad.position.x+=EX.pad*lift;skinPatch.position.x=EX.skin*lift;skinPatch.visible=lift>.02;
+   if(lift>.02){P.skin.mesh.visible=P.arms.mesh.visible=false;}else if(!secOn){P.skin.mesh.visible=P.arms.mesh.visible=skinOn;}}
+  controls.update();renderer.render(scene,camera);renderHL(now);renderPip();placeLabels(now);drawExpLine();
+  requestAnimationFrame(loop);
+}
+go(0);
+requestAnimationFrame(loop);
+})();
+</script>
