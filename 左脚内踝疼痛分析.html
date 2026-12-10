@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>左跟腱为什么痛</title>
+<title>左脚内踝下方为什么痛</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 
 <style>
@@ -151,8 +151,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 
 <div class="wrap">
   <header>
-    <h1>左跟腱为什么痛</h1>
-    <span class="sub">基于 12-06 清迈 UTMB 赛后笔记 · 左腿 3D 解剖模型 · 共 8 页，可按 ← → 翻页 · 个人推演，不是诊断</span>
+    <h1>左脚内踝下方为什么痛</h1>
+    <span class="sub">基于 12-06 清迈 UTMB 赛后笔记 · 左脚 3D 解剖模型（内侧视角）· 共 8 页，可按 ← → 翻页 · 个人推演，不是诊断</span>
   </header>
 
   <div class="stage">
@@ -221,7 +221,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
     </section>
   </div>
 
-  <p class="foot">解剖模型来自 BodyParts3D，© The Database Center for Life Science，CC BY-SA 2.1 Japan（本页截取下半身、镜像成左腿并重新着色）。跟腱、跟骨后滑囊、鞋后跟和坡面是按解剖位置示意添加的；颜色和受力比例是按 12-06 笔记推演的示意，不是测量数据。资料来源：Obsidian《journal/2026-12-06》《health/健康日记》《journal/2026-08-08》。本页不能代替医生面诊。</p>
+  <p class="foot">解剖模型来自 BodyParts3D，© The Database Center for Life Science，CC BY-SA 2.1 Japan（本页截取下半身、镜像成左腿并重新着色）。胫骨后肌腱、足舟骨和坡面是按解剖位置示意添加的；颜色和受力比例是按 12-06 笔记推演的示意，不是测量数据。资料来源：Obsidian《journal/2026-12-06》《health/健康日记》。本页不能代替医生面诊。</p>
 </div>
 
 <script>/**
@@ -1477,94 +1477,97 @@ const AN={
 };
 
 // ---------- 幻灯片 ----------
-const AC={mid:{t:[65,200,40],o:[1150,160,-420]},side:{t:[65,60,40],o:[750,100,-300]},back:{t:[65,140,20],o:[420,160,-1150]},leg:{t:[60,350,0],o:[1500,300,-1400]},close:{t:[65,20,30],o:[480,70,-320]}};
+const AC={med:{t:[45,10,40],o:[-560,90,-160]},medLo:{t:[45,0,60],o:[-520,-20,260]},medUp:{t:[45,120,30],o:[-900,160,-300]},leg:{t:[60,350,0],o:[1500,300,-1400]},back:{t:[60,60,20],o:[-200,150,-900]}};
 const SL=[
- {k:'痛在哪',t:'左跟腱：小腿肚连到脚跟的那根「绳子」',cam:AC.back,skin:.18,muscles:'normal',focus:['gasl','gasm','sol','calc'],hl:{gasl:'a',gasm:'a',sol:'a'},glow:0,
-  pose:{aR:[-18,14]},poseT:4,tload:[.1,.45],tzone:'',
-  heat:{calf:.55,glute:.3,quad:.3,itb:0},
-  labels:[['calf','腓肠肌 + 比目鱼肌（小腿肚）','act',-230,-30],['ach','跟腱：全身最粗的肌腱','hot',-210,0],['heel','跟骨：跟腱的止点','',-190,20]],
-  body:`<p>模型已经镜像成<b>左腿</b>，从后面看。白色那根就是<span class="hot">跟腱</span>：小腿肚的两块肌肉（腓肠肌、比目鱼肌）往下收成一根肌腱，钉在脚后跟的跟骨上。</p>
-  <p>它的活很简单也很重：</p>
-  <ul><li><b>踮脚、蹬地</b>：小腿肚收缩，通过跟腱把脚跟往上拉。</li>
-  <li><b>落地、下坡</b>：脚跟往下、小腿往前压时，跟腱被拉长，一边被拉一边吃力，像一根弹簧在吸收冲击。</li></ul>
-  <p>模型里脚踝在慢慢一勾一绷：勾脚时跟腱被拉长、颜色变暖，就是它在受力。</p>
-  <p class="note">跑步时每一步跟腱要承受大约体重 6–8 倍的拉力。肌腱不像肌肉那样会酸，它累了、受伤了表现为<b>痛和发僵</b>，而且恢复得比肌肉慢得多。</p>`},
-
- {k:'两个位置',t:'先分清：痛在跟腱「中段」还是「止点」',cam:AC.side,skin:.15,muscles:'normal',focus:['calc','sol'],hl:{},glow:0,
-  pose:{aR:0},tload:.2,tzone:'both',bursa:true,
+ {k:'痛点在哪',t:'左脚内踝下方：这里走着一根「吊起足弓」的肌腱',cam:AC.med,skin:.12,muscles:'normal',focus:['tibia','talus','calc'],hl:{},glow:0,
+  pose:{aR:[-15,12]},poseT:4,tload:[.15,.45],tzone:true,pain:true,
   heat:{calf:.5,glute:.3,quad:.3,itb:0},
-  labels:[['ach','中段：脚跟上方 2–6 cm','hot',150,-30],['achIns','止点：钉在跟骨上的地方','hot',150,25],['bursa','跟骨后滑囊（黄色）','',-200,0]],
-  body:`<p>跟腱痛分两种，原因和处理都不一样。用手指从脚跟往上捏一捏，找最痛的点：</p>
-  <ul><li><span class="hot">中段</span>（脚跟上方 2–6 cm，模型上部那圈红）：这一段血供最少，反复的拉伸负荷超过它的修复速度就会痛，摸起来可能有一点增粗。<b>跑量、下坡、小腿疲劳</b>是主要原因。</li>
-  <li><span class="hot">止点</span>（正好在脚跟骨头上，模型下部那圈红）：这里除了被拉，还会在<b>勾脚</b>时被压在跟骨后上角上，前面还夹着一个<b>滑囊</b>（黄色小球）。<b>上坡、上楼、鞋后跟磨</b>会让它更痛。</li></ul>
-  <p class="note">两种都可能有，但分清主次很重要：<b>止点痛</b>的人做提踵时，脚跟<b>不能</b>放到台阶下面去，那样等于把止点按在骨头上碾。训练计划里已经按这个改了。</p>`},
+  labels:[['mall','内踝（凸起的骨头）','',-200,-40],['tp','胫骨后肌腱：绕过内踝下方','hot',-230,20],['nav','足舟骨：它的主要止点（示意）','',-200,50]],
+  body:`<p>模型已经镜像成<b>左脚</b>，从内侧看。你指的位置（红色光斑）在<b>内踝下方</b>，这里不是跟腱（跟腱在脚跟正后方），而是几根从小腿深层下来的肌腱绕过内踝后下方、钻进足底的通道。</p>
+  <p>最粗、最常出问题的那根是<span class="hot">胫骨后肌腱</span>（白色那根）：</p>
+  <ul><li>肌肉藏在小腿最深层，肌腱沿内踝后方往下，在内踝尖下面<b>拐一个弯</b>，往前钉在足舟骨上（足弓最高处的内侧），还分出纤维到足底。</li>
+  <li>它的工作是<b>把足弓吊起来</b>，并在落地时控制脚不往里塌。</li>
+  <li>拐弯的地方受力最集中、血供又差，正是它最容易劳损的位置，也就是你指的那块。</li></ul>
+  <p class="note">模型里足舟骨和这根肌腱是按解剖位置示意画上去的（原始模型没有足部小骨头）。</p>`},
 
- {k:'诱因 ①',t:'约 20 km 的下坡路跑：跟腱每一步都在被猛拉',cam:AC.mid,skin:.15,muscles:'normal',focus:['gasl','gasm','sol'],hl:{gasl:'a',sol:'a'},glow:0,
-  pose:{aR:[-15,18],kR:[12,38],hR:[25,15]},plant:[0,10],poseT:1.6,tload:[.3,1],tzone:'mid',ground:-8,
-  heat:{calf:1,glute:.08,quad:.6,itb:.1},
-  labels:[['calf','小腿肚：一直在踩刹车','hot',140,-10],['ach','跟腱中段：一次次被猛拉','hot',140,10]],
-  body:`<p>模型在重复下坡跑的一步：脚落地 → 脚踝被压成勾脚 → 小腿肚一边被拉长一边用力刹车（离心收缩）。这一下的拉力全部经过<span class="hot">跟腱</span>。</p>
-  <p>你在 12 月 6 日记下：约 20 km、大多是下坡的路跑，<b>小腿先酸透</b>，而<b>臀和大腿跑完完全不酸</b>。这意味着本来该由臀和大腿分担的刹车，大部分压在了小腿和跟腱上。</p>
-  <p>更麻烦的是顺序：<b>肌肉先累了</b>。小腿肚累了以后吸收不了冲击，同样的落地，跟腱自己要多扛一截拉力，中段就是最先吃不消的地方。</p>`},
+ {k:'可能是谁',t:'内踝下方的痛，可能来自这 4 样',cam:AC.medLo,skin:.12,muscles:'normal',focus:['tibia','talus','calc'],hl:{},glow:0,
+  pose:{aR:0},tload:.25,tzone:true,pain:true,
+  heat:{calf:.5,glute:.3,quad:.3,itb:0},
+  labels:[['tp','① 胫骨后肌腱（最可能）','hot',-230,0],['mall','内踝','',-150,-40],['arch','③ 足底内侧 / 跗管','',-200,40]],
+  body:`<p>按可能性从高到低：</p>
+  <ol class="steps">
+  <li><b>胫骨后肌腱劳损 / 腱鞘炎（最可能）</b>：痛在内踝后下方，沿着肌腱往足弓延伸；踮脚、走不平路、下坡更痛；有时那一段会有点肿。长距离越野后很常见。</li>
+  <li><b>屈趾长肌腱、屈拇长肌腱</b>：和它挤在同一条通道里，紧挨在后面。用力踮脚尖、脚趾抓地时更痛。处理方法和①基本一样。</li>
+  <li><b>跗管里的胫神经受刺激</b>：如果是<b>烧灼、发麻、过电感</b>，往脚底放射，就要考虑神经。你赛后提到「脚底也会有点痛」，如果是麻、烫的感觉要单独留意。</li>
+  <li><b>内侧三角韧带</b>：比赛里有没有<b>崴过脚</b>？如果有，痛点更贴着内踝尖下方的骨头边缘。</li></ol>
+  <p class="note">还有一个不能漏：如果按的时候<b>最痛的是骨头本身</b>（内踝尖，或足弓内侧最高处那块骨头），而且走路越来越痛，要拍片排除<b>应力性骨折</b>。</p>`},
 
- {k:'诱因 ②',t:'小腿痛了还上坡拄杖：跟腱被拉到最长、止点被压',cam:AC.side,skin:.15,muscles:'normal',focus:['calc','sol'],hl:{},glow:0,
-  pose:{aR:[10,30],kR:[15,30],hR:[20,40]},plant:[2,14],poseT:3,tload:[.45,.9],tzone:'ins',bursa:'hot',ground:14,
+ {k:'诱因 ①',t:'约 20 km 下坡路跑：每一次落地都在拽住足弓',cam:AC.medUp,skin:.15,muscles:'normal',focus:['tibia','talus','calc'],hl:{},glow:0,
+  pose:{aR:[-15,18],kR:[12,38],hR:[25,15]},plant:[0,10],poseT:1.6,tload:[.3,1],tzone:true,ground:-8,
+  heat:{calf:1,tcalf:.3,glute:.08,quad:.6,itb:.1},
+  labels:[['tp','胫骨后肌腱：一次次被猛拉','hot',-230,10],['calf','小腿：累了，减震变差','hot',-210,-30]],
+  body:`<p>脚落地的瞬间，足弓会往下塌一点、脚往内侧滚，用来吸收冲击。<span class="hot">胫骨后肌</span>的活就是在这一刻<b>一边被拉长一边拽住</b>，不让足弓塌太多（离心收缩）。</p>
+  <p>下坡冲击更大、步子更「砸」，这一下拉力成倍增加。你 12 月 6 日记下：约 20 km 大多下坡的路跑，<b>小腿先酸透，臀和大腿完全不酸</b>：</p>
+  <ul><li>臀没出力 → 膝盖往里扣 → 小腿内旋 → 足弓被往下压得更厉害，胫骨后肌腱要多扛；</li>
+  <li>小腿肚累了 → 落地减震更差 → 冲击更多压到足弓和内踝下方。</li></ul>
+  <p>越野路面不平，脚还要一直左右微调，这根肌腱几乎没有休息的时候。</p>`},
+
+ {k:'诱因 ②',t:'小腿痛了还上坡拄杖：踮脚蹬地全靠它稳住',cam:AC.medUp,skin:.15,muscles:'normal',focus:['tibia','talus','calc'],hl:{},glow:0,
+  pose:{aR:[10,-10],kR:[30,15],hR:[40,20]},plant:[14,4],poseT:2.4,tload:[.45,.95],tzone:true,ground:14,
   heat:{calf:.85,tcalf:.6,glute:.15,quad:.45,itb:.05},
-  labels:[['achIns','止点：被压在跟骨后上角','hot',150,20],['bursa','滑囊被挤扁','hot',-200,0],['achTop','小腿肚：已经没力气了','',140,-10]],
-  body:`<p>下坡路跑结束后，你小腿痛得「根本跑不快，只能正常用杖往上走」。上坡时脚踝一直处在<b>深勾脚</b>的位置，模型的坡面抬起来了，可以看到：</p>
-  <ul><li>跟腱被拉到最长，同时还要把身体往上推；</li>
-  <li>跟腱下端绕过跟骨后上角，被<b>压</b>在骨头上，前面的<span class="hot">滑囊</span>被挤扁（黄色变橙）。</li></ul>
-  <p>这时候小腿肚已经累透了（紫色），跟腱就更没有缓冲。<b>拉伸 + 压迫 + 肌肉疲劳</b>同时出现，正是最容易惹恼跟腱止点的组合。你那天还提到<b>脚底也开始痛</b>，说明整条后侧链（小腿 → 跟腱 → 足底）都在超负荷。</p>`},
+  labels:[['tp','蹬地：把脚跟拉向内侧、锁住足弓','hot',-250,10],['arch','足底：当天也开始痛','',-190,40]],
+  body:`<p>上坡每一步的最后是<b>踮脚蹬地</b>。蹬地时脚跟要往内侧一转、足弓锁紧变成一根硬杠杆，负责这件事的主力就是<span class="hot">胫骨后肌</span>。</p>
+  <p>你当天的顺序是：下坡路跑后小腿已经痛到跑不快，只能拄杖往上走，<b>脚底也开始痛</b>。小腿肚没力气（紫色）时，蹬地的活会更多压到深层的胫骨后肌和屈趾肌上。它们刚在下坡里被拉了 20 km，接着又在上坡里扛，内踝下方这段就吃不消了。</p>
+  <p class="note">「脚底也痛」和内踝下方痛连在一起，很符合胫骨后肌腱 + 足底内侧这一整套足弓支撑系统超负荷。</p>`},
 
- {k:'为什么是左边',t:'右膝在痛，左腿在替它扛',cam:AC.leg,skin:.25,muscles:'normal',focus:[],hl:{},glow:0,
-  pose:{aR:[-10,15],kR:[10,30],hR:[10,20]},plant:[0,8],poseT:2,tload:[.4,.95],tzone:'mid',
-  heat:{calf:1,tcalf:.5,glute:.1,quad:.55,itb:0},
-  labels:[['calf','左小腿：赛后一直还很痛','hot',150,-20],['ach','左跟腱','hot',150,10]],
-  body:`<p>两条腿走的是同一条路，为什么偏偏左边？最可能是<b>代偿</b>：</p>
-  <ul><li>后段右膝外侧开始刺痛，人会本能地少用右腿：右脚落地更轻、更短，身体重心偏向左边，<b>左腿接了更多次、更重的落地</b>。</li>
-  <li>拄杖上坡时也一样，更多是左腿在蹬。</li>
-  <li>赛后你写的就是「右脚的髂胫束不痛，左脚的小腿还很痛」：左小腿这一侧的负荷明显更大。</li></ul>
-  <p>另外两个可能的个人因素：</p>
-  <ul><li>8 月你记过一双鞋<b>后跟磨脚、锁跟不足</b>，如果比赛穿的鞋后跟杯也顶着左脚跟，止点会多受一份摩擦（下一页）。</li>
-  <li>两边足踝本来就不对称：你现在右脚坐着偏外侧着地，左脚如果相反偏内塌，跟腱会被斜着拉，内侧更容易痛。这个可以对着镜子看一下两边脚跟是否垂直。</li></ul>`},
+ {k:'为什么是左边',t:'右膝在痛，左脚在替它扛；两只脚的落地方式可能还相反',cam:AC.leg,skin:.25,muscles:'normal',focus:[],hl:{},glow:0,
+  pose:{aR:[-10,15],kR:[10,30],hR:[10,20]},plant:[0,8],poseT:2,tload:[.4,.95],tzone:true,
+  heat:{calf:1,tcalf:.4,glute:.1,quad:.55,itb:0},
+  labels:[['calf','左小腿：赛后一直还很痛','hot',150,-20],['tp','左内踝下方','hot',150,10]],
+  body:`<p>两个原因叠在一起：</p>
+  <ul><li><b>代偿</b>：后段右膝外侧刺痛，人会本能地少用右腿，左脚接了更多次、更重的落地和蹬地。你赛后写的是「右边髂胫束不痛，左小腿还很痛」。</li>
+  <li><b>两只脚落地方式可能相反</b>：你发现<b>右脚</b>坐着都是外侧先着地（偏旋后）。很多人两侧不对称，如果<b>左脚</b>正好相反，落地偏内侧、足弓容易往下塌（偏旋前），那每一步都在拉左边的胫骨后肌腱，正好对上痛在左内踝下方。</li></ul>
+  <p><b>怎么确认：</b>光脚站好，请人从后面拍一张两只脚跟的照片：</p>
+  <ul><li>左脚跟往外歪、内踝看起来更突出、足弓更低 → 左脚偏旋前；</li>
+  <li>再看鞋底：左鞋内侧（大脚趾那边）磨得比右鞋多，也说明同一件事。</li></ul>`},
 
- {k:'诱因 ③',t:'鞋后跟：每一步都在磨止点',cam:AC.close,skin:.15,muscles:'normal',focus:['calc'],hl:{},glow:0,
-  pose:{aR:[-15,20]},poseT:1.5,tload:[.2,.5],tzone:'ins',bursa:'hot',cup:'rub',
+ {k:'鞋和路面',t:'鞋底内侧被压塌、路面倾斜，都会加码',cam:AC.medLo,skin:.12,muscles:'normal',focus:['tibia','talus','calc'],hl:{},glow:0,
+  pose:{aR:[-10,15]},poseT:2,tload:[.3,.7],tzone:true,pain:true,
   heat:{calf:.6,glute:.3,quad:.3,itb:0},
-  labels:[['achIns','止点：被鞋后跟来回磨','hot',150,20],['bursa','滑囊','hot',-180,-10]],
-  body:`<p>灰色半透明的是<b>鞋后跟杯</b>。上坡时脚跟反复抬起、下坡时脚往前冲，后跟杯边缘就在跟腱止点上来回磨。8 月那次你就因为「锁跟不足」磨破过脚后跟。</p>
-  <p>如果你的痛点是<b>脚跟骨头上、鞋后跟边缘正好压到的地方</b>，而且穿某双鞋时明显更痛、光脚或穿拖鞋反而还好，鞋的因素就很大：</p>
-  <ul><li>这几天先穿后跟软、没有硬边或后跟开口的鞋；</li>
-  <li>跑鞋用「锁跟系法」（最后一个鞋带孔打环），减少脚跟上下滑动；</li>
-  <li>后跟杯边缘很硬、正好顶在痛点上的鞋，先不要穿。</li></ul>`},
+  labels:[['tp','每一步都在被拉','hot',-200,0],['arch','足弓内侧','',-170,40]],
+  body:`<ul><li><b>跑鞋中底内侧被压塌</b>：跑了很多公里的鞋，内侧中底会先变软变扁，鞋本身就把脚往内侧倒。把比赛那双鞋放在桌上从后面看，左鞋后跟是不是往内歪了？</li>
+  <li><b>鞋太软、或脚在鞋里来回滑</b>：胫骨后肌就要一直在里面「抓」。</li>
+  <li><b>横坡和碎石路</b>：越野常有一侧高一侧低的横坡，低的那只脚会被持续往内侧压。</li></ul>
+  <p>这几天先穿支撑好一点、后跟稳的鞋；比赛那双如果内侧已经塌了就先别穿。可以试一下带足弓支撑的鞋垫：走路时内踝下方的痛如果明显减轻，基本就说明是这根肌腱。</p>`},
 
- {k:'自测',t:'今晚就可以做的 4 个自测',cam:AC.back,skin:.18,muscles:'normal',focus:['gasl','gasm','sol'],hl:{},glow:0,
-  pose:{aR:[-25,5]},poseT:2.2,tload:[.2,.7],tzone:'both',
+ {k:'自测',t:'今晚就可以做的 5 个自测',cam:AC.back,skin:.14,muscles:'normal',focus:['tibia','talus','calc'],hl:{},glow:0,
+  pose:{aR:[-25,5]},poseT:2.2,tload:[.2,.8],tzone:true,pain:true,
   heat:{calf:.6,glute:.3,quad:.3,itb:0},
-  labels:[['ach','捏一捏：哪里最痛','hot',150,-10],['heel','单腿提踵：数次数','',150,20]],
+  labels:[['tp','沿着肌腱按：哪里最痛','hot',-210,0],['mall','内踝','',-150,-40]],
   body:`<ol class="steps">
-  <li><b>找痛点</b>：坐着，用拇指和食指从脚跟往上一路轻捏跟腱。最痛在骨头上 → 偏<b>止点</b>；在骨头上方 2–6 cm → 偏<b>中段</b>。有没有一段摸起来比右边粗？</li>
-  <li><b>早上第一步</b>：起床头几步跟腱是不是特别僵、特别痛，走几分钟后好一些？这是肌腱刺激的典型表现，可以作为每天的指标（0–10 分记下来）。</li>
-  <li><b>单腿提踵</b>：扶墙，单腿踮到最高再放下，慢速做到做不动或痛 &gt; 3/10 为止。跟右腿比次数。少于右腿的 80%，说明左小腿和跟腱的能力明显下降。</li>
-  <li><b>对比两只鞋</b>：光脚走、穿比赛那双鞋走，痛有没有区别。</li></ol>
+  <li><b>按一按</b>：从内踝后方往下、绕到内踝下面、再往前到足弓内侧最高的那块骨头，一路按。痛在<b>软的条状组织</b>上 → 肌腱；痛在<b>骨头上</b> → 看下面的就医信号。</li>
+  <li><b>抗阻内翻</b>：坐着，左脚往内侧勾（脚底朝里），用手挡住脚内侧边缘给阻力。内踝下方痛 → 很符合胫骨后肌腱。</li>
+  <li><b>单腿提踵</b>：扶墙单脚踮到最高。正常时脚跟会往内侧转一点；如果左脚踮不高、脚跟不往内转，或者内踝下方痛，都说明这根肌腱没力或受刺激。跟右脚比次数。</li>
+  <li><b>看足弓</b>：站着从后面看，左脚跟比右脚更往外歪、足弓更低吗？</li>
+  <li><b>分辨感觉</b>：是酸胀、钝痛（多半是肌腱），还是烧灼、发麻、过电、往脚底放射（要考虑神经）？</li></ol>
   <p class="warn"><b>出现下面任何一条，不要自己练，尽快去医院：</b><br>
-  ① 当时听到或感到「啪」一下，像被人从后面踢了一脚；单腿完全踮不起来，或者能摸到跟腱上有一个凹陷 —— 可能是跟腱撕裂。<br>
-  ② <b>左小腿肿、发热、发红</b>，按小腿肚深处痛，或者痛越来越重 —— 长时间比赛 + 脱水 + 长途回程后，要排除下肢静脉血栓，这个要当天去看。<br>
-  ③ 脚跟明显红肿发热、夜里痛醒。</p>`},
+  ① <b>按骨头本身最痛</b>（内踝尖、足弓内侧那块骨头），或走路越来越痛、休息也痛：要拍片排除应力性骨折。<br>
+  ② 内踝下方<b>明显肿起来</b>，或足弓几天内明显变低、单脚完全踮不起来：肌腱可能损伤较重。<br>
+  ③ 脚底持续<b>发麻、烧灼</b>，或脚趾无力：神经受压。<br>
+  ④ 左小腿肿、发热、发红，按小腿肚深处痛：当天就去，排除下肢静脉血栓。</p>`},
 
- {k:'现在怎么办',t:'先让跟腱安静下来，再一点点加回负荷',cam:AC.back,skin:.18,muscles:'normal',focus:['gasl','gasm','sol'],hl:{gasl:'a',gasm:'a',sol:'a'},glow:0,
-  pose:{aR:-20},tload:.45,tzone:'',
-  heat:{calf:.75,glute:.3,quad:.3,itb:0},
-  labels:[['calf','等长：踮到一半，停住','act',-220,-20],['ach','跟腱：不往下放','',-190,10]],
-  body:`<p>肌腱怕的不是「用」，是<b>突然的、过量的</b>用。完全不动反而恢复得慢。原则：</p>
-  <ul><li><b>先等长</b>：双脚踮起一半，停住不动 30–45 秒，休息 1 分钟，做 5 次，每天 1–2 轮。等长收缩能明显缓解肌腱痛（训练计划里新加了这个动作）。</li>
-  <li><b>痛的上限</b>：练的时候跟腱痛 ≤ 3/10，第二天早上的僵痛不比前一天重，就可以继续；第二天更重了就退一档。</li>
-  <li><b>止点痛</b>：所有提踵都在平地上做，脚跟不要放到台阶下面；暂时不做小腿拉伸（拉伸会把止点压在骨头上）。</li>
-  <li><b>中段痛</b>：等长做 1–2 周、晨僵明显好转后，再按计划加离心提踵。</li>
-  <li><b>先别</b>上坡、下坡、爬楼梯训练、跳绳；平地快走以不加重为准。可以在鞋里垫一个 5–8 mm 的后跟垫，减轻跟腱的拉长。</li>
-  <li>右边髂胫束的计划照常，臀练好了，下坡的刹车才不会再全压到小腿和跟腱上，这才是治本。</li></ul>
+ {k:'现在怎么办',t:'先让肌腱安静，再把足弓的力量练回来',cam:AC.med,skin:.12,muscles:'normal',focus:['tibia','talus','calc'],hl:{},glow:0,
+  pose:{aR:-12},tload:.5,tzone:false,pain:false,
+  heat:{calf:.7,glute:.3,quad:.3,itb:0},
+  labels:[['tp','等长：往内顶住，不动','act',-210,10],['nav','足弓：被它吊着','',-180,45]],
+  body:`<p>肌腱怕的不是「用」，是<b>突然的、过量的</b>用。原则：</p>
+  <ul><li><b>先等长</b>：坐着，左脚内侧顶住右脚（或桌腿），用力往内勾、但脚不动，保持 30–45 秒 × 5，每天 1–2 轮（训练计划里新加了这个动作）。</li>
+  <li><b>痛的上限</b>：练的时候 ≤ 3/10，第二天早上不比前一天更痛，就可以继续。</li>
+  <li><b>减少它的工作量</b>：这 1–2 周穿支撑好的鞋，或加足弓支撑鞋垫；先不跑越野、不下坡、不走碎石横坡。平地快走以不加重为准。</li>
+  <li><b>痛减轻后再加</b>：两脚跟之间夹一个小球做提踵（夹住球会逼脚跟往内转，专门练胫骨后肌），以及单腿站「三点踩地」。</li>
+  <li><b>治本还是臀</b>：臀中肌顶住，膝不内扣，足弓就不被往下压；训练计划里的臀部力量照常做。</li></ul>
   <p><a class="btn" href="训练计划.html">打开训练计划 →</a></p>
-  <p class="note">肌腱恢复按<b>周</b>算，不是按天：一般轻度的跟腱刺激 2–6 周能明显好转。两周内完全没好转，或者影响走路，去运动医学科或康复科面诊。</p>`}
+  <p class="note">肌腱恢复按<b>周</b>算。轻度的胫骨后肌腱劳损一般 2–6 周明显好转；两周内完全没好转、肿得明显或足弓变低，去运动医学科或足踝外科面诊，可能需要 B 超看一下肌腱。</p>`}
 ];
 
 // ---------- 状态与视觉 ----------
@@ -2063,95 +2066,86 @@ window.__phase=i=>setPhase(i);window.__go=i=>go(i);window.__shk=()=>({vis:shock.
 window.__wp=()=>{const o={};for(const n of ['hip','knee','heel','troch','patella']){if(!AN[n])continue;const v=AN[n]().applyMatrix4(scene.matrixWorld);o[n]=[v.x,v.y,v.z].map(a=>Math.round(a*100));}o.SH=[SH_C.x,SH_C.y,SH_C.z].map(a=>Math.round(a*100));return o;};
 window.__cam=(t,o)=>{const s=SL[cur];s.cam={t,o};flyTo(s,true);};
 window.__S=()=>SL[cur];
-// ---------- 左跟腱：左右镜像、跟腱、跟骨后滑囊、鞋后跟、坡面 ----------
+// ---------- 左脚内踝下方：左右镜像、内踝、胫骨后肌腱、足舟骨、坡面 ----------
 scene.scale.x=-1;  // 整个模型镜像成左腿
-const ACH={};
-{ // 从骨骼和肌肉网格里找出跟腱的三个关键点（基准姿势坐标）
-  const c=P.calc.base;let pz=1e9;for(let i=0;i<c.length;i+=3)pz=Math.min(pz,c[i+2]);
-  let bx=0,by=0,bz=0,bn=0,cy=-1e9,cx=0,cz=0;
-  for(let i=0;i<c.length;i+=3){const x=c[i],y=c[i+1],z=c[i+2];
-    if(z<pz+0.12){bx+=x;by+=y;bz+=z;bn++;}
-    if(z<pz+0.45&&y>cy){cy=y;cx=x;cz=z;}}
-  ACH.B=new THREE.Vector3(bx/bn,by/bn+0.04,bz/bn-0.01);   // 止点：跟骨后面中部
-  ACH.C=new THREE.Vector3(cx,cy,cz);                        // 跟骨后上角
-  let my=1e9;for(const k of ['sol','gasl','gasm']){const b=P[k].base;for(let i=1;i<b.length;i+=3)my=Math.min(my,b[i]);}
-  let ax=0,ay=0,az=1e9,an=0;for(const k of ['sol','gasl','gasm']){const b=P[k].base;for(let i=0;i<b.length;i+=3)if(b[i+1]<my+0.6){ax+=b[i];ay+=b[i+1];an++;az=Math.min(az,b[i+2]);}}
-  ACH.A=new THREE.Vector3(ax/an,Math.max(my+0.85,ACH.B.y+1.3),az-0.005);  // 肌腹下端：跟腱从这里开始
-  ACH.top=my;
+const MED={};
+{ // 基准姿势（右腿）坐标：内侧 = x 变大的方向（靠近身体中线）
+  const t=P.tibia.base;let mi=0,my=1e9;for(let i=0;i<t.length;i+=3)if(t[i+1]<my){my=t[i+1];mi=i;}
+  let cx=0,cy=0,cz=0,n=0,pzMin=1e9;for(let i=0;i<t.length;i+=3)if(t[i+1]<my+0.3){cx+=t[i];cy+=t[i+1];cz+=t[i+2];n++;pzMin=Math.min(pzMin,t[i+2]);}
+  MED.tip=new THREE.Vector3(t[mi],my,t[mi+2]);                 // 内踝尖
+  MED.mall=new THREE.Vector3(cx/n,cy/n,cz/n);                   // 内踝中心
+  const a=P.talus.base;let hz=-1e9,hi=0;for(let i=0;i<a.length;i+=3)if(a[i+2]>hz){hz=a[i+2];hi=i;}
+  MED.head=new THREE.Vector3(a[hi],a[hi+1],a[hi+2]);            // 距骨头（最前端）
+  MED.nav=MED.head.clone().add(new THREE.Vector3(0.12,-0.12,0.16)); // 足舟骨结节（示意）
+  const mz=MED.mall.z,px=MED.tip.x+0.06;
+  // 胫骨后肌腱走行：内踝后方往下 → 绕过内踝尖下方 → 向前到足舟骨
+  MED.path=[
+    {p:new THREE.Vector3(px-0.03,MED.mall.y+0.9,pzMin-0.02),f:0},
+    {p:new THREE.Vector3(px,MED.mall.y+0.35,pzMin-0.05),f:0},
+    {p:new THREE.Vector3(px+0.02,MED.tip.y+0.02,mz-0.2),f:0.3},
+    {p:new THREE.Vector3(px+0.04,MED.tip.y-0.14,mz+0.02),f:0.8},
+    {p:new THREE.Vector3(MED.nav.x,MED.nav.y+0.02,MED.nav.z-0.18),f:1},
+    {p:MED.nav.clone(),f:1}];
 }
-const TN=40,TR=14;
+const rotA=(v,a)=>{const r=rotX(v.y,v.z,AY,AZ,a);return new THREE.Vector3(v.x,r[0],r[1]);};
+const toW=v=>{XK='tibia';xform(v.x,v.y,v.z,1,1,1,tmp);return new THREE.Vector3(tmp[0],tmp[1],tmp[2]);};
+const TN=48,TR=12;
 const tGeo=new THREE.BufferGeometry();
 const tPos=new Float32Array(TN*TR*3),tCol=new Float32Array(TN*TR*3);
 {const idx=[];for(let i=0;i<TN-1;i++)for(let j=0;j<TR;j++){const a=i*TR+j,b=i*TR+(j+1)%TR,c=(i+1)*TR+j,d=(i+1)*TR+(j+1)%TR;idx.push(a,c,b,b,c,d);}tGeo.setIndex(idx);}
 tGeo.setAttribute('position',new THREE.BufferAttribute(tPos,3));tGeo.setAttribute('color',new THREE.BufferAttribute(tCol,3));
-const tMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.42,metalness:0,side:THREE.DoubleSide,emissive:0x000000});
-const tendon=new THREE.Mesh(tGeo,tMat);tendon.renderOrder=3;scene.add(tendon);
-const bMat=new THREE.MeshStandardMaterial({color:0xf2c14e,roughness:.5,transparent:true,opacity:.92});
-const bursa=new THREE.Mesh(new THREE.SphereGeometry(.07,20,14),bMat);scene.add(bursa);
-// 鞋后跟杯：半透明的半圆壳，包住脚跟
-const cupMat=new THREE.MeshStandardMaterial({color:0x3f5266,transparent:true,opacity:.42,side:THREE.DoubleSide,depthWrite:false});
-const cup=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.62,28,1,true,Math.PI*.5,Math.PI),cupMat);cup.visible=false;scene.add(cup);
+const tMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.4,side:THREE.DoubleSide});
+const tendon=new THREE.Mesh(tGeo,tMat);tendon.renderOrder=4;scene.add(tendon);
+const boneM=new THREE.MeshStandardMaterial({color:0xe9dcc0,roughness:.7});
+const nav=new THREE.Mesh(new THREE.SphereGeometry(.13,22,16),boneM);nav.scale.set(1.1,.8,.75);scene.add(nav);
+const zoneM=new THREE.MeshBasicMaterial({color:0xff3a1a,transparent:true,opacity:.5,depthTest:false});
+const zone=new THREE.Mesh(new THREE.SphereGeometry(.16,24,16),zoneM);zone.renderOrder=22;scene.add(zone);
 const gMat=new THREE.MeshStandardMaterial({color:0x9aa7b4,transparent:true,opacity:.35,side:THREE.DoubleSide,depthWrite:false});
 const ground=new THREE.Mesh(new THREE.BoxGeometry(5,.03,9),gMat);ground.visible=false;scene.add(ground);
-const T_BASE=new THREE.Color(0xeadfc6),T_HOT=new THREE.Color(0xff4a1a),T_ZONE=new THREE.Color(0xd8261a);
-const ACHW={A:new THREE.Vector3(),mid:new THREE.Vector3(),ins:new THREE.Vector3(),bur:new THREE.Vector3(),C:new THREE.Vector3()};
-Object.assign(LK,{ach:['calc'],achIns:['calc'],bursa:['calc'],achTop:['sol']});
-AN.ach=()=>ACHW.mid.clone();AN.achIns=()=>ACHW.ins.clone();AN.bursa=()=>ACHW.bur.clone();AN.achTop=()=>ACHW.A.clone();
-const rotA=(v,a)=>{const r=rotX(v.y,v.z,AY,AZ,a);return new THREE.Vector3(v.x,r[0],r[1]);};
-const toW=v=>{XK='tibia';xform(v.x,v.y,v.z,1,1,1,tmp);return new THREE.Vector3(tmp[0],tmp[1],tmp[2]);};
-let tKey='',tU=new Float32Array(TN),tMM=new Float32Array(TN);
+const T_BASE=new THREE.Color(0xeee3cc),T_HOT=new THREE.Color(0xff4a1a),T_ZONE=new THREE.Color(0xd8261a);
+const MW={mall:new THREE.Vector3(),tp:new THREE.Vector3(),nav:new THREE.Vector3(),top:new THREE.Vector3(),arch:new THREE.Vector3()};
+Object.assign(LK,{mall:['tibia'],tp:['tibia'],nav:['talus'],tpTop:['tibia'],arch:['calc']});
+AN.mall=()=>MW.mall.clone();AN.tp=()=>MW.tp.clone();AN.nav=()=>MW.nav.clone();AN.tpTop=()=>MW.top.clone();AN.arch=()=>MW.arch.clone();
+let tKey='',tU=new Float32Array(TN);
 function buildTendon(){
   const aa=-(pose.aR||0)*D2R,key=[pose.aR,pose.kR,pose.hR].map(v=>(v||0).toFixed(2)).join();if(key===tKey)return;tKey=key;
-  const A=ACH.A,B=rotA(ACH.B,aa),C=rotA(ACH.C,aa);
-  const f=(C.y-A.y)/(B.y-A.y),zl=A.z+(B.z-A.z)*f,M=new THREE.Vector3(A.x+(B.x-A.x)*f,C.y,Math.min(zl,C.z-0.06));
-  const cur=new THREE.CatmullRomCurve3([A,A.clone().lerp(M,.5),M,B],false,'centripetal');
-  const pts=cur.getSpacedPoints(TN-1),len=cur.getLength();
-  const side=new THREE.Vector3(1,0,0),nrm=new THREE.Vector3(),tg=new THREE.Vector3(),sd=new THREE.Vector3();
-  for(let i=0;i<TN;i++){const u=i/(TN-1);tU[i]=u;tMM[i]=(1-u)*len*100; // 距止点的毫米数
-    tg.copy(cur.getTangentAt(u));sd.copy(side).addScaledVector(tg,-side.dot(tg)).normalize();nrm.crossVectors(tg,sd).normalize();
-    const w=u<.15?.14-.4*u:u>.85?.08+.35*(u-.85):.08,th=u<.15?.04:u>.85?.035:.04; // 上宽薄、中段窄厚、止点又变宽
-    for(let j=0;j<TR;j++){const a=j/TR*Math.PI*2;const p=pts[i].clone().addScaledVector(sd,Math.cos(a)*w).addScaledVector(nrm,Math.sin(a)*th);
+  const pts0=MED.path.map(q=>q.p.clone().lerp(rotA(q.p,aa),q.f));
+  const cur=new THREE.CatmullRomCurve3(pts0,false,'centripetal');
+  const pts=cur.getSpacedPoints(TN-1);
+  const side=new THREE.Vector3(1,0,0),up=new THREE.Vector3(0,1,0),nrm=new THREE.Vector3(),tg=new THREE.Vector3(),sd=new THREE.Vector3();
+  for(let i=0;i<TN;i++){const u=i/(TN-1);tU[i]=u;
+    tg.copy(cur.getTangentAt(u));const ref=Math.abs(tg.x)>.8?up:side;sd.copy(ref).addScaledVector(tg,-ref.dot(tg)).normalize();nrm.crossVectors(tg,sd).normalize();
+    const r=u>.9?.045+.2*(u-.9):.04;
+    for(let j=0;j<TR;j++){const a=j/TR*Math.PI*2;const p=pts[i].clone().addScaledVector(sd,Math.cos(a)*r).addScaledVector(nrm,Math.sin(a)*r*.8);
       const q=toW(p),o=(i*TR+j)*3;tPos[o]=q.x;tPos[o+1]=q.y;tPos[o+2]=q.z;}}
   tGeo.attributes.position.needsUpdate=true;tGeo.computeVertexNormals();tGeo.computeBoundingSphere();
-  ACHW.A.copy(toW(pts[2]));ACHW.ins.copy(toW(pts[TN-2]));
-  let mi=0;for(let i=0;i<TN;i++)if(tMM[i]>=40)mi=i;ACHW.mid.copy(toW(pts[mi]).add(new THREE.Vector3(0,0,-.04)));
-  const bc=C.clone().lerp(M,.45);bc.y-=0.07;ACHW.bur.copy(toW(bc));ACHW.C.copy(toW(C));
-  bursa.position.copy(ACHW.bur);
-  const sq=Math.max(0,Math.min(1,(pose.aR||0)/28));bursa.scale.set(1,1+.25*sq,1-.6*sq);
+  MW.top.copy(toW(pts[4]));MW.tp.copy(toW(pts[Math.round(TN*.55)]));
+  MW.mall.copy(toW(MED.mall.clone().add(new THREE.Vector3(.08,0,0))));
+  const nv=rotA(MED.nav,aa);MW.nav.copy(toW(nv));nav.position.copy(MW.nav);
+  MW.arch.copy(toW(rotA(MED.head.clone().add(new THREE.Vector3(.1,-.32,-.1)),aa)));
+  zone.position.copy(toW(MED.tip.clone().lerp(rotA(MED.tip,aa),.5).add(new THREE.Vector3(.1,-.12,-.02))));
 }
-// 小腿肌肉网格的下端本来就带着跟腱：在跟腱起点处切掉，让单独画出的跟腱露出来
-renderer.localClippingEnabled=true;
-const clipP=new THREE.Plane();
-for(const k of ['gasl','gasm','sol']){const m=P[k].mat;if(m){m.clippingPlanes=[clipP];m.clipShadows=true;}}
-function updClip(){scene.updateMatrixWorld();const mw=scene.matrixWorld;
-  const a=ACHW.A.clone().applyMatrix4(mw),k=toW(new THREE.Vector3(ACH.A.x,ACH.A.y+1,ACH.A.z)).applyMatrix4(mw);
-  const n=k.sub(a).normalize();clipP.setFromNormalAndCoplanarPoint(n,a.addScaledVector(n,-0.02));}
 let tLoadNow=0;
 function achFrame(now){
   const s=SL[cur],pt=window.__pt!=null?window.__pt:reduce?.5:(1-Math.cos(performance.now()/1000*Math.PI*2/(s.poseT||3.2)))/2;
-  buildTendon();updClip();
+  buildTendon();
   const L=s.tload==null?.15:Array.isArray(s.tload)?s.tload[0]+(s.tload[1]-s.tload[0])*pt:s.tload;
-  tLoadNow+=(L-tLoadNow)*(reduce?1:.12);
-  const pulse=reduce?1:.7+.3*Math.sin(now/230),z=s.tzone||'';
+  tLoadNow+=(L-tLoadNow)*(reduce?1:.15);
+  const pulse=reduce?1:.7+.3*Math.sin(now/230);
   const c=new THREE.Color();
   for(let i=0;i<TN;i++){c.copy(T_BASE).lerp(T_HOT,Math.min(1,tLoadNow)*.8);
-    const mm=tMM[i],inMid=(z==='mid'||z==='both')&&mm>=20&&mm<=60,inIns=(z==='ins'||z==='both')&&mm<=18;
-    if(inMid||inIns)c.lerp(T_ZONE,.55+.4*pulse);
+    if(s.tzone&&tU[i]>.38&&tU[i]<.72)c.lerp(T_ZONE,.5+.4*pulse);
     for(let j=0;j<TR;j++){const o=(i*TR+j)*3;tCol[o]=c.r;tCol[o+1]=c.g;tCol[o+2]=c.b;}}
   tGeo.attributes.color.needsUpdate=true;
-  tMat.emissive.setRGB(.35*Math.max(0,tLoadNow-.5)*2*pulse,.04*tLoadNow,0);
-  bursa.visible=!!s.bursa;if(s.bursa)bMat.color.setHex(s.bursa==='hot'?0xff7a2a:0xf2c14e);
-  cup.visible=!!s.cup;if(s.cup){const h=defP(CALC_C,'calc'),aa=-(pose.aR||0)*D2R;cup.position.copy(h).add(new THREE.Vector3(0,.12,.1));cup.rotation.set(aa,0,0);
-    const rub=s.cup==='rub'?(.5+.5*Math.sin(now/180)):0;cup.position.y+=rub*.06;cupMat.opacity=.36+.18*rub;}
+  zone.visible=!!s.pain;zoneM.opacity=.25+.3*pulse;
   ground.visible=s.ground!=null;
-  if(ground.visible){let lo=1e9;const b=P.calc.base;let li=0;for(let i=1;i<b.length;i+=3)if(b[i]<lo){lo=b[i];li=i-1;}
+  if(ground.visible){let lo=1e9,li=0;const b=P.calc.base;for(let i=1;i<b.length;i+=3)if(b[i]<lo){lo=b[i];li=i-1;}
     const hb=defP(new THREE.Vector3(b[li],b[li+1],b[li+2]),'calc');
-    const sl=(s.ground||0)*D2R;const qs=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),-sl);
+    const qs=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),-(s.ground||0)*D2R);
     ground.quaternion.copy(scene.quaternion).invert().multiply(qs);
-    ground.position.copy(hb).add(new THREE.Vector3(0,-.02,0).applyQuaternion(ground.quaternion));
-    ground.position.add(new THREE.Vector3(0,0,1.2).applyQuaternion(ground.quaternion));}
+    ground.position.copy(hb).add(new THREE.Vector3(0,-.02,1.2).applyQuaternion(ground.quaternion));}
 }
-window.__ach=()=>({A:ACH.A.toArray().map(v=>+(v*100).toFixed(0)),B:ACH.B.toArray().map(v=>+(v*100).toFixed(0)),C:ACH.C.toArray().map(v=>+(v*100).toFixed(0)),top:+(ACH.top*100).toFixed(0),AY:+(AY*100).toFixed(0),AZ:+(AZ*100).toFixed(0),mid:ACHW.mid.toArray().map(v=>+(v*100).toFixed(0))});
+window.__med=()=>{const f=v=>v.toArray().map(x=>Math.round(x*100));return {tip:f(MED.tip),mall:f(MED.mall),head:f(MED.head),nav:f(MED.nav),AY:Math.round(AY*100),AZ:Math.round(AZ*100)};};
 
 // ---------- 渲染循环 ----------
 function resize(){const w=viewer.clientWidth,h=viewer.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
