@@ -1054,6 +1054,11 @@ const T_BASE=new THREE.Color(0xeee3cc),T_HOT=new THREE.Color(0xff4a1a),T_ZONE=ne
 const MW={mall:new THREE.Vector3(),tp:new THREE.Vector3(),nav:new THREE.Vector3(),top:new THREE.Vector3(),arch:new THREE.Vector3(),tip:new THREE.Vector3()};
 Object.assign(LK,{mall:['tibia'],tp:['tibia'],nav:['talus'],tpTop:['tibia'],arch:['calc'],tip:['tibia']});
 AN.mall=()=>MW.mall.clone();AN.tp=()=>MW.tp.clone();AN.nav=()=>MW.nav.clone();AN.tpTop=()=>MW.top.clone();AN.arch=()=>MW.arch.clone();AN.tip=()=>MW.tip.clone();
+const lOver=new THREE.Group();lOver.scale.x=-1;lOver.visible=false;scene.add(lOver);
+const lTendon=new THREE.Mesh(tGeo,tMat);lTendon.renderOrder=4;const lNav=new THREE.Mesh(nav.geometry,boneM);lNav.scale.copy(nav.scale);const lZone=new THREE.Mesh(zone.geometry,zoneM);lZone.renderOrder=22;
+lOver.add(lTendon,lNav,lZone);
+const mxL=v=>{const c=v.clone();c.x=-c.x;return c;};
+AN.Lmall=()=>mxL(MW.mall);AN.Ltp=()=>mxL(MW.tp);AN.Lnav=()=>mxL(MW.nav);AN.Ltip=()=>mxL(MW.tip);AN.LtpTop=()=>mxL(MW.top);
 let tKey='',tU=new Float32Array(TN);
 function buildTendon(){
   const aa=-(pose.aR||0)*D2R,key=[pose.aR,pose.kR,pose.hR].map(v=>(v||0).toFixed(2)).join();if(key===tKey)return;tKey=key;
@@ -1078,6 +1083,7 @@ let tLoadNow=0;
 function achFrame(now){
   const s=SL[cur],pt=window.__pt!=null?window.__pt:reduce?.5:(1-Math.cos(performance.now()/1000*Math.PI*2/(s.poseT||3.2)))/2;
   scene.scale.x=s.right?1:-1;tendon.visible=nav.visible=!s.right;
+  lOver.visible=!!s.both;
   buildTendon();
   const L=s.tload==null?.15:Array.isArray(s.tload)?s.tload[0]+(s.tload[1]-s.tload[0])*pt:s.tload;
   tLoadNow+=(L-tLoadNow)*(reduce?1:.15);
@@ -1087,7 +1093,7 @@ function achFrame(now){
     if(s.tzone&&tU[i]>.38&&tU[i]<.72)c.lerp(T_ZONE,.5+.4*pulse);
     for(let j=0;j<TR;j++){const o=(i*TR+j)*3;tCol[o]=c.r;tCol[o+1]=c.g;tCol[o+2]=c.b;}}
   tGeo.attributes.color.needsUpdate=true;
-  zone.visible=!!s.pain&&!s.right;zoneM.opacity=.25+.3*pulse;
+  zone.visible=!!s.pain&&!s.right;lNav.position.copy(nav.position);lZone.position.copy(zone.position);zoneM.opacity=.25+.3*pulse;
   ground.visible=s.ground!=null;
   if(ground.visible){let lo=1e9,li=0;const b=P.calc.base;for(let i=1;i<b.length;i+=3)if(b[i]<lo){lo=b[i];li=i-1;}
     const hb=defP(new THREE.Vector3(b[li],b[li+1],b[li+2]),'calc');

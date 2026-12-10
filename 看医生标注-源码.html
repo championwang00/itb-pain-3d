@@ -152,7 +152,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 <div class="wrap">
   <header>
     <h1>看医生：左脚内踝和右腿髂胫束</h1>
-    <span class="sub">基于 12-06 清迈 UTMB 赛后笔记 · 3D 解剖模型（前 3 页左脚内侧，后 2 页右腿外侧）· 共 5 页，可按 ← → 翻页 · 带给医生看的标注图，不是诊断</span>
+    <span class="sub">基于 12-06 清迈 UTMB 赛后笔记 · 3D 解剖模型（第 1 页总览，2–4 页左脚内侧，5–6 页右腿外侧）· 共 6 页，可按 ← → 翻页 · 带给医生看的标注图，不是诊断</span>
   </header>
 
   <div class="stage">
@@ -221,7 +221,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
     </section>
   </div>
 
-  <p class="foot">解剖模型来自 BodyParts3D，© The Database Center for Life Science，CC BY-SA 2.1 Japan（前 3 页镜像成左腿，均重新着色）。胫骨后肌腱、足舟骨和坡面是按解剖位置示意添加的；颜色和受力比例是按 12-06 笔记推演的示意，不是测量数据。资料来源：Obsidian《journal/2026-12-06》《health/健康日记》。本页不能代替医生面诊。</p>
+  <p class="foot">解剖模型来自 BodyParts3D，© The Database Center for Life Science，CC BY-SA 2.1 Japan（第 2–4 页镜像成左腿，均重新着色）。胫骨后肌腱、足舟骨和坡面是按解剖位置示意添加的；颜色和受力比例是按 12-06 笔记推演的示意，不是测量数据。资料来源：Obsidian《journal/2026-12-06》《health/健康日记》。本页不能代替医生面诊。</p>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -427,6 +427,25 @@ const AN={
 // ---------- 幻灯片 ----------
 const AC={med:{t:[45,10,40],o:[-560,90,-160]},medLo:{t:[45,0,60],o:[-520,-20,260]},medUp:{t:[45,120,30],o:[-900,160,-300]},leg:{t:[60,350,0],o:[1500,300,-1400]},back:{t:[60,60,20],o:[-200,150,-900]}};
 const SL=[
+ {k:'一张图看全',t:'看医生：要检查的 9 个位置',right:true,both:true,leftCalf:true,cam:{t:[-10,500,40],o:[-1250,380,2250]},skin:.35,muscles:'normal',focus:[],hl:{},glow:.85,
+  heat:{glute:.15,quad:.4,calf:.4,itb:0},
+  labels:[['gmed','⑤ 臀中肌：测力量','act',-180,-30],['troch','③ 髋外侧（大转子）','',-180,0],['itbMid','② 大腿外侧：坐久起来发胀','hot',-200,10],['hot','① 右膝外侧痛点','hot',-180,0],['gerdy','④ Gerdy 结节','',-180,30],
+    ['LtpTop','⑨ 内踝后上方：肌腱沿线','',190,-50],['Lmall','⑦ 左内踝骨头','',190,-20],['Ltp','⑥ 左内踝下方痛点','hot',200,20],['Lnav','⑧ 足舟骨','',170,55]],
+  body:`<p><b>右腿髂胫束</b>（比赛后段下坡时膝外侧刺痛；现在坐久了起来大腿外侧发胀）</p>
+  <ol class="steps">
+  <li><span class="hot"><b>右膝外侧痛点</b></span>：是不是髂胫束综合征？（Noble 试验）</li>
+  <li><b>大腿外侧</b>：髂胫束紧不紧、压不压痛？（Ober 试验）</li>
+  <li><b>大转子</b>：排除髋外侧疼痛。</li>
+  <li><b>Gerdy 结节</b>：止点压痛？另请排除外侧半月板、外侧副韧带。</li>
+  <li><b>臀中肌</b>：侧抬腿力量左右比较，看单腿下蹲时膝盖是否内扣。</li></ol>
+  <p><b>左脚内踝</b>（按着软组织痛；抗阻内翻痛；踮脚时脚跟能往内转）</p>
+  <ol class="steps" start="6">
+  <li><span class="hot"><b>左内踝下方痛点</b></span>：胫骨后肌腱或腱鞘炎？<b>请做 B 超。</b></li>
+  <li><b>内踝骨头</b>：骨头压痛就拍片，排除应力性骨折。</li>
+  <li><b>足舟骨</b>：肌腱止点压痛？有没有副舟骨？</li>
+  <li><b>内踝后上方</b>：沿肌腱往上，痛和肿的范围；脚底麻的话查神经。</li></ol>
+  <p class="note">后面几页是两处的放大图和要问医生的问题。</p>`},
+
  {k:'要看的地方',t:'请医生检查这 5 个位置（左脚，从内侧看）',cam:AC.med,skin:.12,muscles:'normal',focus:['tibia','talus','calc'],hl:{},glow:0,
   pose:{aR:0},tload:.3,tzone:true,pain:true,
   heat:{calf:.5,glute:.3,quad:.3,itb:0},
@@ -1027,6 +1046,11 @@ const T_BASE=new THREE.Color(0xeee3cc),T_HOT=new THREE.Color(0xff4a1a),T_ZONE=ne
 const MW={mall:new THREE.Vector3(),tp:new THREE.Vector3(),nav:new THREE.Vector3(),top:new THREE.Vector3(),arch:new THREE.Vector3(),tip:new THREE.Vector3()};
 Object.assign(LK,{mall:['tibia'],tp:['tibia'],nav:['talus'],tpTop:['tibia'],arch:['calc'],tip:['tibia']});
 AN.mall=()=>MW.mall.clone();AN.tp=()=>MW.tp.clone();AN.nav=()=>MW.nav.clone();AN.tpTop=()=>MW.top.clone();AN.arch=()=>MW.arch.clone();AN.tip=()=>MW.tip.clone();
+const lOver=new THREE.Group();lOver.scale.x=-1;lOver.visible=false;scene.add(lOver);
+const lTendon=new THREE.Mesh(tGeo,tMat);lTendon.renderOrder=4;const lNav=new THREE.Mesh(nav.geometry,boneM);lNav.scale.copy(nav.scale);const lZone=new THREE.Mesh(zone.geometry,zoneM);lZone.renderOrder=22;
+lOver.add(lTendon,lNav,lZone);
+const mxL=v=>{const c=v.clone();c.x=-c.x;return c;};
+AN.Lmall=()=>mxL(MW.mall);AN.Ltp=()=>mxL(MW.tp);AN.Lnav=()=>mxL(MW.nav);AN.Ltip=()=>mxL(MW.tip);AN.LtpTop=()=>mxL(MW.top);
 let tKey='',tU=new Float32Array(TN);
 function buildTendon(){
   const aa=-(pose.aR||0)*D2R,key=[pose.aR,pose.kR,pose.hR].map(v=>(v||0).toFixed(2)).join();if(key===tKey)return;tKey=key;
@@ -1051,6 +1075,7 @@ let tLoadNow=0;
 function achFrame(now){
   const s=SL[cur],pt=window.__pt!=null?window.__pt:reduce?.5:(1-Math.cos(performance.now()/1000*Math.PI*2/(s.poseT||3.2)))/2;
   scene.scale.x=s.right?1:-1;tendon.visible=nav.visible=!s.right;
+  lOver.visible=!!s.both;
   buildTendon();
   const L=s.tload==null?.15:Array.isArray(s.tload)?s.tload[0]+(s.tload[1]-s.tload[0])*pt:s.tload;
   tLoadNow+=(L-tLoadNow)*(reduce?1:.15);
@@ -1060,7 +1085,7 @@ function achFrame(now){
     if(s.tzone&&tU[i]>.38&&tU[i]<.72)c.lerp(T_ZONE,.5+.4*pulse);
     for(let j=0;j<TR;j++){const o=(i*TR+j)*3;tCol[o]=c.r;tCol[o+1]=c.g;tCol[o+2]=c.b;}}
   tGeo.attributes.color.needsUpdate=true;
-  zone.visible=!!s.pain&&!s.right;zoneM.opacity=.25+.3*pulse;
+  zone.visible=!!s.pain&&!s.right;lNav.position.copy(nav.position);lZone.position.copy(zone.position);zoneM.opacity=.25+.3*pulse;
   ground.visible=s.ground!=null;
   if(ground.visible){let lo=1e9,li=0;const b=P.calc.base;for(let i=1;i<b.length;i+=3)if(b[i]<lo){lo=b[i];li=i-1;}
     const hb=defP(new THREE.Vector3(b[li],b[li+1],b[li+2]),'calc');
