@@ -191,6 +191,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
       <div><b>目标：</b>4 周内把臀和腿的力量练上去，让下坡的刹车由臀来扛，小腿和膝外侧不再单扛。每周 3 次力量 + 2 次跑步 + 恢复日。</div>
       <div><b>唯一的刹车：</b>膝外侧 ≥2/10、下楼梯痛、第二天还残留痛，任何一条出现 → 停跑 48 小时，回到上一周的重量。<b>疼痛不是用来「练过去」的。</b></div>
       <div><b>右脚外侧着地：</b>坐着时右脚外侧先着地、内侧要用力才踩得下去 → 每天加了「大脚趾下压 / 弹力带外翻 / 三点踩地」。小腿外侧或脚背发麻、抬脚尖无力 → 别练，先看医生。</div>
+      <div><b>左跟腱痛：</b>先做「跟腱等长保持」，所有提踵在平地做、脚跟不下放；暂不上下坡、不爬楼训练。练时 ≤3/10、第二天早上不更僵才加量。小腿肿热发红 → 当天就医。<a href="左跟腱疼痛分析.html">看 3D 讲解 →</a></div>
       <div><b>加重规则：</b>每组最后 2 次很吃力、但动作不变形，就是对的重量；连续两次都能轻松做完，下次加 2–5 kg 或加一组。</div>
     </div>
     <div class="legend2"><span class="t-A">A 臀力量</span><span class="t-B">B 单腿 + 小腿</span><span class="t-R">R 跑步</span><span class="t-E">恢复</span><span class="t-T">自测</span><span class="sm">点任意动作 → 跳到下方 3D 讲解 · 勾选完成会保存在本机</span></div>
@@ -1465,8 +1466,9 @@ let HXR=-0.09;{const f=P.femur.base;let top=-1e9;for(let i=1;i<f.length;i+=3)top
 const KXR=A.knee[0]*0.01;
 function rotZ(x,y,cx,cy,a){const c=Math.cos(a),s=Math.sin(a),dx=x-cx,dy=y-cy;return [cx+dx*c-dy*s,cy+dx*s+dy*c];}
 function armAng(side){const hOpp=side?pose.hL:pose.hR;return .7*(hOpp-15)*D2R;}
-let CLAM_AX=null,CLAM_H=null;
+let CLAM_AX=null,CLAM_H=null,XK='',AY=0,AZ=0;{const t=P.talus.base;let top=-1e9,zs=0,n=0;for(let i=1;i<t.length;i+=3){top=Math.max(top,t[i]);zs+=t[i+1];n++;}AY=top-0.12;AZ=zs/n;}
 function xform(x,y,z,wk,wh,s,out){
+  let aa=0;if(pose.aR||pose.aL){const wa=(XK==='tibia'||XK==='fibula')?0:(XK==='talus'||XK==='calc')?1:ss((AY+0.12-y)/0.3);if(wa){aa=-(s*(pose.aR||0)+(1-s)*(pose.aL||0))*D2R*wa;const r=rotX(y,z,AY,AZ,aa);y=r[0];z=r[1];}}
   const ak=(s*pose.kR+(1-s)*pose.kL)*D2R*wk,ah=-(s*pose.hR+(1-s)*pose.hL)*D2R*wh;
   let r=rotX(y,z,KY,KZ,ak);r=rotX(r[0],r[1],HY,HZ,ah);y=r[0];z=r[1];
   let tz=0;
@@ -1478,14 +1480,14 @@ function xform(x,y,z,wk,wh,s,out){
   {const w=wh*s;if(w&&pose.abd){const a=-pose.abd*D2R*w,q=rotZ(x,y,HXR,HY,a);x=q[0];y=q[1];tz+=a;}
    if(w&&pose.clam&&CLAM_AX){const a=pose.clam*D2R*w,c=Math.cos(a),sn=Math.sin(a),k=CLAM_AX,px=x-CLAM_H.x,py=y-CLAM_H.y,pz=z-CLAM_H.z,d=(k.x*px+k.y*py+k.z*pz)*(1-c);
      x=CLAM_H.x+px*c+(k.y*pz-k.z*py)*sn+k.x*d;y=CLAM_H.y+py*c+(k.z*px-k.x*pz)*sn+k.y*d;z=CLAM_H.z+pz*c+(k.x*py-k.y*px)*sn+k.z*d;}}
-  out[0]=x;out[1]=y;out[2]=z;out[3]=ak+ah;out[4]=tz;
+  out[0]=x;out[1]=y;out[2]=z;out[3]=ak+ah+aa;out[4]=tz;
 }
 const tmp=[0,0,0,0,0];
 function applyPose(){
-  const key=[pose.kR,pose.hR,pose.kL,pose.hL,pose.drop,pose.add,pose.abd||0,pose.clam||0].map(v=>v.toFixed(2)).join();if(key===poseKey)return;poseKey=key;
+  const key=[pose.kR,pose.hR,pose.kL,pose.hL,pose.drop,pose.add,pose.abd||0,pose.clam||0,pose.aR||0,pose.aL||0].map(v=>v.toFixed(2)).join();if(key===poseKey)return;poseKey=key;
   if(pose.clam){const c0=pose.clam;pose.clam=0;CLAM_H=new THREE.Vector3(HXR,HY,HZ);const F=defP(CALC_C,'calc');CLAM_AX=F.sub(CLAM_H).normalize();pose.clam=c0;}
   const dr=pose.drop*D2R;
-  for(const {k,p,wk,wh,sr} of rig){const b=p.base,o=p.pos,bn=p.bn,on=p.mesh.geometry.attributes.normal.array;
+  for(const {k,p,wk,wh,sr} of rig){XK=k;const b=p.base,o=p.pos,bn=p.bn,on=p.mesh.geometry.attributes.normal.array;
     if(k==='arms'){const aR=-armAng(1),aL=-armAng(0),cz=Math.cos(-dr),sz=Math.sin(-dr);
       for(let i=0;i<wk.length;i++){const a=sr[i]?aR:aL,j=i*3;const r=rotX(b[j+1],b[j+2],SHY,SHZ,a);let x=b[j],y=r[0];
         if(dr){const q=rotZ(x,y,HXR,HY,-dr);x=q[0];y=q[1];}o[j]=x;o[j+1]=y;o[j+2]=r[1];
@@ -1500,7 +1502,7 @@ function applyPose(){
   const pv=defP(mm(PAD),'pad');pad.position.copy(pv);pad.rotation.x=-pose.hR*D2R;
   glow.position.copy(defP(mm(PAD),'femur'));
 }
-function defP(v,k){const w=wts(k,v.x,v.y);xform(v.x,v.y,v.z,w[0],w[1],w[2],tmp);return new THREE.Vector3(tmp[0],tmp[1],tmp[2]);}
+function defP(v,k){XK=k;const w=wts(k,v.x,v.y);xform(v.x,v.y,v.z,w[0],w[1],w[2],tmp);return new THREE.Vector3(tmp[0],tmp[1],tmp[2]);}
 // 跑步步态（右腿；左腿相位差半个周期），单位：度
 const GH=[[0,30],[.3,-5],[.45,-12],[.62,10],[.82,45],[1,30]],GK=[[0,18],[.12,42],[.38,15],[.62,105],[.85,35],[1,18]];
 function curve(K,t){t=((t%1)+1)%1;for(let i=0;i<K.length-1;i++){const [t0,v0]=K[i],[t1,v1]=K[i+1];if(t<=t1){const u=(t-t0)/(t1-t0);return v0+(v1-v0)*(1-Math.cos(Math.PI*u))/2;}}return K[0][1];}
@@ -1605,11 +1607,23 @@ const SL=[
   body:exB({target:'<b>腓肠肌</b> + <b>比目鱼肌</b>的离心力量',
    why:'这次最先爆的就是小腿：下坡路跑每一步它都在被拉长着用力（离心收缩）。练「慢慢放下」就是专门练这种刹车能力，让它在长下坡里撑得更久，后段还能当减震器。',
    steps:['站在台阶边缘，前脚掌踩台阶，扶着墙或扶手。','双脚踮起到最高。','换成一只脚，用 3 秒慢慢放下，脚跟低于台阶边缘一点。','双脚再踮起来，重复。'],
-   cues:['下放要慢，数「1、2、3」','膝盖伸直练腓肠肌（下一个动作屈膝练比目鱼肌）','踮起时脚踝不往外翻'],
+   cues:['下放要慢，数「1、2、3」','膝盖伸直练腓肠肌（下一个动作屈膝练比目鱼肌）','踮起时脚踝不往外翻','跟腱止点（脚跟骨头上）痛时，在平地做，脚跟不要放到台阶下面'],
    wrong:['下放时直接掉下去','只踮不放，等于没练离心'],
    feel:'小腿肚。第二天有一点酸正常，酸到下楼梯困难就是量太大。',
-   dose:'第 1 周前几天（小腿还酸）双脚普通提踵 15×3 → 周末起双起单落 12×3 → 第 2 周单腿离心 12×3 → 第 3–4 周手拿哑铃单腿 12×4。左侧单独多加一组',
+   dose:'第 1 周前几天（小腿还酸）双脚普通提踵 15×3 → 周末起双起单落 12×3 → 第 2 周单腿离心 12×3 → 第 3–4 周手拿哑铃单腿 12×4。左侧单独多加一组。<b>左跟腱还在痛时</b>：左侧先换成「跟腱等长保持」，右侧照常',
    stop:'跟腱或小腿出现刺痛（不是酸），或左小腿肿、热。'})},
+
+ {id:'calfiso',k:'小腿',t:'跟腱等长保持（左跟腱痛时）',cam:CAM.calfBack,skin:.15,muscles:'normal',focus:['gasl','gasm','sol'],hl:{gasl:'a',gasm:'a',sol:'a'},glow:0,
+  heat:{calf:.8,glute:.3,quad:.4},
+  labels:[['calf','小腿肚：用力但不动','act',-180,-20],['heel','脚跟抬起一半，停住','',-170,10]],
+  body:exB({target:'<b>腓肠肌 + 比目鱼肌</b>，让<b>跟腱</b>在不被反复拉扯的情况下受力',
+   why:'左跟腱现在在痛，离心提踵那种「一遍遍拉长」的动作会继续刺激它。等长收缩（用力但关节不动）能让跟腱受力、保持能力，同时通常会让痛在练完后减轻。先用它过渡，等晨起僵痛明显好转再回到离心提踵。详见《左跟腱疼痛分析》。',
+   steps:['站在<b>平地</b>上（不要站台阶边），双手扶墙。','双脚脚跟抬起到一半高度，停住不动。','保持 30–45 秒，期间小腿肚持续用力，正常呼吸。','慢慢放下，休息 1 分钟，再来。熟练后换成只用左脚。'],
+   cues:['停在一半高度，不是踮到最高','脚踝不要往外翻，大脚趾根部压住地面','练的时候痛 ≤ 3/10'],
+   wrong:['站在台阶上、脚跟往下放（止点痛时这样会更痛）','憋气、身体前倾靠墙借力'],
+   feel:'小腿肚发热发酸。跟腱本身应该是练完比练之前更舒服或差不多。',
+   dose:'左侧 30–45 秒 × 5，组间休息 1 分钟，每天 1–2 轮（B 日和恢复日都做）。晨起僵痛连续 3 天明显减轻 → 换回离心提踵，从双起单落开始。',
+   stop:'练完后跟腱更痛，或第二天早上明显更僵；小腿肿、热、发红要尽快去医院。'})},
 
  {id:'bentcalf',k:'小腿',t:'屈膝提踵',cam:CAM.calfBack,skin:.15,muscles:'normal',focus:['sol'],hl:{sol:'a'},glow:0,pose:{kR:25,kL:25,hR:10,hL:10},plant:15,
   heat:{calf:1,glute:.4,quad:.6},
@@ -2242,7 +2256,7 @@ function phaseFrame(){
   const s=SL[cur];
   leftLeg.visible=!running&&(!!s.leftCalf||(!!s.phase&&PHS[phI].id==='E'));
   let pt=.5;
-  pose.abd=0;pose.clam=0;
+  pose.abd=0;pose.clam=0;pose.aR=0;pose.aL=0;
   if(s.pose&&!running){pt=window.__pt!=null?window.__pt:reduce?.5:(1-Math.cos(performance.now()/1000*Math.PI*2/(s.poseT||3.2)))/2;for(const q in s.pose){const v=s.pose[q];pose[q]=Array.isArray(v)?v[0]+(v[1]-v[0])*pt:v;}}
   plantFrame(s,pt);
   if(running&&!s.pelvis){const dv=s.phase?(phMode==='ideal'?0:PHS[phI].drop):(s.drop||0);
@@ -2251,7 +2265,7 @@ function phaseFrame(){
 // 支撑脚踩住地面：把整个模型绕 X 轴转、再平移，让右脚跟回到原位，小腿保持给定的前倾角
 const KNEE_R=new THREE.Vector3(KXR,KY,KZ),XA=new THREE.Vector3(1,0,0);
 const shinAng=(k,h)=>Math.atan2(h.z-k.z,k.y-h.y);   // 小腿下端相对膝盖往前为正
-const SHIN0=shinAng(KNEE_R,CALC_C);
+const ANK_R=new THREE.Vector3(KXR,AY,AZ);const SHIN0=shinAng(KNEE_R,ANK_R);
 const SH_C=(()=>{const a=P.arms.base;let top=-1e9;for(let i=1;i<a.length;i+=3)top=Math.max(top,a[i]);return new THREE.Vector3(0,top-0.06,SHZ);})(),Q0=new THREE.Quaternion(),EU=new THREE.Euler();
 const lerpP=(v,pt)=>Array.isArray(v)?v[0]+(v[1]-v[0])*pt:v;
 function resetScene(){if(scene.position.lengthSq()||scene.quaternion.w<0.99999){scene.position.set(0,0,0);scene.quaternion.copy(Q0);scene.updateMatrixWorld();}}
@@ -2267,8 +2281,8 @@ function plantFrame(s,pt){
     const pv=new THREE.Vector3(0,HY,HZ);scene.position.copy(pv).sub(SH_C.clone().applyAxisAngle(XA,g));scene.position.z-=0.6;
     scene.updateMatrixWorld();return;}
   const L=lerpP(s.plant,pt);
-  const k=defP(KNEE_R,'tibia'),h=defP(CALC_C,'calc');
-  const g=shinAng(k,h)-(SHIN0-L*D2R);
+  const k=defP(KNEE_R,'tibia'),a=defP(ANK_R,'tibia'),h=defP(CALC_C,'calc');
+  const g=shinAng(k,a)-(SHIN0-L*D2R);
   scene.quaternion.setFromAxisAngle(XA,g);
   scene.position.copy(CALC_C).sub(h.clone().applyAxisAngle(XA,g));
   scene.updateMatrixWorld();
@@ -2465,19 +2479,19 @@ requestAnimationFrame(loop);
 (function(){
 const START=new Date(2026,11,9);
 const A1=[['band','热身 12 步×3 来回'],['toe','每侧 5 秒×10'],['clam','带子 15×3'],['thrust','自重 / 轻哑铃 12×4'],['slbridge','12×3（每侧）'],['sideplank','屈膝版 30 秒×3'],['side','15×3']];
-const B1=[['calf','双脚 15×3（左侧多 1 组）'],['bentcalf','15×3'],['split','自重 10×3'],['rdl','自重 10×3'],['sls','闭眼 30 秒×3'],['evert','轻带 15×3（右侧多 1 组）']];
+const B1=[['calfiso','左侧 45 秒×5'],['calf','双脚 15×3（左跟腱痛时左侧换等长）'],['bentcalf','15×3'],['split','自重 10×3'],['rdl','自重 10×3'],['sls','闭眼 30 秒×3'],['evert','轻带 15×3（右侧多 1 组）']];
 const A2=[['band','热身 15 步×3'],['toe','每侧 5 秒×10'],['thrust','加重 10×4'],['slbridge','15×3'],['sideplank','直腿 40 秒×3'],['stepup','哑铃 10×3']];
-const B2=[['split','哑铃 10×3'],['calf','单腿离心 12×3（左侧多 1 组）'],['bentcalf','抱哑铃 15×3'],['rdl','哑铃 10×3'],['step','15 cm 10×3'],['evert','中等带 15×3'],['tripod','每侧 30 秒×3']];
+const B2=[['calfiso','左跟腱还痛就做：45 秒×5'],['split','哑铃 10×3'],['calf','单腿离心 12×3（左跟腱痛时左侧换等长）'],['bentcalf','抱哑铃 15×3'],['rdl','哑铃 10×3'],['step','15 cm 10×3'],['evert','中等带 15×3'],['tripod','每侧 30 秒×3']];
 const A3=[['band','热身 15 步×3'],['toe','每侧 5 秒×10'],['thrust','再加重 8×4'],['slbridge','髋上放哑铃 15×3'],['sideplank','侧撑抬腿 12×3'],['stepup','加重 8×4']];
 const B3=[['split','加重 8×4'],['calf','手拿哑铃单腿 12×4'],['bentcalf','负重 15×3'],['rdl','加重 8×3'],['step','20 cm 慢 4 秒 12×3'],['evert','加强带 12×4 慢放'],['tripod','闭眼 / 软垫 30 秒×3']];
 const W=[
  {t:'第 1 周 · 重新接线',g:'赛后第 3 天起。不跑步、不下坡；臀的训练直接开始，小腿等不酸了再加量。',days:[
-  {y:'E',n:'恢复',it:[['walk','平地 20–30 分钟'],['clam','带子 15×3'],['sls','30 秒×3'],['tfl','每侧 1 分钟'],['toe','每侧 5 秒×10']],note:'左小腿还痛就只走到不加重为止'},
+  {y:'E',n:'恢复',it:[['walk','平地 20–30 分钟'],['clam','带子 15×3'],['sls','30 秒×3'],['tfl','每侧 1 分钟'],['toe','每侧 5 秒×10'],['calfiso','左侧 45 秒×5']],note:'左小腿还痛就只走到不加重为止'},
   {y:'A',n:'A 臀力量',it:A1},
   {y:'E',n:'恢复',it:[['walk','平地 40 分钟'],['tfl','每侧 1–2 分钟'],['toe','每侧 5 秒×10'],['tripod','每侧 30 秒×3']]},
   {y:'B',n:'B 单腿 + 小腿',it:B1},
   {y:'A',n:'A 臀力量',it:A1.map(x=>x[0]==='thrust'?['thrust','比上次重一点 12×4']:x)},
-  {y:'B',n:'B 单腿 + 小腿',it:[['calf','双起单落 12×3（左侧多 1 组）'],['bentcalf','15×3'],['split','自重 10×3'],['step','低台阶 10×2'],['rdl','自重 10×3'],['evert','轻带 15×3（右侧多 1 组）']]},
+  {y:'B',n:'B 单腿 + 小腿',it:[['calfiso','左侧 45 秒×5'],['calf','双起单落 12×3（左跟腱痛时左侧换等长）'],['bentcalf','15×3'],['split','自重 10×3'],['step','低台阶 10×2'],['rdl','自重 10×3'],['evert','轻带 15×3（右侧多 1 组）']]},
   {y:'T',n:'自测 + 快走',it:[['test','四项自测'],['walk','平地 40 分钟']],note:'过关 → 第 2 周开始跑'}]},
  {t:'第 2 周 · 加负重 + 平地跑',g:'所有主要动作开始拿哑铃；恢复平地跑。',days:[
   {y:'A',n:'A 臀力量',it:A2},
