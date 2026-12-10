@@ -1077,6 +1077,7 @@ function buildTendon(){
 let tLoadNow=0;
 function achFrame(now){
   const s=SL[cur],pt=window.__pt!=null?window.__pt:reduce?.5:(1-Math.cos(performance.now()/1000*Math.PI*2/(s.poseT||3.2)))/2;
+  scene.scale.x=s.right?1:-1;tendon.visible=nav.visible=!s.right;
   buildTendon();
   const L=s.tload==null?.15:Array.isArray(s.tload)?s.tload[0]+(s.tload[1]-s.tload[0])*pt:s.tload;
   tLoadNow+=(L-tLoadNow)*(reduce?1:.15);
@@ -1086,7 +1087,7 @@ function achFrame(now){
     if(s.tzone&&tU[i]>.38&&tU[i]<.72)c.lerp(T_ZONE,.5+.4*pulse);
     for(let j=0;j<TR;j++){const o=(i*TR+j)*3;tCol[o]=c.r;tCol[o+1]=c.g;tCol[o+2]=c.b;}}
   tGeo.attributes.color.needsUpdate=true;
-  zone.visible=!!s.pain;zoneM.opacity=.25+.3*pulse;
+  zone.visible=!!s.pain&&!s.right;zoneM.opacity=.25+.3*pulse;
   ground.visible=s.ground!=null;
   if(ground.visible){let lo=1e9,li=0;const b=P.calc.base;for(let i=1;i<b.length;i+=3)if(b[i]<lo){lo=b[i];li=i-1;}
     const hb=defP(new THREE.Vector3(b[li],b[li+1],b[li+2]),'calc');

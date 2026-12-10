@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>看医生：左脚内踝要检查的地方</title>
+<title>看医生：左脚内踝和右腿髂胫束</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -151,8 +151,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 
 <div class="wrap">
   <header>
-    <h1>看医生：左脚内踝要检查的地方</h1>
-    <span class="sub">基于 12-06 清迈 UTMB 赛后笔记 · 左脚 3D 解剖模型（内侧视角）· 共 3 页，可按 ← → 翻页 · 带给医生看的标注图，不是诊断</span>
+    <h1>看医生：左脚内踝和右腿髂胫束</h1>
+    <span class="sub">基于 12-06 清迈 UTMB 赛后笔记 · 3D 解剖模型（前 3 页左脚内侧，后 2 页右腿外侧）· 共 5 页，可按 ← → 翻页 · 带给医生看的标注图，不是诊断</span>
   </header>
 
   <div class="stage">
@@ -221,7 +221,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
     </section>
   </div>
 
-  <p class="foot">解剖模型来自 BodyParts3D，© The Database Center for Life Science，CC BY-SA 2.1 Japan（本页截取下半身、镜像成左腿并重新着色）。胫骨后肌腱、足舟骨和坡面是按解剖位置示意添加的；颜色和受力比例是按 12-06 笔记推演的示意，不是测量数据。资料来源：Obsidian《journal/2026-12-06》《health/健康日记》。本页不能代替医生面诊。</p>
+  <p class="foot">解剖模型来自 BodyParts3D，© The Database Center for Life Science，CC BY-SA 2.1 Japan（前 3 页镜像成左腿，均重新着色）。胫骨后肌腱、足舟骨和坡面是按解剖位置示意添加的；颜色和受力比例是按 12-06 笔记推演的示意，不是测量数据。资料来源：Obsidian《journal/2026-12-06》《health/健康日记》。本页不能代替医生面诊。</p>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -465,7 +465,30 @@ const SL=[
   <li>现在每天做「胫骨后肌等长内翻」30–45 秒 × 5，可以继续吗？</li></ul>
   <p><b>顺便提一下：</b></p>
   <ul><li><b>右膝外侧 / 髂胫束</b>：比赛后段刺痛；现在坐久了起来，髂胫束边上会发胀。</li>
-  <li><b>右脚</b>坐着时外侧先着地，左右脚落地方式不一样。</li></ul>`}
+  <li><b>右脚</b>坐着时外侧先着地，左右脚落地方式不一样。</li></ul>`},
+
+ {k:'右腿髂胫束',t:'右腿外侧：请医生检查这 5 个位置',right:true,cam:{t:[-60,700,60],o:[-2000,420,1650]},skin:.5,muscles:'normal',focus:[],hl:{},glow:.85,
+  heat:{glute:.15,quad:.4,calf:.4,itb:0},
+  labels:[['troch','③ 髋外侧（大转子）','',-170,-20],['gmed','⑤ 臀中肌：查力量','act',-170,-50],['itbMid','② 大腿外侧：坐久起来发胀','hot',-210,0],['hot','① 膝外侧痛点','hot',-170,-10],['gerdy','④ Gerdy 结节（胫骨）','',-170,40]],
+  body:`<p><b>给医生的一句话：</b>清迈 UTMB 后段下坡时<span class="hot">右膝外侧</span>刺痛，停下就缓解；现在<b>坐久了起来，大腿外侧髂胫束边上会发胀</b>。</p>
+  <ol class="steps">
+  <li><span class="hot"><b>膝外侧痛点（发光处）</b></span>：股骨外上髁，膝关节缝上方 2–3 厘米。<b>请医生确认是不是髂胫束综合征。</b></li>
+  <li><b>大腿外侧</b>：坐久起来发胀的那片。请医生按一按，看髂胫束和股外侧肌是否紧、压痛。</li>
+  <li><b>髋外侧（大转子）</b>：有没有压痛，排除大转子疼痛综合征。</li>
+  <li><b>Gerdy 结节</b>：髂胫束在胫骨上的止点，看是否压痛。</li>
+  <li><b>臀中肌</b>：比赛里臀几乎没出力。请医生测侧抬腿力量，左右比较。</li></ol>
+  <p class="note">这一页没有镜像，是右腿，从外侧看。</p>`},
+
+ {k:'膝外侧近看',t:'右膝外侧近看：要和其他问题区分开',right:true,cam:{t:[-112,410,75],o:[-640,90,120]},skin:.18,muscles:'normal',focus:[],hl:{},glow:.85,
+  heat:{glute:.15,quad:.4,calf:.4,itb:0},
+  labels:[['pad','① 痛点：被压的脂肪垫','hot',-170,10],['itbKnee','髂胫束：从外面压','act',-190,-40],['epi','股骨外上髁','',80,50],['gerdy','④ Gerdy 结节','',-150,40]],
+  body:`<p><b>可以请医生做的检查：</b></p>
+  <ul><li><b>Noble 试验</b>：按住痛点把膝盖从弯曲慢慢伸直，30° 左右最痛 → 髂胫束综合征。</li>
+  <li><b>Ober 试验</b>：侧躺看髂胫束 / 阔筋膜张肌紧不紧。</li>
+  <li><b>单腿下蹲</b>：看右膝是否往里扣、骨盆是否往一边掉。</li>
+  <li><b>和这些区分开</b>：外侧半月板（痛在关节缝上、卡住、打软腿）、外侧副韧带、髌骨外侧。</li></ul>
+  <p><b>影像：</b>髂胫束综合征一般不用拍片。如果痛在关节缝上、膝盖肿或有卡住感，再考虑 MRI；B 超可以看髂胫束和下面的滑囊有没有积液。</p>
+  <p><b>可以问医生：</b>现在能跑多少、能不能下坡？需不需要冲击波或其他治疗？训练计划里的臀部力量练习可以照做吗？</p>`}
 ];
 
 // ---------- 状态与视觉 ----------
@@ -1027,6 +1050,7 @@ function buildTendon(){
 let tLoadNow=0;
 function achFrame(now){
   const s=SL[cur],pt=window.__pt!=null?window.__pt:reduce?.5:(1-Math.cos(performance.now()/1000*Math.PI*2/(s.poseT||3.2)))/2;
+  scene.scale.x=s.right?1:-1;tendon.visible=nav.visible=!s.right;
   buildTendon();
   const L=s.tload==null?.15:Array.isArray(s.tload)?s.tload[0]+(s.tload[1]-s.tload[0])*pt:s.tload;
   tLoadNow+=(L-tLoadNow)*(reduce?1:.15);
@@ -1036,7 +1060,7 @@ function achFrame(now){
     if(s.tzone&&tU[i]>.38&&tU[i]<.72)c.lerp(T_ZONE,.5+.4*pulse);
     for(let j=0;j<TR;j++){const o=(i*TR+j)*3;tCol[o]=c.r;tCol[o+1]=c.g;tCol[o+2]=c.b;}}
   tGeo.attributes.color.needsUpdate=true;
-  zone.visible=!!s.pain;zoneM.opacity=.25+.3*pulse;
+  zone.visible=!!s.pain&&!s.right;zoneM.opacity=.25+.3*pulse;
   ground.visible=s.ground!=null;
   if(ground.visible){let lo=1e9,li=0;const b=P.calc.base;for(let i=1;i<b.length;i+=3)if(b[i]<lo){lo=b[i];li=i-1;}
     const hb=defP(new THREE.Vector3(b[li],b[li+1],b[li+2]),'calc');
