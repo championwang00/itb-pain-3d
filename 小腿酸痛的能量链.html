@@ -28,9 +28,9 @@ h1{font:700 clamp(30px,4.4vw,46px)/1.08 var(--fh);margin:0 0 6px}
 .lb{position:absolute;left:0;top:0;font-size:13px;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--ink)}
 .lb.r{border-color:var(--red);color:var(--red);font-weight:700}
 .lb.b{border-color:var(--blue);color:var(--blue);font-weight:700}
-.meters{position:absolute;right:10px;top:10px;width:200px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:5px;font-size:12px}
+.meters{position:absolute;right:10px;top:10px;width:250px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:5px;font-size:12px}
 .meters[hidden]{display:none}
-.mt{display:grid;grid-template-columns:62px 1fr 34px;align-items:center;gap:6px}
+.mt{display:grid;grid-template-columns:104px 1fr 40px;align-items:center;gap:6px}
 .mt i{display:block;height:7px;border-radius:4px;background:var(--line);overflow:hidden}
 .mt b{display:block;height:100%;width:0;border-radius:4px;transition:width .3s}
 .mt span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
@@ -40,7 +40,7 @@ h1{font:700 clamp(30px,4.4vw,46px)/1.08 var(--fh);margin:0 0 6px}
 .seg button{font:inherit;font-size:14px;border:0;background:none;color:var(--muted);padding:8px 12px;border-radius:7px;cursor:pointer;min-height:40px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
 .seg em{font-style:normal;font-size:12px;color:var(--muted);align-self:center;padding:0 6px}
-.crumb{position:absolute;left:10px;top:10px;right:220px;display:flex;flex-direction:column;gap:3px;pointer-events:none}
+.crumb{position:absolute;left:10px;top:10px;right:270px;display:flex;flex-direction:column;gap:3px;pointer-events:none}
 .crumb .path{display:flex;flex-wrap:wrap;gap:2px 4px;align-items:center;font-size:13px;color:var(--muted)}
 .crumb .path button{pointer-events:auto;font:inherit;font-size:13px;border:0;background:var(--card);color:var(--muted);border-radius:6px;padding:3px 7px;cursor:pointer;border:1px solid var(--line)}
 .crumb .path button[aria-current=true]{color:var(--card);background:var(--red);border-color:var(--red);font-weight:700}
@@ -59,7 +59,7 @@ h1{font:700 clamp(30px,4.4vw,46px)/1.08 var(--fh);margin:0 0 6px}
 .txt .how b{color:var(--blue)}
 .molfig{margin:6px 0 12px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.molfig figcaption{font-size:12px;color:var(--muted);margin-top:2px}
 .cmp{display:grid;gap:7px;margin:4px 0 10px}
-.cmp .row{display:grid;grid-template-columns:7.5em 1fr;gap:8px;align-items:center;font-size:13px}
+.cmp .row{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:8px;align-items:start;font-size:13px;padding:7px 0;border-top:1px solid var(--line)}.cmp .row.hd{font-size:12px;color:var(--muted);border-top:0;padding:0}.cmp .row span:last-child{font-weight:700;color:var(--blue)}
 .cmp .bars{display:grid;gap:3px}
 .cmp .bar{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);white-space:nowrap}
 .cmp .bar i{display:block;height:9px;border-radius:4px}
@@ -73,6 +73,26 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-top:12px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.tm{display:inline-flex;align-items:center;gap:3px;padding:0 7px 0 3px;margin:0 1px;border-radius:999px;background:color-mix(in srgb,var(--c) 11%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);font-weight:600;cursor:pointer;white-space:nowrap;line-height:1.45;vertical-align:baseline;transition:background .15s,box-shadow .15s}
+.tm:hover,.tm.on{background:color-mix(in srgb,var(--c) 28%,transparent);border-color:var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 30%,transparent)}
+.ic{width:17px;height:17px;flex:none;display:inline-block}
+.eq{display:flex;flex-wrap:wrap;gap:6px 6px;align-items:center;padding:8px 10px;margin:0 0 10px;background:var(--panel);border-radius:10px;font-size:15px}
+.eq .ic{width:21px;height:21px}
+.txt .tip{font-size:14px;background:var(--panel);border-radius:8px;padding:8px 10px;color:var(--muted)}
+.lb{display:flex;align-items:center;gap:4px;pointer-events:auto;cursor:pointer}
+.lb.on{box-shadow:0 0 0 3px color-mix(in srgb,currentColor 30%,transparent);background:var(--card)}
+.card{position:absolute;left:10px;bottom:62px;width:min(330px,calc(100% - 20px));z-index:3;background:var(--card);border:2px solid var(--c);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.55;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.card[hidden]{display:none}
+.card.low{bottom:10px}
+.card .ch{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.card .ch .ic{width:34px;height:34px}
+.card .ch b{display:block;font-size:17px}
+.card .ch span{font-size:12px;color:var(--muted)}
+.card .ch button{margin-left:auto;font:inherit;font-size:12px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:6px;padding:3px 8px;cursor:pointer}
+.card p{margin:0 0 6px}.card .lk{margin:0;padding:6px 8px;border-radius:8px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.card .goto{display:block;margin-top:6px;font:inherit;font-size:13px;border:0;background:var(--ink);color:var(--bg);border-radius:7px;padding:6px 10px;cursor:pointer}
+.legend .lt{width:100%;font-size:12px;color:var(--muted)}
+.legend .tm{font-size:13px}
 .foot{font-size:13px;color:var(--muted);margin-top:16px;max-width:90ch}
 @media(prefers-reduced-motion:reduce){.mt b{transition:none}}
 </style>
@@ -80,7 +100,7 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 <body>
 <div class="wrap">
   <h1>小腿为什么会酸</h1>
-  <p class="lede">从整条腿开始，一层层放大到小腿肚、肌束、肌纤维，再钻进细胞里，一步步看糖怎样变成能量、乳酸和氢离子从哪来，以及运动中发烧、推不动和第二天酸痛分别是怎么回事。</p>
+  <p class="lede">从整条腿开始，一层层放大，一直钻进一个肌肉细胞里面，看它怎么造能量、乳酸从哪来、腿为什么会酸。<b>右边文字里带小图标的词，和左边 3D 里同样颜色、同样形状的东西是同一个</b>：指一下词，3D 里它就亮起来，还会告诉你它在干什么；在 3D 里指一个东西，文字里的词也会亮。点一下可以固定。</p>
   <div class="stage">
     <div class="fig" id="fig">
       <canvas id="c" aria-label="肌纤维内部能量代谢的 3D 示意，可拖动旋转"></canvas>
@@ -89,12 +109,13 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
       <div class="crumb" id="crumb"></div>
       <div class="note" id="note">示意图，比例与数量不按真实尺寸 · 可拖动旋转</div>
       <div class="fade" id="fade"></div>
+      <div class="card" id="card" hidden></div>
       <div class="meters" id="meters" hidden>
-        <div class="mt"><span>ATP 供应</span><i><b id="mE" style="background:#d9a400"></b></i><span id="vE"></span></div>
-        <div class="mt"><span>乳酸</span><i><b id="mL" style="background:#7a4cc2"></b></i><span id="vL"></span></div>
-        <div class="mt"><span>酸度</span><i><b id="mH" style="background:#d6283a"></b></i><span id="vH"></span></div>
-        <div class="mt"><span>空托盘</span><i><b id="mT" style="background:#2e9b57"></b></i><span id="vT"></span></div>
-        <div class="mt"><span>糖原剩余</span><i><b id="mG" style="background:#2f6fd0"></b></i><span id="vG"></span></div>
+        <div class="mt"><span data-mk="atp" data-mt="能量球">ATP</span><i><b id="mE" style="background:#d9a400"></b></i><span id="vE"></span></div>
+        <div class="mt"><span data-mk="lac" data-mt="乳酸">乳酸</span><i><b id="mL" style="background:#7a4cc2"></b></i><span id="vL"></span></div>
+        <div class="mt"><span data-mk="h" data-mt="酸豆">酸度</span><i><b id="mH" style="background:#d6283a"></b></i><span id="vH"></span></div>
+        <div class="mt"><span data-mk="tray" data-mt="空托盘">空托盘</span><i><b id="mT" style="background:#2e9b57"></b></i><span id="vT"></span></div>
+        <div class="mt"><span data-mk="gly" data-mt="糖仓库">糖原</span><i><b id="mG" style="background:#2f6fd0"></b></i><span id="vG"></span></div>
       </div>
       <div class="ctrl" id="ctrl" hidden>
         <div class="seg" role="group" aria-label="运动强度"><em>强度</em><button data-i=".35" aria-pressed="false">轻松跑</button><button data-i=".65" aria-pressed="false">爬坡</button><button data-i="1" aria-pressed="false">冲刺</button></div>
@@ -105,9 +126,7 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
       <div class="chain" id="chain" aria-label="因果步骤"></div>
       <div class="txt" id="txt" aria-live="polite"></div>
       <div class="nav"><button class="g" id="prev">上一步</button><span id="pg"></span><button id="next">下一步</button></div>
-      <div class="legend">
-        <span><i style="background:#2f6fd0"></i>糖</span><span><i style="background:#e8901c"></i>丙酮酸</span><span><i style="background:#7a4cc2"></i>乳酸</span><span><i style="background:#d6283a"></i>氢离子</span><span><i style="background:#6fc2ee"></i>氧气</span><span><i style="background:#f2c230"></i>能量（ATP）</span><span><i style="background:#e9ecef;outline:1px solid #8a8f98"></i>空托盘 NAD⁺</span><span><i style="background:#2e9b57"></i>满托盘 NADH</span>
-      </div>
+      <div class="legend" id="legend"></div>
     </div>
   </div>
   <p class="foot">科普示意，不按真实比例和数量；数字为常见教科书近似值（1 个糖拆开约得 2 个 ATP，在线粒体里彻底氧化后合计约 30 个）。具体疼痛、肿胀或骨头压痛请就医评估。</p>
@@ -1220,7 +1239,7 @@ const FAS=[];const fasMat=std(0xffffff,{map:stripeTex}),fasHiMat=std(0xd0574d,{e
 for(let i=0;i<40;i++){const r=Math.sqrt((i+.5)/40)*2.75,a=i*2.39996;const x=Math.cos(a)*r,z=Math.sin(a)*r,rf=.3+((i*37)%7)*.018;
   const m=new THREE.Mesh(new THREE.CylinderGeometry(rf,rf,3.1,24),i===33?fasHiMat:std(0xc0504a));m.position.set(x,.05,z);xsec.add(m);
   const ring=new THREE.Mesh(new THREE.TorusGeometry(rf+.03,.018,6,32),std(0xf4f4f6,{roughness:.3}));ring.rotation.x=Math.PI/2;ring.position.set(x,1.61,z);xsec.add(ring);FAS.push({x,z,rf,m});}
-const hiSleeveMat=new THREE.MeshBasicMaterial({color:0x2f7fd6,transparent:true,opacity:.35,depthWrite:false});
+const hiSleeveMat=new THREE.MeshBasicMaterial({color:0x2f7fd6,transparent:true,opacity:.35,depthWrite:false}),hiSleeveMat2=hiSleeveMat.clone();
 {const f=FAS[33];const sl=new THREE.Mesh(new THREE.CylinderGeometry(f.rf+.12,f.rf+.12,3.3,32,1,true),hiSleeveMat);sl.position.set(f.x,.05,f.z);xsec.add(sl);const rg=new THREE.Mesh(new THREE.TorusGeometry(f.rf+.1,.07,10,40),new THREE.MeshBasicMaterial({color:0x0b4f8a}));rg.rotation.x=Math.PI/2;rg.position.set(f.x,1.66,f.z);xsec.add(rg);}
 const ves=[[.6,-.2,0xb3122a,.16],[.75,.25,0x2b4fa0,.17],[.45,.15,0xd9a400,.08]].map(([x,z,c,r])=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,3.2,16),std(c));m.position.set(x*2.2,0,z*2.2+.2);xsec.add(m);return m;});
 
@@ -1231,7 +1250,7 @@ const fibPos=[[0,0]];for(let k=0;k<6;k++){const a=k*Math.PI/3;fibPos.push([Math.
 let hiF=0,bestZ=-9;fibPos.forEach(([y,z],i)=>{if(z>bestZ&&Math.abs(y)<.6){bestZ=z;hiF=i;}});
 fibPos.forEach(([y,z],i)=>{const g=new THREE.Group();const m=new THREE.Mesh(new THREE.CylinderGeometry(FR,FR,FL,24,1),i===hiF?fibHiMat:fasMat);m.rotation.z=Math.PI/2;g.add(m);
   [-FL/2,FL/2].forEach(x=>{const c=new THREE.Mesh(SPH,i===hiF?fibHiMat:std(0xb84a44));c.scale.setScalar(FR);c.position.x=x;g.add(c);});g.position.set(0,y,z);fasc.add(g);FIB.push(g);});
-{const sl=new THREE.Mesh(new THREE.CylinderGeometry(FR*1.35,FR*1.35,FL+.4,32,1,true),hiSleeveMat);sl.rotation.z=Math.PI/2;sl.position.copy(FIB[hiF].position);fasc.add(sl);}
+{const sl=new THREE.Mesh(new THREE.CylinderGeometry(FR*1.35,FR*1.35,FL+.4,32,1,true),hiSleeveMat2);sl.rotation.z=Math.PI/2;sl.position.copy(FIB[hiF].position);fasc.add(sl);}
 fasc.add(new THREE.Mesh(new THREE.CylinderGeometry(2.45,2.45,FL+.6,48,1,true),std(0xe6ebf0,{transparent:true,opacity:.18,side:THREE.DoubleSide,depthWrite:false})).rotateZ(Math.PI/2));
 const CAPF=[[.46,.8],[-.46,.8],[.92,0],[-.92,0],[.46,-.8],[-.46,-.8],[1.25,1.75],[-.2,2.2],[2.15,.55],[.85,2.15]].map(([y,z],i)=>{const pts=[];for(let k=0;k<=12;k++){const x=-FL/2+k*FL/12;pts.push(V(x,y+.08*Math.sin(k+i),z+.08*Math.cos(k*1.3+i)));}
   const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),60,.07,8,false),std(0xb3122a));fasc.add(m);return pts;});
@@ -1274,6 +1293,9 @@ const nerveMat=std(0xd9a400,{emissive:0x000000});
 const nerve=new THREE.Group();cell.add(nerve);
 [[V(7,-5,2.6),V(5,-3.6,2),V(3.6,-2.2,1.2)],[V(5,-3.6,2),V(4.4,-2.6,.2),V(4.6,-2,-.6)],[V(5,-3.6,2),V(6.2,-2.4,1.6),V(5.4,-1.6,1.4)]].forEach(p=>nerve.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),24,.09,8,false),nerveMat)));
 const nerveTip=V(3.9,-1.9,1.05);
+// 肌丝：会缩短的细绳，能量球在这里被花掉
+const myoMatC=std(0xf3b8b0,{transparent:true,opacity:.42,depthWrite:false});
+const MYOF=[];for(let i=0;i<6;i++){const a=i/6*Math.PI*2+.3;const m=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,L-1.6,12),myoMatC);m.rotation.z=Math.PI/2;m.position.set(0,Math.cos(a)*1.6,Math.sin(a)*1.6);cell.add(m);MYOF.push(m);}
 // NAD⁺ 托盘：白色圆片 = 空托盘，带绿点 = 满托盘（NADH）
 const trayGeo=new THREE.CylinderGeometry(.17,.17,.045,20),trayE=std(0xf1f3f5,{emissive:0x2a2a2a}),trayFm=std(0xbfe5cb,{emissive:0x0c2a16}),beadM=std(0x2e9b57,{emissive:0x0d3a1c});
 const TR=[];for(let i=0;i<26;i++){const g=new THREE.Group();const d=new THREE.Mesh(trayGeo,trayE);g.add(d);const b=new THREE.Mesh(SPH,beadM);b.scale.setScalar(.075);b.position.y=.07;g.add(b);b.visible=false;
@@ -1294,8 +1316,9 @@ const IMM=[];for(let i=0;i<14;i++){const m=new THREE.Mesh(SPH,std(0xf3f4f6,{emis
 const swell=new THREE.Mesh(SPH,new THREE.MeshBasicMaterial({color:0xd6283a,transparent:true,opacity:0,depthWrite:false}));swell.scale.set(2.2,1.6,1.6);doms.add(swell);
 
 // ---------- 粒子 ----------
-const PT={glu:[0x2f6fd0,.16],pyr:[0xe8901c,.11],lac:[0x7a4cc2,.13],h:[0xd6283a,.07],o2:[0x6fc2ee,.08]};
+const PT={atp:[0xf2c230,.12],glu:[0x2f6fd0,.16],pyr:[0xe8901c,.11],lac:[0x7a4cc2,.13],h:[0xd6283a,.07],o2:[0x6fc2ee,.08]};
 const PM={};for(const k in PT)PM[k]=std(PT[k][0],{emissive:new THREE.Color(PT[k][0]).multiplyScalar(.18)});
+PM.atp.emissive.setHex(0x8a6a00);
 let parts=[];
 function spawn(t,pos){if(parts.length>520)return null;const m=new THREE.Mesh(SPH,PM[t]);m.scale.setScalar(PT[t][1]);m.position.copy(pos);cell.add(m);const p={t,m,age:0,st:'',tgt:null,v:V(0,0,0)};parts.push(p);return p;}
 function kill(p){cell.remove(p.m);p.dead=true;}
@@ -1322,7 +1345,8 @@ function stepSim(dt){
   if(sim.gly<.2||T){sim.eAcc+=(T?.6:.45)*dt*(sim.gly<.2?1:.5);}
   // 运动中氢离子（ATP 分解）
   sim.acc.h+=(.4+6.5*rel*rel)*dt;
-  while(sim.acc.h>=1){sim.acc.h-=1;const p=spawn('h',inside(.8));if(p)p.st='free';}
+  while(sim.acc.h>=1){sim.acc.h-=1;const f=MYOF[Math.floor(rnd()*MYOF.length)];const pos=f.position.clone();pos.x=-L/2+1.2+rnd()*(L-2.4);const p=spawn('atp',pos);if(p)p.st='spend';}
+  {const c=.5+.5*Math.sin(perfT*(3+9*I));MYOF.forEach(m=>m.scale.set(1+.25*c,1-.07*c,1+.25*c));}
   // 氢离子缓冲
   const hs=parts.filter(p=>p.t==='h'&&!p.dead&&p.st==='free');
   const buf=(T?1.5:.75)*dt*Math.max(1,hs.length/10);
@@ -1356,6 +1380,7 @@ function stepSim(dt){
           const hh=parts.find(q=>q.t==='h'&&!q.dead&&q.st==='free');if(hh){hh.st='co';hh.tgt=p.tgt.clone().add(V(.15,.15,0));hh.from=p;}}}
       if(p.st==='out'){if(moveTo(p,p.tgt,2.6,dt)){p.st='toNb';const m=NBM[Math.floor(rnd()*NBM.length)];p.nbm=m;}}
       if(p.st==='toNb'){const tg=m2w(p.nbm);if(moveTo(p,tg,3,dt)){spark(tg,.8);kill(p);}}}
+    else if(p.t==='atp'){if(p.age>=.5){p.t='h';p.m.material=PM.h;p.st='free';}}
     else if(p.t==='h'){
       if(p.st==='free'){jitter(p,1.4,dt);clampIn(p.m.position);}
       else if(p.st==='co'){if(moveTo(p,p.tgt,3.4,dt))kill(p);}}
@@ -1416,56 +1441,102 @@ const LB={
   mct:()=>MCT[4].m.position.clone(),nb:()=>V(2,1.6,-6.4),nerve:()=>nerveTip.clone(),fat:()=>FAT[0].position.clone(),glyz:()=>V(-.8,-.6,.5),
   trE:()=>{if(!stickE||stickE.full)stickE=TR.find(t=>!t.full&&t.st==='empty')||TR.find(t=>!t.full)||TR[0];return stickE.g.position.clone();},
   trF:()=>{if(!stickF||!stickF.full)stickF=TR.find(t=>t.full&&t.st==='full')||TR.find(t=>t.full)||TR[0];return stickF.g.position.clone();},
-  ldh:()=>lastLdh.clone(),
+  ldh:()=>lastLdh.clone(),myof:()=>MYOF[1].position.clone().setX(2.6),
   z:()=>V(SARC[2].x,1.2,1.1),bad:()=>V((SARC[2].x+SARC[3].x)/2,-.6,1.1),imm:()=>V((SARC[2].x+SARC[5].x)/2,1.8,0)
 };
+
+// ---------- 名词：文字图标 ↔ 3D 物体 ----------
+const B=(c,r)=>`<circle cx="10" cy="10" r="${r}" fill="${c}"/><circle cx="${(10-r*.35).toFixed(1)}" cy="${(10-r*.4).toFixed(1)}" r="${(r*.33).toFixed(1)}" fill="#fff" opacity=".55"/>`;
+const TUBE=(c,h=6)=>`<rect x="1" y="${10-h/2}" width="18" height="${h}" rx="${h/2}" fill="${c}"/>`;
+const K={
+ calf:{n:'小腿肚',sci:'腓肠肌 + 比目鱼肌',c:'#c0392b',g:['leg'],ic:'<path d="M7 1 C5 6 6 9 7 11 C5 14 6 17 8 19 L12 19 C11 16 11 13 10 11 C12 8 12 4 12 1Z" fill="#f2d3c2" stroke="#b98b74"/><ellipse cx="7" cy="14" rx="2.2" ry="4" fill="#c0392b"/>',what:'跑步蹬地、跳绳弹起时主要出力的肌肉。表层是腓肠肌，深层是比目鱼肌，往下连成跟腱，拉着脚后跟往上。',look:'红色、一亮一暗的那两块。'},
+ musc:{n:'其他肌肉',sci:'大腿等处的肌肉',c:'#c98f8a',g:['leg'],lo:1,ic:'<ellipse cx="10" cy="10" rx="5" ry="8.5" fill="#d8aaa4"/>',what:'这次不讲它们，所以画成半透明。',look:'半透明的淡粉色。'},
+ bone:{n:'骨头',sci:'股骨、胫骨、跟骨等',c:'#a8956a',g:['leg'],ic:'<rect x="8" y="3" width="4" height="14" fill="#e8dcc0" stroke="#a8956a"/><circle cx="8" cy="3.5" r="2.5" fill="#e8dcc0" stroke="#a8956a"/><circle cx="12" cy="3.5" r="2.5" fill="#e8dcc0" stroke="#a8956a"/><circle cx="8" cy="16.5" r="2.5" fill="#e8dcc0" stroke="#a8956a"/><circle cx="12" cy="16.5" r="2.5" fill="#e8dcc0" stroke="#a8956a"/>',what:'肌肉拉着骨头，人才能动。',look:'米白色。'},
+ skin:{n:'皮肤',sci:'皮肤',c:'#c98f70',g:['leg'],lo:1,ic:'<circle cx="10" cy="10" r="8" fill="#e8b89c" fill-opacity=".35" stroke="#c98f70"/>',what:'最外面一层，这里画成透明，方便看里面。',look:'几乎透明的外壳。'},
+ cut:{n:'切一刀',sci:'横切面的位置',c:'#c1121f',g:['leg'],ic:'<circle cx="10" cy="10" r="8" fill="#c1121f" fill-opacity=".35" stroke="#c1121f" stroke-width="1.5"/>',what:'假装在这里横着切一刀，下一层就是切开后看到的样子。',look:'小腿肚中间的红色圆盘（第 2 步才出现）。'},
+ epi:{n:'肌肉外套',sci:'肌外膜',c:'#7d8894',g:['xsec'],lo:1,ic:'<circle cx="10" cy="10" r="8.5" fill="#dfe5ec" stroke="#7d8894" stroke-width="1.5"/>',what:'包住整块肌肉的一层外膜。',look:'最外面灰色半透明的大圆筒。'},
+ xcut:{n:'切面',sci:'横切面',c:'#b98b74',g:['xsec'],lo:1,ic:'<circle cx="10" cy="10" r="8.5" fill="#f1e4dc" stroke="#b98b74"/>',what:'刀切开以后露出来的平面。',look:'顶上浅色的圆面。'},
+ fas:{n:'肌束',sci:'肌束',c:'#c0504a',g:['xsec'],ic:'<circle cx="10" cy="10" r="7.5" fill="#c0504a" stroke="#f4f4f6" stroke-width="2"/>',what:'一捆肌纤维，像一把捆起来的吸管。一块肌肉由很多捆组成。',look:'切面上一根根红色圆柱。'},
+ fasHi:{n:'选中的这一捆',sci:'下一步要放大的肌束',c:'#2f7fd6',g:['xsec'],ic:'<circle cx="10" cy="10" r="6.5" fill="#d0574d" stroke="#2f7fd6" stroke-width="3"/>',what:'从这么多捆里挑出这一捆，下一步钻进去看。',look:'套着蓝色光圈的那一根。'},
+ peri:{n:'肌束膜',sci:'肌束膜',c:'#8e97a3',g:['xsec','fasc'],lo:1,ic:'<circle cx="10" cy="10" r="7.5" fill="none" stroke="#8e97a3" stroke-width="2.5"/>',what:'每一捆外面包着的薄膜，把里面的肌纤维捆在一起。',look:'肌束层：每根圆柱顶上的白圈；肌纤维层：包住所有纤维的半透明外筒。'},
+ art:{n:'动脉',sci:'动脉',c:'#b3122a',g:['xsec'],ic:TUBE('#b3122a'),what:'送来新鲜的血，里面有氧气和糖。',look:'肌束之间的红色管子。'},
+ vein:{n:'静脉',sci:'静脉',c:'#2b4fa0',g:['xsec'],ic:TUBE('#2b4fa0'),what:'把用过的血带走。',look:'肌束之间的蓝色管子。'},
+ nerv:{n:'神经',sci:'神经',c:'#b38600',g:['xsec'],ic:TUBE('#d9a400',3.5),what:'像电线：把大脑“用力！”的命令传给肌肉，也把“好酸！”报告回去。',look:'肌束之间的黄色细管。'},
+ fib:{n:'肌纤维',sci:'肌纤维 = 一个肌肉细胞',c:'#c0504a',g:['fasc'],ic:'<rect x="1" y="6.5" width="18" height="7" rx="3.5" fill="#c0504a"/><path d="M5 7v6M9 7v6M13 7v6M17 7v6" stroke="#e8908a"/>',what:'一根肌纤维就是一个肌肉细胞，细得像头发丝，却有好几厘米长。肌肉用力，就是它们一起变短。',look:'一根根带条纹的长棍，一伸一缩。'},
+ fibHi:{n:'选中的这一根',sci:'下一步要钻进去的肌纤维',c:'#2f7fd6',g:['fasc'],ic:'<rect x="1" y="6" width="18" height="8" rx="4" fill="#d0574d" stroke="#2f7fd6" stroke-width="2.5"/>',what:'挑出这一根，下一步钻进它里面。',look:'套着蓝色光筒的那一根。'},
+ cap:{n:'毛细血管',sci:'毛细血管',c:'#b3122a',g:['fasc','cell'],ic:TUBE('#b3122a',4),what:'最细的血管，贴着每个细胞走，把氧气送到门口。练得越多，它长得越多。',look:'红色细管；钻进细胞后，浅蓝色的氧气小球在管子里流。'},
+ mem:{n:'细胞围墙',sci:'细胞膜',c:'#c1121f',g:['cell'],lo:1,ic:'<circle cx="10" cy="10" r="8" fill="#e8a3a0" fill-opacity=".4" stroke="#c1121f" stroke-opacity=".6"/>',what:'工厂的围墙。墙上有门，乳酸要从门出去。',look:'包住一切的粉色半透明外壳，越酸越红。'},
+ myof:{n:'肌丝',sci:'肌原纤维',c:'#d97a70',g:['cell'],ic:'<rect x="1" y="5" width="18" height="3.4" rx="1.7" fill="#f3b8b0" stroke="#d97a70" stroke-width=".8"/><rect x="1" y="11.6" width="18" height="3.4" rx="1.7" fill="#f3b8b0" stroke="#d97a70" stroke-width=".8"/>',what:'细胞里一条条会缩短的细绳，肌肉用力就是它们在拉。每拉一下，都要花掉能量球。',look:'沿着细胞长边的淡粉色长条，一伸一缩；黄色能量球落在上面被花掉。'},
+ gly:{n:'糖仓库',sci:'糖原',c:'#1d3f8a',g:['cell'],ic:'<circle cx="7" cy="8" r="3.2" fill="#1d3f8a"/><circle cx="12.5" cy="7" r="3.2" fill="#1d3f8a"/><circle cx="9" cy="13" r="3.2" fill="#1d3f8a"/><circle cx="14" cy="12.5" r="3.2" fill="#1d3f8a"/>',what:'很多个糖连在一起存在细胞里，要用时一个个取下来拆。越用越少，用完就只能烧脂肪。',look:'左边一堆深蓝色小球，越用越少。'},
+ glu:{n:'糖',sci:'葡萄糖',c:'#2f6fd0',g:['cell'],ic:B('#2f6fd0',7.5),what:'造能量球的原料。从糖仓库取下来以后，马上被拆成两半。',look:'蓝色大球，从糖仓库飞出来，在中间被拆开。'},
+ pyr:{n:'半块糖',sci:'丙酮酸',c:'#e8901c',g:['cell'],ic:B('#e8901c',5.5),what:'一块糖拆开后的一半，大部分能量还在它身上。它有两条路：进火炉烧掉（主路），或者火炉排队时变成乳酸（岔路）。',look:'橙色小球：拆糖时冒出来，然后去找火炉。'},
+ atp:{n:'能量球',sci:'ATP',c:'#c99400',g:['cell'],ic:'<circle cx="10" cy="10" r="8.5" fill="#f2c230" opacity=".35"/><circle cx="10" cy="10" r="5" fill="#f2c230"/><circle cx="8.5" cy="8.5" r="1.8" fill="#fff" opacity=".7"/>',what:'肌肉唯一能直接用的能量。拆糖和火炉负责造它；肌丝每拉一下就花掉一个，花掉时会蹦出一颗酸豆。',look:'造出来时是一团黄光（拆糖处小，火炉处大）；被花掉时是肌丝上的黄球，缩小后变成红色酸豆。'},
+ tray:{n:'空托盘',sci:'NAD⁺',c:'#6b7280',g:['cell'],ic:'<ellipse cx="10" cy="12" rx="8.5" ry="3.6" fill="#f1f3f5" stroke="#6b7280" stroke-width="1.3"/>',what:'拆糖时必须用空托盘接住拆下来的氢。细胞里托盘数量有限，<b>空托盘用完，拆糖就停</b>。',look:'白色小圆片，飞到糖旁边去接氢。'},
+ nadh:{n:'满托盘',sci:'NADH',c:'#2e9b57',g:['cell'],ic:'<ellipse cx="10" cy="13" rx="8.5" ry="3.6" fill="#bfe5cb" stroke="#6b7280" stroke-width="1.3"/><circle cx="10" cy="8.5" r="3.6" fill="#2e9b57"/>',what:'接满氢的托盘，绿点就是接住的氢。它要么去火炉卸货，要么在变乳酸时把氢交给半块糖，然后变回空托盘。',look:'带绿点的圆片，飞向火炉，或者飞向排队的半块糖。'},
+ mito:{n:'火炉',sci:'线粒体',c:'#a04e1f',g:['cell'],ic:'<ellipse cx="10" cy="10" rx="9" ry="5" fill="#c8642c"/><path d="M5 6.5v7M8.3 5.5v9M11.7 5.5v9M15 6.5v7" stroke="#7a3415" stroke-width="1.3"/>',what:'用氧气把半块糖烧干净，一个半块糖能换约 14 个能量球。还帮满托盘卸货、把酸豆收回去。火炉数量有限，冲刺时会排队。',look:'棕色带条纹的胶囊，烧东西时发亮，冒出一大团黄光。'},
+ o2:{n:'氧气',sci:'O₂',c:'#3d9fd6',g:['cell'],ic:B('#6fc2ee',5),what:'火炉烧东西必须要氧气，它从毛细血管里来。',look:'浅蓝色小球，在血管里流，有的飞进火炉。'},
+ lac:{n:'乳酸',sci:'乳酸',c:'#7a4cc2',g:['cell'],ic:B('#7a4cc2',6),what:'半块糖身上粘了一个氢（来自满托盘）和一颗酸豆，就变成了乳酸。它是暂时存起来的燃料，不是垃圾，以后还能变回半块糖烧掉。',look:'紫色小球：在细胞里游荡，然后从门出去，飞到后面的隔壁细胞。'},
+ h:{n:'酸豆',sci:'氢离子 H⁺',c:'#d6283a',g:['cell'],ic:B('#d6283a',3.8),what:'能量球被花掉时蹦出来的，拆糖时也会掉出一点。酸豆越多，细胞越酸，腿就发烫。火炉会收回它，门会运走它，变乳酸时也会带走一颗。',look:'红色小点：从肌丝上蹦出来，到处乱跑。'},
+ mct:{n:'门',sci:'乳酸通道 MCT',c:'#14998c',g:['cell'],ic:'<rect x="1" y="9" width="18" height="2" fill="#e8a3a0"/><rect x="7" y="3" width="6" height="14" rx="2" fill="#14998c"/>',what:'围墙上的门。每次放一个乳酸出去，同时带走一颗酸豆。练得越多，门越多。',look:'嵌在围墙上的青绿色小柱子，运东西时发亮。'},
+ nb:{n:'隔壁细胞',sci:'慢肌纤维',c:'#8a2a2a',g:['cell'],lo:1,ic:'<rect x="1" y="5" width="18" height="10" rx="5" fill="#8a2a2a" fill-opacity=".3" stroke="#8a2a2a" stroke-opacity=".5"/><ellipse cx="7" cy="10" rx="3" ry="1.6" fill="#c8642c"/><ellipse cx="13" cy="10" rx="3" ry="1.6" fill="#c8642c"/>',what:'小腿里有两种肌肉细胞：<b>快肌细胞</b>力气大、爆发快，但火炉少，冲刺时容易排队产生乳酸；<b>慢肌细胞</b>（也叫慢肌纤维）力气小，但火炉特别多、很耐累。我们钻进去的这一根正在拼命用力；旁边这根慢肌细胞会把它送出来的乳酸变回半块糖，放进自己的火炉烧掉。',look:'后面那根半透明的暗红色管子，里面有一排火炉，紫色的乳酸会飞过去。'},
+ nerve:{n:'报警神经',sci:'感受酸的神经末梢',c:'#b38600',g:['cell'],ic:'<path d="M2 17 C7 12 9 15 12 9 L18 3 M12 9 L17 11" stroke="#d9a400" stroke-width="2.4" fill="none" stroke-linecap="round"/>',what:'酸豆太多时被激活，向大脑报警，你就觉得火辣辣、发烫。',look:'右下角黄色分叉的线，很酸时会闪。'},
+ fat:{n:'脂肪油滴',sci:'脂肪',c:'#b38600',g:['cell'],ic:B('#f0c64a',6.5),what:'备用燃料，存得很多但烧得慢。糖仓库空了以后主要靠它，所以速度提不起来。',look:'右边几颗黄色油滴，被烧时一缩一缩。'},
+ ldh:{n:'小夹子',sci:'乳酸脱氢酶',c:'#14998c',g:['cell'],ic:'<path d="M10 3 C4 3 2 7 2 10 C2 13 4 17 10 17" stroke="#14998c" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M10 3 C16 3 18 7 18 10" stroke="#14998c" stroke-width="3" fill="none" stroke-linecap="round"/>',what:'细胞里到处都有的一种小工具。它把半块糖、满托盘上的氢和一颗酸豆夹到一起，变成乳酸和一个空托盘。',look:'它太小，画不出来。现在高亮的是它夹到一起的东西，<b>紫色闪光</b>就是它在干活。'},
+ sarc:{n:'小弹簧',sci:'肌节',c:'#0b4f8a',g:['doms'],ic:'<path d="M2 4v12M18 4v12" stroke="#0b4f8a" stroke-width="2.4"/><rect x="6" y="8.5" width="8" height="3" fill="#3c3f6b"/><path d="M2 7h6M2 13h6M18 7h-6M18 13h-6" stroke="#e39a96" stroke-width="1.6"/>',what:'肌丝里一节一节的最小收缩单位：两块蓝色隔板之间夹着深色粗丝和粉色细丝，用力时粗细丝互相滑进去，这一节就变短。',look:'一排蓝色隔板，隔板之间是深色粗丝和粉色细丝，正在被拉长。'},
+ bad:{n:'拉坏的小弹簧',sci:'肌节微损伤',c:'#d6283a',g:['doms'],ic:'<polyline points="1,10 4,5 7,15 10,5 13,15 16,5 19,10" fill="none" stroke="#d6283a" stroke-width="2" stroke-linejoin="round"/>',what:'下坡时肌肉一边被拉长一边用力刹车，有的小弹簧被拉过头，出现微小撕裂。',look:'被拉长时变红、发抖的那几节。'},
+ imm:{n:'修理工',sci:'免疫细胞',c:'#6b7280',g:['doms'],ic:'<circle cx="10" cy="10" r="6.5" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.3"/>',what:'第二天赶来修拉坏的地方。修的时候会发炎，所以会酸、会疼。',look:'从四周聚过来的白色小球。'},
+ swell:{n:'肿胀',sci:'炎症水肿',c:'#d6283a',g:['doms'],lo:1,ic:'<circle cx="10" cy="10" r="8" fill="#d6283a" fill-opacity=".25"/>',what:'修理时局部肿起来、变敏感，一按就疼。',look:'拉坏处的红色雾气。'}
+};
+const ico=(k,c='')=>`<svg class="ic ${c}" viewBox="0 0 20 20" aria-hidden="true">${K[k].ic}</svg>`;
+const tok=(k,t)=>`<span class="tm" data-k="${k}" style="--c:${K[k].c}" tabindex="0">${ico(k)}${t||K[k].n}</span>`;
+const RT=x=>x.replace(/\[\[(\w+)(?:\|([^\]]+))?\]\]/g,(m,k,t)=>K[k]?tok(k,t):m);
 const ST=[
- {k:'整条腿',lvl:0,t:'先看整条腿：跑步和跳绳，主要靠小腿肚发力',g:'leg',cam:[V(-.6,4.9,.4),V(-16,7,-8.5)],dive:'calfL',
-  labels:[['calfL','小腿肚：腓肠肌（表层）','r',-150,-60],['solL','比目鱼肌（深层）','r',-150,40],['achL','跟腱：拉住脚后跟','',-150,30]],
-  body:'<p>跑步蹬地、跳绳弹起时，主要是<b>小腿肚</b>在发力。表层鼓起来的那块叫<b>腓肠肌</b>，下面藏着一块<b>比目鱼肌</b>（红色），两块往下汇成<b>跟腱</b>，拉住脚后跟。</p><p>每蹬一步，它们收缩一次，把脚跟往上拉；跳绳 5 分钟就是几百上千次。下面一层层把小腿肚放大，看它为什么会酸。左上角会一直显示你现在在哪一层。</p>'},
+ {k:'整条腿',lvl:0,t:'先看整条腿：跑步和跳绳，主要靠小腿肚出力',g:'leg',cam:[V(-.6,4.9,.4),V(-16,7,-8.5)],dive:'calfL',
+  labels:[['calfL','小腿肚：腓肠肌（表层）','r',-150,-60,'calf'],['solL','比目鱼肌（深层）','r',-150,40,'calf'],['achL','跟腱：拉住脚后跟','',-150,30,'calf']],
+  body:'<p>跑步蹬地、跳绳弹起时，主要是[[calf|小腿肚]]在出力。它是两块肌肉：表面鼓起来的腓肠肌，和藏在下面的比目鱼肌，往下连成跟腱，拉着脚后跟往上抬。旁边米白色的是[[bone|骨头]]，半透明的是[[musc|其他肌肉]]和[[skin|皮肤]]。</p><p>跳绳 5 分钟，小腿肚要收缩几百上千次。下面一层一层放大，看看它里面到底发生了什么。</p><p class="tip">玩法：带小图标的词，就是左边 3D 里同颜色、同形状的东西。用鼠标指一下词，3D 里它会亮起来，别的东西变淡，左下角还会说明它在干什么；在 3D 里指一个东西，这里的词也会亮。点一下可以固定。</p>'},
  {k:'小腿肌肉',lvl:1,t:'拉近小腿肚，在中间横着切一刀',g:'leg',cut:true,cam:[V(-.85,3.0,.45),V(-4.4,4.4,-2.6)],dive:'cutC',
-  labels:[['cutC','在这里横切','r',-140,-40],['calfL','腓肠肌','',60,-60],['solL','比目鱼肌','',60,40]],
-  body:'<p>把镜头拉近到小腿肚。想象在它中间横着切一刀（红色圆盘），看看肌肉里面是什么样的。</p><p>小腿肚整体大约有一个拳头粗。</p>'},
- {k:'肌束',lvl:2,t:'切面上：一块肌肉，是一束束肌束捆起来的',g:'xsec',cam:[V(0,.9,0),V(.4,8.2,7.2)],dive:'fasHi',
-  labels:[['fasHi','选中这一束，继续放大','b',-60,-100],['peri','每一束外面包着一层薄膜','',-170,-40],['vessel','肌束之间：血管和神经','r',90,70],['epi','整块肌肉外面还有一层膜','',90,-90]],
-  body:'<p>切面上能看到，一块肌肉并不是一整坨肉，而是由很多<b>肌束</b>捆在一起的。每一束外面包着一层薄膜，整块肌肉外面还有一层更厚的膜。</p><p>肌束之间走着<b>血管和神经</b>：动脉送来氧气和糖，静脉带走废物，神经传递“用力”和“酸了”的信号。一束大约 1 毫米粗（这里放大了很多倍）。我们挑出套着蓝色光圈的这一束，再放大。</p>'},
- {k:'肌纤维',lvl:3,t:'一个肌束里：很多根细长的肌纤维，每根就是一个细胞',g:'fasc',cam:[V(0,.3,.6),V(4.5,9,19)],dive:'fibHi',
-  labels:[['fibHi','一根肌纤维 = 一个肌肉细胞','b',-80,-110],['capF','毛细血管：在纤维之间穿行','r',60,90]],
-  body:'<p>一个肌束里塞满了很多根细长的<b>肌纤维</b>。每一根肌纤维就是<b>一个肌肉细胞</b>：粗约 0.05–0.1 毫米，跟一根头发丝差不多，却能长达好几厘米。</p><p>纤维之间穿行着<b>毛细血管</b>（红色细管），把氧气和糖送到每个细胞旁边。肌肉收缩，就是这些纤维一起变短。我们挑出套着蓝色光圈的这一根，钻进它里面。</p>'},
- {k:'工厂',lvl:4,t:'钻进一根肌纤维：里面有一整套能量工厂',g:'cell',dive:'cellC',I:.35,cam:[V(0,0,-1),V(2,6,16)],
-  labels:[['gly','糖原：存起来的糖','b',-120,-90],['mito','线粒体：用氧气烧东西的大炉子','r',-60,-150],['cap','毛细血管：送来氧气','r',-120,-60],['mct','乳酸通道（细胞膜上）','b',40,90],['nb','旁边的慢肌纤维','',80,-70],['nerve','神经末梢：感受酸','',60,60]],
-  body:'<p>现在我们在<b>一根肌纤维（一个肌肉细胞）里面</b>，外面那层半透明的膜就是它的细胞膜。<b>糖原</b>是肌肉里存的糖；<b>线粒体</b>是用氧气把东西彻底烧掉的大炉子；<b>毛细血管</b>贴着细胞送来氧气；细胞膜上的<b>乳酸通道</b>负责往外运东西；旁边还有线粒体更多的<b>慢肌纤维</b>；<b>神经末梢</b>负责报告“这里太酸了”。</p><p>右上角的表会实时显示这根肌纤维的状态，下面可以切换运动强度。</p><p><b>关于“能量”和“ATP”：</b>糖、脂肪里存着能量，但肌肉不能直接用，必须先把它们换成 <b>ATP</b>（画面里的小黄光）。ATP 就像肌肉唯一收的“现金”：肌肉每拉一下，就花掉一个 ATP。下文说“拿到多少能量”，都是指做出了多少个 ATP。</p>'},
- {k:'① 拆糖',lvl:4,dive:'cellC',t:'拆糖：快，但只给一点 ATP',g:'cell',I:.35,cam:[V(-1.8,0,0),V(-.5,3.5,9)],
-  labels:[['gly','糖原','b',-80,-70],['glyz','糖被拆成两个丙酮酸','r',-60,90],['trE','空托盘：拆糖时用来接氢','',70,-90]],
-  body:'<p>糖（蓝色）从糖原上取下来，就在这根肌纤维（小腿肌肉的一个肌肉细胞）里、线粒体外面的细胞质中被快速拆开，变成两个<b>丙酮酸</b>（橙色），同时做出一点 <b>ATP</b>（小黄光）。</p><p>拆的时候要用掉 2 个<b>空托盘</b>（白色圆片）接走拆下来的氢，托盘装满后带一个绿点。托盘这件事是后面“为什么会变成乳酸”的关键。</p><p>这一步不需要氧气，速度很快，但一个糖只做出约 <b>2 个 ATP</b>。剩下的大部分能量，还锁在丙酮酸里没取出来。</p>'},
- {k:'② 线粒体',lvl:4,dive:'cellC',t:'主路：线粒体用氧气彻底烧掉，做出大部分 ATP',g:'cell',I:.35,cam:[V(1,.3,0),V(3,4,9)],
-  labels:[['mito2','线粒体：丙酮酸 + 氧气 → 再做出约 28 个 ATP','r',-40,-130],['cap','氧气从毛细血管来','b',-160,-40]],
-  body:'<p>丙酮酸被送进<b>线粒体</b>（棕色），配合毛细血管送来的<b>氧气</b>（浅蓝）彻底烧掉，再做出约 <b>28 个 ATP</b>（大黄光），加上拆糖的 2 个，一个糖一共约 30 个，最后只剩二氧化碳和水。装满的托盘（带绿点）也到线粒体旁边卸货，变回空托盘，再回去接着拆糖。</p><p>轻松跑时，线粒体接得住，几乎所有丙酮酸都走这条路，乳酸很少，酸度正常。</p>'},
- {k:'③ 乳酸',lvl:4,dive:'cellC',t:'岔路：用力过猛时，来不及烧的先变成乳酸',g:'cell',I:1,cam:[V(0,0,0),V(1.5,5,13)],
-  labels:[['mito','线粒体忙不过来','r',-60,-120],['glyz','排队的丙酮酸 → 乳酸（紫色）','b',-60,110]],
-  body:'<p>冲坡、冲刺时，拆糖的速度超过了线粒体的处理能力。来不及进炉子的丙酮酸先转成<b>乳酸</b>（紫色）暂存，这样拆糖才能继续（为什么会这样，下一步放慢细看）。乳酸不是废物，里面的能量还没取出来，之后还会被拿回去烧。</p><p>同时细胞越来越酸。酸来自<b>氢离子</b>（红色小点），它主要不是乳酸带来的，而是<b>花 ATP</b> 时放出来的：肌肉每拉一下，肌丝上的“小手”（肌球蛋白头）和把钙泵回去的泵都要把一个 ATP 拆成 ADP 和磷酸，取出能量来用，同时放出一个氢离子；拆糖这一步本身也会放出一些。</p><p>轻松跑时，线粒体重新做 ATP 时会把这些氢离子收回去，一出一进基本抵消。冲刺时，花 ATP 远比线粒体重做得快，缺口靠拆糖补，氢离子来不及被收回，就越积越多，细胞膜也被染红。看右上角的“乳酸”和“酸度”。</p>'},
- {k:'谁决定变乳酸',lvl:4,dive:'cellC',t:'没有谁在判断：托盘不够用，堆起来的东西自己就变成乳酸',g:'cell',I:1,slow:.4,cam:[V(-.9,0,0),V(-.2,3.2,8.5)],
-  labels:[['trE','空托盘 NAD⁺：拆糖必须用它接氢','',-130,-90],['trF','满托盘 NADH：排队等线粒体卸货','r',90,-80],['ldh','丙酮酸 + 满托盘 → 乳酸 + 空托盘','b',-60,100]],
-  body:'<p>拆一个糖，要用掉 2 个<b>空托盘</b>（白色圆片，学名 NAD⁺）接走拆下来的氢，装满后变成带绿点的<b>满托盘</b>（NADH）。细胞里的托盘数量有限，<b>空托盘一用完，拆糖就停</b>，能量也就断了。</p><p>平时，满托盘送到线粒体卸货，变回空托盘。冲刺时拆糖一下子快了几十倍，线粒体卸货跟不上：等着进炉子的<b>丙酮酸</b>和等着卸货的<b>满托盘</b>在细胞里越堆越多。两者一碰上，细胞里大量存在的一种酶（乳酸脱氢酶）就把它们变成<b>乳酸 + 空托盘</b>（紫色闪光），空托盘马上回去接着拆糖。这一步还会顺手<b>吃掉一个氢离子</b>，所以做乳酸本身反而在减酸。</p><p><b>“变成乳酸”到底是怎么个过程：</b>丙酮酸和乳酸都是 3 个碳连成的小分子，长得几乎一样。差别只在中间那个碳上：丙酮酸那里是一个双键连着的氧（=O），乳酸那里多了两个氢，变成 –OH 和 –H。乳酸脱氢酶像一个夹子，把一个丙酮酸和一个满托盘同时夹住，把托盘上的氢和旁边一个游离的氢离子一起装到丙酮酸上。松开后，出来的就是乳酸和一个空托盘。</p><figure class="molfig"><svg viewBox="0 0 380 300" role="img" aria-label="丙酮酸加上两个氢变成乳酸的分子示意" style="width:100%;height:auto;color:var(--ink);font-family:inherit"><text x="10" y="22" font-size="13" font-weight="700" fill="#e8901c">丙酮酸（3 个碳）</text><line x1="70" y1="80" x2="230" y2="80" stroke="currentColor" stroke-width="2"/><line x1="146" y1="80" x2="146" y2="42" stroke="#e8901c" stroke-width="2.5"/><line x1="154" y1="80" x2="154" y2="42" stroke="#e8901c" stroke-width="2.5"/><circle cx="150" cy="34" r="11" fill="#e8901c"/><text x="150" y="38" font-size="11" text-anchor="middle" fill="#fff">O</text><text x="176" y="40" font-size="11" fill="#e8901c">双键 =O</text><circle cx="70" cy="80" r="15" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/><text x="70" y="84" font-size="11" text-anchor="middle" fill="currentColor">CH₃</text><circle cx="150" cy="80" r="15" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/><text x="150" y="84" font-size="12" text-anchor="middle" fill="currentColor">C</text><circle cx="230" cy="80" r="15" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/><text x="230" y="84" font-size="11" text-anchor="middle" fill="currentColor">COO⁻</text><line x1="150" y1="112" x2="150" y2="150" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah)"/><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs><text x="166" y="128" font-size="11" fill="currentColor">乳酸脱氢酶把两个氢装上去：</text><circle cx="172" cy="143" r="6" fill="#2e9b57"/><text x="182" y="147" font-size="11" fill="currentColor">1 个来自满托盘（→ 变回空托盘）</text><circle cx="172" cy="160" r="6" fill="#d6283a"/><text x="182" y="164" font-size="11" fill="currentColor">1 个是细胞里游离的氢离子（→ 少一点酸）</text><text x="10" y="196" font-size="13" font-weight="700" fill="#7a4cc2">乳酸（还是这 3 个碳）</text><line x1="70" y1="242" x2="230" y2="242" stroke="currentColor" stroke-width="2"/><line x1="150" y1="242" x2="150" y2="204" stroke="#7a4cc2" stroke-width="2.5"/><line x1="150" y1="242" x2="150" y2="272" stroke="#7a4cc2" stroke-width="2.5"/><circle cx="150" cy="196" r="11" fill="#7a4cc2"/><text x="150" y="200" font-size="11" text-anchor="middle" fill="#fff">O</text><circle cx="174" cy="186" r="8" fill="#2e9b57"/><text x="174" y="190" font-size="9" text-anchor="middle" fill="#fff">H</text><line x1="160" y1="192" x2="167" y2="189" stroke="#7a4cc2" stroke-width="2"/><circle cx="150" cy="280" r="8" fill="#d6283a"/><text x="150" y="284" font-size="9" text-anchor="middle" fill="#fff">H</text><circle cx="70" cy="242" r="15" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/><text x="70" y="246" font-size="11" text-anchor="middle" fill="currentColor">CH₃</text><circle cx="150" cy="242" r="15" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/><text x="150" y="246" font-size="12" text-anchor="middle" fill="currentColor">C</text><circle cx="230" cy="242" r="15" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/><text x="230" y="246" font-size="11" text-anchor="middle" fill="currentColor">COO⁻</text><text x="250" y="236" font-size="11" fill="#7a4cc2">=O 变成 –OH</text><text x="250" y="252" font-size="11" fill="#7a4cc2">中间碳多一个 H</text></svg><figcaption>整个变化只发生在中间那个碳上：骨架不动，只是加了两个氢。所以它随时能反过来，变回丙酮酸。</figcaption></figure><p>这个反应是<b>双向</b>的：哪边原料多就往哪边走。冲刺时丙酮酸和满托盘堆得多，就往乳酸方向跑；到了氧气充足、线粒体多的地方（旁边的慢肌纤维、心脏），乳酸又被同一种酶变回丙酮酸，送进线粒体烧掉。所以乳酸是<b>暂存的丙酮酸</b>，能量一点都没丢。</p><p>所以“来不及进炉子”不需要谁去察觉：哪边东西堆得多，反应就往哪边跑，就像主出口排长队，后面的车自然拐进旁边的停车场。变成乳酸的真正作用是<b>把托盘还回来</b>，让快速供能不中断。右上角看“空托盘”：轻松跑时几乎全是空的，冲刺时空的明显变少。这一步放慢了播放。</p>'},
- {k:'④ 通道',lvl:4,dive:'cellC',t:'乳酸通道：把乳酸连同氢离子运出去，给别人当燃料',g:'cell',I:.8,cam:[V(0,0,-3.2),V(3,17,5)],
-  labels:[['mct','乳酸通道：一个乳酸 + 一个氢离子一起出去','b',-80,110],['nb','慢肌纤维把乳酸烧掉','r',60,-80]],
-  body:'<p>细胞膜上的<b>乳酸通道</b>每运走一个乳酸，就顺带带走一个氢离子，让正在用力的细胞不那么快酸掉。</p><p>运出去的乳酸被旁边的<b>慢肌纤维</b>、心脏拿去烧掉，或者送到肝脏重新做成糖。通道越多，“堵车”越少。</p>'},
- {k:'痛① 烧',lvl:4,dive:'cellC',t:'运动中的“烧”，来自氢离子',g:'cell',I:1,cam:[V(3,-1.2,.6),V(9,1,11)],
-  labels:[['nerve','酸感受器被激活 → 烧灼感','r',40,70]],
-  body:'<p>氢离子越积越多时，肌肉里专门感受酸的<b>神经末梢</b>被激活（黄色神经闪烁），你就会感到发烫、发酸、烧灼。它是一个提醒：这个强度撑不了多久。</p><p>停下来几分钟，酸被运走、被中和，感觉就消退。<b>乳酸本身是燃料，不是这股“酸”的元凶。</b></p>'},
- {k:'痛② 推不动',lvl:4,dive:'cellC',t:'推不动、撞墙：酸、代谢产物和糖原见底',g:'cell',I:.65,fast:true,cam:[V(-.5,0,0),V(2,6,14)],
-  labels:[['gly','糖原越用越少','b',-110,-80],['fat','糖原见底后改烧脂肪：慢','r',30,-110]],
-  body:'<p>长时间用力后，几件事一起让肌肉“推不动”：酸和其他代谢产物（比如无机磷酸）干扰肌肉收缩；糖原（深蓝颗粒）越用越少（这里快进演示）。</p><p>碳水补得不够、糖原见底时，身体只能改烧<b>脂肪</b>（黄色油滴），供能变慢，配速掉下来，人发软、撞墙。这时产生的乳酸反而更少：<b>缺碳水不是“产生乳酸”，而是没油。</b></p>'},
- {k:'痛③ 次日酸',lvl:5,t:'第二天的酸痛：下坡造成的微小损伤',g:'doms',cam:[V(0,0,0),V(2,4,15)],
-  labels:[['z','肌节：肌纤维里一节一节的收缩单位','b',-60,-110],['bad','被拉过头的肌节 → 微小撕裂','r',-40,110],['imm','24–72 小时：修复细胞聚集，发炎、酸痛','r',40,-80]],
-  body:'<p>再往里放大一层：肌纤维里塞满了一条条肌原纤维，每条由一节节<b>肌节</b>串成，肌节是真正负责收缩的最小单位（蓝色隔板是两节之间的分界）。</p><p>下坡时小腿一边被拉长一边用力刹车，叫<b>离心收缩</b>。肌纤维里一节节的<b>肌节</b>被反复拉长，有的被拉过头，出现微小撕裂（红色）。</p><p>之后 24–72 小时，身体来修复（白色修复细胞聚集），局部发炎、敏感，就是第二天下楼梯时的酸痛。它和乳酸无关：乳酸运动后一小时内就清掉了。</p>'},
- {k:'练好以后',lvl:4,dive:'cellC',t:'练好以后：同样的强度，少堵车、少酸、更省糖',g:'cell',I:.8,trained:true,cam:[V(0,-.3,-1.5),V(4,6,15)],cmp:true,
-  labels:[['mito','线粒体更多','r',-60,-130],['mct','乳酸通道更多','b',40,100]],
-  body:'<p>用下面的按钮切换“现在的小腿 / 练好以后”，看同一个强度下的差别：</p>',
-  how:'<p class="how"><b>怎么练：</b>提踵系列（直腿、单腿、屈膝、离心）打底；臀部力量分担下坡；规律轻松跑长线粒体和毛细血管；膝外侧稳定后每周加一次短的爬坡重复。比赛里前半程别冲坡，按小时补碳水和电解质。</p>'}
+  labels:[['cutC','在这里切一刀','r',-140,-40,'cut'],['calfL','腓肠肌','',60,-60,'calf'],['solL','比目鱼肌','',60,40,'calf']],
+  body:'<p>把镜头拉近到[[calf|小腿肚]]。想象在它中间横着[[cut|切一刀]]，看看肌肉里面长什么样。</p><p>小腿肚整体大约一个拳头粗。</p>'},
+ {k:'肌束',lvl:2,t:'切开一看：肌肉是一捆一捆的肌束',g:'xsec',cam:[V(0,.9,0),V(.4,8.2,7.2)],dive:'fasHi',
+  labels:[['fasHi','选中这一捆，继续放大','b',-60,-100,'fasHi'],['peri','每一捆外面包着一层膜','',-170,-40,'peri'],['vessel','捆和捆之间：血管和神经','r',90,70,'art'],['epi','整块肌肉的外套','',90,-90,'epi']],
+  body:'<p>切开以后会发现，肌肉不是一整坨肉，而是一捆一捆的[[fas|肌束]]，像很多把吸管捆在一起。每一捆外面包着一层[[peri|薄膜]]，整块肌肉外面还有一件[[epi|外套]]。</p><p>捆和捆之间走着三种管子：[[art|动脉]]送来氧气和糖，[[vein|静脉]]把用过的血带走，[[nerv|神经]]负责传“用力！”和“好酸！”的消息。</p><p>一捆大约 1 毫米粗，这里放大了很多倍。我们挑出[[fasHi|套着蓝圈的这一捆]]，继续放大。</p>'},
+ {k:'肌纤维',lvl:3,t:'一捆里面：很多根肌纤维，每根就是一个细胞',g:'fasc',cam:[V(0,.3,.6),V(4.5,9,19)],dive:'fibHi',
+  labels:[['fibHi','一根肌纤维 = 一个肌肉细胞','b',-80,-110,'fibHi'],['capF','毛细血管：在纤维之间穿行','r',60,90,'cap']],
+  body:'<p>一捆里面塞着很多根细长的[[fib|肌纤维]]。<b>每一根肌纤维就是一个肌肉细胞</b>，跟头发丝差不多细，却有好几厘米长。肌肉用力，就是它们一起变短（看它们一伸一缩）。外面包着的是[[peri|肌束膜]]。</p><p>纤维之间穿行着[[cap|毛细血管]]，它是最细的血管，把氧气和糖送到每个细胞门口。下一步钻进[[fibHi|套着蓝色光筒的这一根]]。</p>'},
+ {k:'工厂',lvl:4,t:'钻进一个肌肉细胞：它是一个造能量的小工厂',g:'cell',dive:'cellC',I:.35,cam:[V(0,0,-1),V(2,6,16)],
+  labels:[['gly','糖仓库','b',-120,-90,'gly'],['mito','火炉','r',-60,-150,'mito'],['cap','毛细血管：送来氧气','r',-120,-60,'cap'],['mct','门（在围墙上）','b',40,90,'mct'],['nb','隔壁细胞','',80,-70,'nb'],['nerve','报警神经','',60,60,'nerve'],['myof','肌丝：会缩短的细绳','',90,110,'myof']],
+  body:'<p>现在我们在<b>一个肌肉细胞里面</b>。把它想成一个小工厂，它只干一件事：不停地造[[atp|能量球]]。[[myof|肌丝]]每拉一下，就要花掉一个能量球。</p><p>工厂里有：[[gly|糖仓库]]、[[mito|火炉]]、[[fat|脂肪油滴]]；墙外贴着[[cap|毛细血管]]送来[[o2|氧气]]；[[mem|围墙]]上开着[[mct|门]]；后面是火炉更多的[[nb|隔壁细胞]]；右下角有一根[[nerve|报警神经]]。</p><p>右上角的表实时显示工厂的状态，下面的按钮可以切换跑步强度。</p>'},
+ {k:'① 拆糖',lvl:4,dive:'cellC',t:'第一招：把糖拆成两半，快，但只得一点能量',g:'cell',I:.35,cam:[V(-1.8,0,0),V(-.5,3.5,9)],
+  labels:[['gly','糖仓库','b',-80,-70,'gly'],['glyz','糖在这里被拆成两半','r',-60,90,'pyr'],['trE','空托盘：去接拆下来的氢','',70,-90,'tray']],
+  body:'<p>[[glu|糖]]从[[gly|糖仓库]]取下来，在细胞里被“咔”地拆成两个[[pyr|半块糖]]，同时造出 2 个[[atp|能量球]]（一小团黄光）。</p><div class="eq">[[glu]] → [[pyr]] + [[pyr]] + 2 个[[atp]]</div><p>拆的时候会掉下来一些氢，要用 2 个[[tray|空托盘]]接住，托盘就变成[[nadh|满托盘]]（带绿点）。还会掉出一点[[h|酸豆]]。</p><div class="eq">2 个[[tray]] → 2 个[[nadh]]</div><p>这一招不用氧气，非常快；但一块糖只得 2 个能量球，大部分能量还在半块糖身上。还有一点很重要：<b>空托盘用完了，就拆不动了。</b></p>'},
+ {k:'② 火炉',lvl:4,dive:'cellC',t:'第二招：送进火炉，用氧气烧干净，得到大部分能量',g:'cell',I:.35,cam:[V(1,.3,0),V(3,4,9)],
+  labels:[['mito2','火炉：半块糖 + 氧气 → 约 14 个能量球','r',-40,-130,'mito'],['cap','氧气从毛细血管来','b',-160,-40,'o2'],['trF','满托盘去火炉卸货','',80,90,'nadh']],
+  body:'<p>[[pyr|半块糖]]飞进[[mito|火炉]]，加上[[cap|毛细血管]]送来的[[o2|氧气]]，烧得干干净净，冒出一大团黄光。</p><div class="eq">[[pyr]] + [[o2]] → 约 14 个[[atp]]</div><p>所以一整块糖：拆糖得 2 个，火炉再得约 28 个，一共约 30 个能量球。火炉还顺便做两件事：帮[[nadh|满托盘]]卸货，让它变回[[tray|空托盘]]；把[[h|酸豆]]收回去。</p><div class="eq">[[nadh]] → [[tray]]　[[h]] → 被火炉收回</div><p>轻松跑时火炉忙得过来，托盘够用，几乎不会产生[[lac|乳酸]]，也不酸。</p>'},
+ {k:'③ 排队',lvl:4,dive:'cellC',t:'冲刺时：火炉门口排长队，半块糖先变成乳酸',g:'cell',I:1,cam:[V(0,0,0),V(1.5,5,13)],
+  labels:[['mito','火炉忙不过来','r',-60,-120,'mito'],['glyz','排不上队的半块糖 → 乳酸','b',-60,110,'lac'],['myof','肌丝上：能量球花掉 → 蹦出酸豆','r',80,-60,'h']],
+  body:'<p>冲刺时，[[myof|肌丝]]拉得又快又猛，[[atp|能量球]]花得飞快，工厂只好拼命拆糖。可[[mito|火炉]]烧得没那么快：[[pyr|半块糖]]在火炉门口排长队，[[nadh|满托盘]]也等着卸货。</p><p>排不上队的半块糖，就先变成[[lac|乳酸]]（紫色）暂时存着，这样拆糖才能继续。乳酸不是垃圾，它身上的能量以后还能拿出来。（具体怎么变的，下一步放慢了看。）</p><p>再看肌丝上：每花掉一个能量球，黄球就缩小，变成一颗[[h|酸豆]]（红色小点）。花得太快，酸豆越积越多，[[mem|围墙]]也被染红。看右上角的[[lac|乳酸]]和[[h|酸豆]]两个表。</p>'},
+ {k:'怎么变乳酸',lvl:4,dive:'cellC',t:'半块糖怎么变成乳酸？没人指挥，东西堆多了自己就变',g:'cell',I:1,slow:.4,cam:[V(-.9,0,0),V(-.2,3.2,8.5)],
+  labels:[['trE','空托盘','',-130,-90,'tray'],['trF','满托盘：排队等火炉卸货','r',90,-80,'nadh'],['ldh','半块糖 + 满托盘 + 酸豆 → 乳酸 + 空托盘','b',-60,100,'ldh']],
+  body:'<p>拆糖一定要[[tray|空托盘]]。火炉卸货跟不上时，空托盘越来越少，[[nadh|满托盘]]和[[pyr|半块糖]]在细胞里越堆越多。</p><p>细胞里到处都有一种[[ldh|小夹子]]。它把三样东西夹到一起：</p><div class="eq">[[pyr]] + [[nadh]] + [[h]] → [[lac]] + [[tray]]</div><p>满托盘上的氢（绿点）和一颗酸豆都粘到半块糖身上，它就变成了[[lac|乳酸]]，这时会闪一下紫光。托盘空了，马上回去接着拆糖；还顺手带走了一颗酸豆。</p><p><b>“来不及进火炉”不需要谁去判断</b>：小夹子一直都在。平时半块糖和满托盘很少，它几乎没活干；冲刺时它们堆满了，小夹子就忙个不停。就像主路堵车时，车会自己拐进旁边的停车场。</p><p>这个变化也能倒过来：到了火炉多的地方，乳酸又变回半块糖，进火炉烧掉。看右上角的[[tray|空托盘]]：轻松跑时几乎全是空的，冲刺时少了很多。这一步放慢了播放。</p>'},
+ {k:'④ 门',lvl:4,dive:'cellC',t:'乳酸带着酸豆从门出去，到隔壁当燃料',g:'cell',I:.8,cam:[V(0,0,-3.2),V(3,17,5)],
+  labels:[['mct','门：乳酸 + 酸豆一起出去','b',-80,110,'mct'],['nb','隔壁细胞把乳酸烧掉','r',60,-80,'nb']],
+  body:'<p>[[mem|围墙]]上的[[mct|门]]每次放一个[[lac|乳酸]]出去，同时带走一颗[[h|酸豆]]，用力的细胞就没那么快酸掉。</p><div class="eq">[[lac]] + [[h]] → 从[[mct]]出去 → [[nb]]</div><p>出去的乳酸飞到[[nb|隔壁细胞]]，在那里变回[[pyr|半块糖]]，进[[mito|火炉]]烧掉，能量一点没浪费。门越多，越不堵。</p>'},
+ {k:'痛① 烧',lvl:4,dive:'cellC',t:'冲刺时腿“烧”：是酸豆太多了',g:'cell',I:1,cam:[V(3,-1.2,.6),V(9,1,11)],
+  labels:[['nerve','报警神经：酸豆太多 → 火辣辣','r',40,70,'nerve']],
+  body:'<p>[[h|酸豆]]积得太多时，专门感受酸的[[nerve|报警神经]]被激活（黄色的线一闪一闪），你就觉得发烫、发酸、火辣辣。它在提醒你：这个速度撑不了多久。</p><p>停下来几分钟，酸豆被[[mito|火炉]]收回、从[[mct|门]]运走，感觉就消退了。<b>让腿“烧”的是酸豆，不是[[lac|乳酸]]</b>：乳酸是燃料，变成乳酸时还带走了一颗酸豆。</p>'},
+ {k:'痛② 推不动',lvl:4,dive:'cellC',t:'后半段推不动：糖仓库快空了',g:'cell',I:.65,fast:true,cam:[V(-.5,0,0),V(2,6,14)],
+  labels:[['gly','糖仓库越来越空','b',-110,-80,'gly'],['fat','只能烧脂肪：慢','r',30,-110,'fat']],
+  body:'<p>跑了很久，[[gly|糖仓库]]越来越空（这里快进演示）。积下来的[[h|酸豆]]也会让肌丝拉得没那么有力。</p><p>糖用完后，工厂只能烧[[fat|脂肪油滴]]。脂肪存得多，但烧得慢，[[atp|能量球]]造得跟不上，配速掉下来，人发软、撞墙。这时[[lac|乳酸]]反而更少，因为没糖可拆。<b>后半段没劲多半是“没油”，所以要按时补碳水。</b></p>'},
+ {k:'痛③ 次日酸',lvl:5,t:'第二天的酸痛：小弹簧被拉坏了一点',g:'doms',cam:[V(0,0,0),V(2,4,15)],
+  labels:[['z','小弹簧（肌节）','b',-60,-110,'sarc'],['bad','被拉过头 → 微小撕裂','r',-40,110,'bad'],['imm','修理工聚过来','r',40,-80,'imm']],
+  body:'<p>再往里放大一层：[[myof|肌丝]]是由一节一节的[[sarc|小弹簧]]串起来的。每一节两头是蓝色隔板，中间是深色粗丝和粉色细丝，它们是真正负责收缩的最小单位。</p><p>下坡时，小腿一边被拉长一边用力刹车（看它们被拉长），有的小弹簧被拉过头，出现[[bad|微小撕裂]]（变红）。</p><p>之后 1–3 天，[[imm|修理工]]赶来修，局部[[swell|肿起来]]、变敏感，就是第二天下楼梯时的酸痛。<b>它和乳酸没关系</b>：乳酸运动完一小时内就清掉了。</p>'},
+ {k:'练好以后',lvl:4,dive:'cellC',t:'练好以后，你能得到什么好处',g:'cell',I:.8,trained:true,cam:[V(0,-.3,-1.5),V(4,6,15)],cmp:true,
+  labels:[['mito','火炉变多','r',-60,-130,'mito'],['mct','门变多','b',40,100,'mct']],
+  body:'<p>先动手比一比：强度保持在“冲刺”，用下面的按钮在“现在的小腿”和“练好以后”之间来回切换，看左边和右上角的表——练好以后[[mito|火炉]]和[[mct|门]]变多了，[[lac|乳酸]]和[[h|酸豆]]明显少，[[tray|空托盘]]也更多。</p><p>每一个变化，对应你跑步时一个实实在在的好处：</p>',
+  how:'<p class="how"><b>怎么练：</b>提踵系列（直腿、单腿、屈膝、离心）打底；臀部力量分担下坡；规律的轻松跑，让[[mito|火炉]]和[[cap|毛细血管]]变多；膝外侧稳定后，每周加一次短的爬坡重复。比赛里前半程别冲坡，按小时补碳水和电解质。</p>'}
 ];
-const CMP=[['每步用到的力量','约 60%','约 30%',.6,.3],['线粒体','少','多一倍',.45,.9],['乳酸通道','少','多',.4,.9],['同强度的酸度','高','低',.85,.35],['同配速烧的糖','多','少（多烧脂肪）',.8,.5],['下坡后的微损伤','多','少',.8,.35]];
-const cmpHTML='<div class="cmp">'+CMP.map(([n,a,b,va,vb])=>`<div class="row"><span>${n}</span><div class="bars"><div class="bar"><i class="now" style="width:${va*55}%"></i>现在 ${a}</div><div class="bar"><i class="fit" style="width:${vb*55}%"></i>练好 ${b}</div></div></div>`).join('')+'</div><p style="font-size:12px;color:var(--muted)">示意对比，不是测量值。</p>';
+const CMP=[['小腿力量变大','同样蹬一步，只用到自己力量的一小部分','能量球花得慢，酸豆少 → 同样配速更轻松、更持久'],['[[mito|火炉]]多一倍，[[cap|毛细血管]]也多','半块糖不用排队，托盘很快卸空，很少需要变乳酸','开始发酸的速度变快了：以前跑到这个配速就烧，现在还很舒服'],['[[mct|门]]变多','乳酸和酸豆运出去得快','冲完一个坡，喘几口气就缓过来'],['更会烧[[fat|脂肪]]','同样配速少用[[gly|糖仓库]]里的糖','糖撑得更久 → 越野后半程不容易撞墙'],['[[sarc|小弹簧]]更结实','下坡时不容易被拉坏','比赛第二天小腿没那么酸']];
+const cmpHTML='<div class="cmp"><div class="row hd"><span>练了以后的变化</span><span>细胞里发生了什么</span><span>你跑步时的好处</span></div>'+CMP.map(([n,a,b])=>`<div class="row"><span>${RT(n)}</span><span>${a}</span><span>${b}</span></div>`).join('')+'</div><p style="font-size:12px;color:var(--muted)">示意，变化幅度因人而异，需要几周到几个月的规律训练。</p>';
 
 // ---------- UI ----------
 const txt=document.getElementById('txt'),chain=document.getElementById('chain'),pg=document.getElementById('pg'),meters=document.getElementById('meters'),ctrl=document.getElementById('ctrl');
@@ -1478,7 +1549,7 @@ function markCtrl(){iBtns.forEach(b=>b.setAttribute('aria-pressed',String(+b.dat
 iBtns.forEach(b=>b.addEventListener('click',()=>{sim.I=+b.dataset.i;markCtrl();}));
 tBtns.forEach(b=>b.addEventListener('click',()=>{setTrained(b.dataset.t==='1');markCtrl();}));
 const labelsEl=document.getElementById('labels'),ov=document.getElementById('ov');let curL=[];
-function buildLabels(s){labelsEl.innerHTML='';ov.innerHTML='';curL=(s.labels||[]).map(([a,t,k,dx,dy])=>{const el=document.createElement('div');el.className='lb'+(k?' '+k:'');el.textContent=t;labelsEl.appendChild(el);
+function buildLabels(s){labelsEl.innerHTML='';ov.innerHTML='';curL=(s.labels||[]).map(([a,t,k,dx,dy,kk])=>{const el=document.createElement('div');el.className='lb'+(k?' '+k:'');if(kk&&K[kk]){el.dataset.k=kk;el.innerHTML=ico(kk)+'<span>'+t+'</span>';}else el.textContent=t;labelsEl.appendChild(el);
   const ln=document.createElementNS('http://www.w3.org/2000/svg','line'),dot=document.createElementNS('http://www.w3.org/2000/svg','circle');dot.setAttribute('r','4');ov.append(ln,dot);return {a,el,ln,dot,dx,dy,k};});}
 const GR={leg,xsec,fasc,cell,doms};
 function placeLabels(){const w=fig.clientWidth,h=fig.clientHeight,sc=w<560?.6:1,cs=getComputedStyle(document.documentElement);
@@ -1499,12 +1570,12 @@ function applyCam(s,mode){const [t,p]=s.cam;const off=p.clone().sub(t);
   if(mode==='jump'||reduce){controls.target.copy(t);camera.position.copy(p);fly=null;return;}
   if(mode==='in'||mode==='out'){controls.target.copy(t);camera.position.copy(t).addScaledVector(off,mode==='in'?.22:2.4);}
   fly={t0:controls.target.clone(),p0:camera.position.clone(),t1:t,p1:p,s:performance.now(),d:mode==='in'||mode==='out'?1300:1100};}
-function showStep(s,mode){for(const k in GR)GR[k].visible=k===s.g;cutDisc.visible=!!s.cut;
+function showStep(s,mode){restoreAll();for(const k in GR)GR[k].visible=k===s.g;drawLegend(s);cutDisc.visible=!!s.cut;
   meters.hidden=ctrl.hidden=s.g!=='cell';
   if(s.g==='cell'){sim.I=s.I;sim.fast=!!s.fast;setTrained(!!s.trained);if(s.fast||sim.gly<.3)sim.gly=1;markCtrl();}
-  buildLabels(s);applyCam(s,mode);fade.style.opacity=0;}
+  buildLabels(s);markOn();drawCard();applyCam(s,mode);fade.style.opacity=0;}
 function go(i){i=Math.max(0,Math.min(ST.length-1,i));if(i===cur||i<0)return;const prev=cur<0?null:ST[cur];const first=!prev;cur=i;const s=ST[i];
-  txt.innerHTML=`<div class="k">第 ${i+1} 步 · ${s.k}</div><h2>${s.t}</h2>${s.body}${s.cmp?cmpHTML:''}${s.how||''}`;
+  txt.innerHTML=`<div class="k">第 ${i+1} 步 · ${s.k}</div><h2>${s.t}</h2>${RT(s.body)}${s.cmp?cmpHTML:''}${RT(s.how||'')}`;markOn();
   [...chain.querySelectorAll('button')].forEach((b,j)=>{if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
   pg.textContent=`${i+1} / ${ST.length}`;document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===ST.length-1;drawCrumb(s.lvl);
   if(first){showStep(s,'jump');return;}
@@ -1515,6 +1586,60 @@ function go(i){i=Math.max(0,Math.min(ST.length-1,i));if(i===cur||i<0)return;cons
   const p1=inward?tg.clone().add(camera.position.clone().sub(tg).multiplyScalar(.12)):camera.position.clone().add(camera.position.clone().sub(controls.target).multiplyScalar(1.6));
   fade.style.opacity=1;
   fly={t0:controls.target.clone(),p0:camera.position.clone(),t1:tg,p1,s:performance.now(),d:650,then:()=>showStep(s,inward?'in':'out')};}
+
+
+// ---------- 联动：文字 ↔ 3D ----------
+const KM={},MK=new Map();
+const reg=(k,...ms)=>{KM[k]=KM[k]||new Set();ms.flat().forEach(m=>{if(!m)return;KM[k].add(m);if(!MK.has(m))MK.set(m,k);});};
+const byCol=(g,hex)=>{const st=new Set();g.traverse(o=>{if(o.material&&o.material.color&&o.material.color.getHex()===hex)st.add(o.material);});return [...st];};
+reg('calf',calfMat);reg('musc',muscMat);reg('bone',boneMat);reg('skin',skinMat);reg('cut',cutDisc.children.map(c=>c.material));
+reg('epi',xsec.children[0].material);reg('xcut',xTop.material);reg('fasHi',fasHiMat,hiSleeveMat,byCol(xsec,0x0b4f8a));
+reg('fas',FAS.filter((f,i)=>i!==33).map(f=>f.m.material));reg('peri',byCol(xsec,0xf4f4f6),byCol(fasc,0xe6ebf0));
+reg('art',ves[0].material);reg('vein',ves[1].material);reg('nerv',ves[2].material);
+reg('fib',fasMat,byCol(fasc,0xb84a44));reg('fibHi',fibHiMat,hiSleeveMat2);reg('cap',byCol(fasc,0xb3122a),capMesh.map(m=>m.material));
+reg('mem',memMat,memEdge.material);reg('myof',myoMatC);reg('gly',GLY.map(m=>m.material));reg('fat',FAT.map(m=>m.material));
+reg('mito',MITO.map(o=>o.m.material),byCol(cell,0x7a3415),NBM);reg('mct',MCT.map(o=>o.m.material));reg('nb',nbMat);reg('nerve',nerveMat);
+['glu','pyr','lac','h','o2','atp'].forEach(k=>reg(k,PM[k]));reg('tray',trayE);reg('nadh',trayFm,beadM);
+KM.ldh=new Set([PM.pyr,trayFm,beadM,PM.h,PM.lac]);
+reg('sarc',zMat,myoMat,actMat);reg('bad',badMat);reg('imm',IMM.map(o=>o.m.material));reg('swell',swell.material);
+const card=document.getElementById('card'),legendEl=document.getElementById('legend');
+document.querySelectorAll('[data-mk]').forEach(e=>e.innerHTML=tok(e.dataset.mk,e.dataset.mt));
+let focusK=null,hovK=null,pinK=null,dimOn=false;const pulsed=new Set();
+const here=k=>{const g=ST[cur].g;return K[k].g.includes(g)&&(g!=='leg'||legReady)&&!(k==='cut'&&!ST[cur].cut);};
+const home=k=>{let i=ST.findIndex(t=>t.body.includes('[['+k+'|')||t.body.includes('[['+k+']]'));if(i<0)i=ST.findIndex(t=>K[k].g.includes(t.g));return Math.max(0,i);};
+function markOn(){document.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('on',e.dataset.k===focusK));}
+function drawCard(){const k=focusK;if(!k){card.hidden=true;return;}const d=K[k],h=here(k),hm=home(k);
+  card.hidden=false;card.classList.toggle('low',ST[cur].g!=='cell');card.style.setProperty('--c',d.c);
+  card.innerHTML=`<div class="ch">${ico(k)}<div><b>${d.n}</b><span>学名：${d.sci}</span></div>${pinK===k?'<button type="button" data-unpin>已固定 · 取消</button>':''}</div><p><b>它在干什么：</b>${d.what}</p><p class="lk"><b>在左边 3D 里：</b>${h?d.look:'这一层看不到它。'}${h?'':`<button type="button" class="goto" data-go="${hm}">去第 ${hm+1} 步看它</button>`}</p>`;}
+function setFocus(k){if(k===focusK)return;focusK=k;markOn();drawCard();}
+const want=()=>setFocus(hovK||pinK);
+function drawLegend(s){legendEl.innerHTML='<div class="lt">这一层出场的东西（指一下，左边 3D 里就亮起来）：</div>'+Object.keys(K).filter(k=>K[k].g.includes(s.g)&&(k!=='cut'||s.cut)).map(k=>tok(k)).join('');}
+document.addEventListener('pointerover',e=>{const t=e.target.closest&&e.target.closest('[data-k]');if(!t)return;hovK=t.dataset.k;want();});
+document.addEventListener('pointerout',e=>{const t=e.target.closest&&e.target.closest('[data-k]');if(!t||(e.relatedTarget&&t.contains(e.relatedTarget)))return;hovK=null;want();});
+document.addEventListener('focusin',e=>{const t=e.target.closest&&e.target.closest('[data-k]');if(t){hovK=t.dataset.k;want();}});
+document.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('[data-k]')){hovK=null;want();}});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){pinK=null;hovK=null;want();go(+g.dataset.go);return;}
+  if(e.target.closest('[data-unpin]')){pinK=null;want();drawCard();return;}
+  const t=e.target.closest('[data-k]');if(!t)return;const k=t.dataset.k;pinK=pinK===k?null:k;hovK=null;setFocus(pinK||k);drawCard();});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){const t=e.target.closest&&e.target.closest('.tm');if(t)t.click();}if(e.key==='Escape'){pinK=null;hovK=null;want();}});
+const dimOf=m=>{if(!m.userData.dim){const d=m.clone();d.transparent=true;d.opacity=(m.opacity==null?1:m.opacity)*.1;d.depthWrite=false;if(d.emissive)d.emissive.setHex(0);d.userData={base:m};m.userData.dim=d;}return m.userData.dim;};
+function restoreAll(){for(const k in GR)GR[k].traverse(o=>{const m=o.material;if(m&&m.userData&&m.userData.base)o.material=m.userData.base;});pulsed.forEach(m=>{if(m.userData.e0)m.emissive.copy(m.userData.e0);});pulsed.clear();dimOn=false;}
+function focusPass(pul){const s=ST[cur],g=GR[s.g],F=focusK&&here(focusK)?KM[focusK]:null;
+  if(F){g.traverse(o=>{if(!(o.isMesh||o.isLineSegments)||!o.material)return;const b=o.material.userData.base||o.material;o.material=F.has(b)?b:dimOf(b);});
+    F.forEach(m=>{if(!m.emissive)return;if(!pulsed.has(m)){m.userData.e0=m.emissive.clone();pulsed.add(m);}m.emissive.copy(m.color).multiplyScalar(.2+.5*pul);});dimOn=true;}
+  else if(dimOn)restoreAll();
+  if(s.g==='cell'){for(const p of parts){const b=p.t==='atp'?PT.atp[1]*(1.3-.8*Math.min(1,p.age/.5)):PT[p.t][1];p.m.scale.setScalar(b*(F&&F.has(PM[p.t])?1.8+.4*pul:1));}
+    TR.forEach(t=>t.g.scale.setScalar(F&&F.has(t.full?trayFm:trayE)?1.7:1));
+    if(focusK==='atp'||focusK==='ldh')sparks.forEach(sp=>sp.sp.scale.multiplyScalar(focusK==='atp'||sp.sp.material.color.getHex()!==0xffffff?1.8:1));}}
+// 3D 里指东西 → 文字里的词亮起来
+const ray=new THREE.Raycaster(),mp=new THREE.Vector2();let rayK=null,downXY=null;
+const vis=o=>{while(o){if(!o.visible)return false;o=o.parent;}return true;};
+canvas.addEventListener('pointermove',e=>{if(e.buttons)return;const r=canvas.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mp,camera);
+  let best=null,bp=-1,d0=null;for(const h of ray.intersectObject(GR[ST[cur].g],true)){if(!h.object.material||!vis(h.object))continue;const m=h.object.material,b=m.userData.base||m,k=MK.get(b);if(!k)continue;if(d0===null)d0=h.distance;if(h.distance>d0+2.5)break;const pr=K[k].lo?0:1;if(pr>bp){best=k;bp=pr;}}
+  if(best!==rayK){rayK=best;hovK=best;want();}canvas.style.cursor=best?'pointer':'grab';});
+canvas.addEventListener('pointerleave',()=>{if(rayK){rayK=null;hovK=null;want();}});
+canvas.addEventListener('pointerdown',e=>{downXY=[e.clientX,e.clientY];});
+canvas.addEventListener('pointerup',e=>{if(!downXY)return;const d=Math.hypot(e.clientX-downXY[0],e.clientY-downXY[1]);downXY=null;if(d>5)return;pinK=rayK&&pinK!==rayK?rayK:null;want();drawCard();});
 
 function resize(){const w=fig.clientWidth,h=fig.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 new ResizeObserver(resize).observe(fig);resize();
@@ -1529,6 +1654,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;perfT=now/100
   if(s.g==='xsec'||s.g==='fasc'){const e=.15+.2*pul;fasHiMat.emissive.setRGB(0,e*.6,e*.7);fibHiMat.emissive.setRGB(0,e*.6,e*.7);}
   if(s.g==='cell')stepSim((reduce?dt*.5:dt)*(s.slow||1));
   if(s.g==='doms')domsFrame(reduce?perfT*.4:perfT);
+  focusPass(pul);
   controls.update();renderer.render(scene,camera);placeLabels();requestAnimationFrame(loop);}
 go(0);requestAnimationFrame(loop);loadLeg();
 }
