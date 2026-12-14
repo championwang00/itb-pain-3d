@@ -583,7 +583,7 @@ function focusPass(pul){const s=ST[cur],g=GR[s.g],F=focusK&&here(focusK)?KM[focu
 const ray=new THREE.Raycaster(),mp=new THREE.Vector2();let rayK=null,downXY=null;
 const vis=o=>{while(o){if(!o.visible)return false;o=o.parent;}return true;};
 canvas.addEventListener('pointermove',e=>{if(e.buttons)return;const r=canvas.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mp,camera);
-  let best=null,bp=-1,d0=null;for(const h of ray.intersectObject(GR[ST[cur].g],true)){if(!h.object.material||!vis(h.object))continue;const m=h.object.material,b=m.userData.base||m,k=MK.get(b);if(!k)continue;if(d0===null)d0=h.distance;if(h.distance>d0+2.5)break;const pr=K[k].lo?0:1;if(pr>bp){best=k;bp=pr;}}
+  let best=null,lo=null;for(const h of ray.intersectObject(GR[ST[cur].g],true)){if(!h.object.material||!vis(h.object))continue;const m=h.object.material,bm=m.userData.base||m,k=MK.get(bm);if(!k)continue;if(K[k].lo){if(!lo)lo=k;continue;}best=k;break;}if(!best)best=lo;
   if(best!==rayK){rayK=best;hovK=best;want();}canvas.style.cursor=best?'pointer':'grab';});
 canvas.addEventListener('pointerleave',()=>{if(rayK){rayK=null;hovK=null;want();}});
 canvas.addEventListener('pointerdown',e=>{downXY=[e.clientX,e.clientY];});
