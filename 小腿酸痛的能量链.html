@@ -89,9 +89,10 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
       <div class="note" id="note">示意图，比例与数量不按真实尺寸 · 可拖动旋转</div>
       <div class="fade" id="fade"></div>
       <div class="meters" id="meters" hidden>
-        <div class="mt"><span>能量供应</span><i><b id="mE" style="background:#d9a400"></b></i><span id="vE"></span></div>
+        <div class="mt"><span>ATP 供应</span><i><b id="mE" style="background:#d9a400"></b></i><span id="vE"></span></div>
         <div class="mt"><span>乳酸</span><i><b id="mL" style="background:#7a4cc2"></b></i><span id="vL"></span></div>
         <div class="mt"><span>酸度</span><i><b id="mH" style="background:#d6283a"></b></i><span id="vH"></span></div>
+        <div class="mt"><span>空托盘</span><i><b id="mT" style="background:#2e9b57"></b></i><span id="vT"></span></div>
         <div class="mt"><span>糖原剩余</span><i><b id="mG" style="background:#2f6fd0"></b></i><span id="vG"></span></div>
       </div>
       <div class="ctrl" id="ctrl" hidden>
@@ -104,11 +105,11 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
       <div class="txt" id="txt" aria-live="polite"></div>
       <div class="nav"><button class="g" id="prev">上一步</button><span id="pg"></span><button id="next">下一步</button></div>
       <div class="legend">
-        <span><i style="background:#2f6fd0"></i>糖</span><span><i style="background:#e8901c"></i>丙酮酸</span><span><i style="background:#7a4cc2"></i>乳酸</span><span><i style="background:#d6283a"></i>氢离子</span><span><i style="background:#6fc2ee"></i>氧气</span><span><i style="background:#f2c230"></i>能量（ATP）</span>
+        <span><i style="background:#2f6fd0"></i>糖</span><span><i style="background:#e8901c"></i>丙酮酸</span><span><i style="background:#7a4cc2"></i>乳酸</span><span><i style="background:#d6283a"></i>氢离子</span><span><i style="background:#6fc2ee"></i>氧气</span><span><i style="background:#f2c230"></i>能量（ATP）</span><span><i style="background:#e9ecef;outline:1px solid #8a8f98"></i>空托盘 NAD⁺</span><span><i style="background:#2e9b57"></i>满托盘 NADH</span>
       </div>
     </div>
   </div>
-  <p class="foot">科普示意，不按真实比例和数量；数字为常见教科书近似值（1 个糖拆开约得 2 份 ATP，在线粒体里彻底氧化共约 30 份）。具体疼痛、肿胀或骨头压痛请就医评估。</p>
+  <p class="foot">科普示意，不按真实比例和数量；数字为常见教科书近似值（1 个糖拆开约得 2 个 ATP，在线粒体里彻底氧化后合计约 30 个）。具体疼痛、肿胀或骨头压痛请就医评估。</p>
 </div>
 
 <script>/**
@@ -1272,6 +1273,12 @@ const nerveMat=std(0xd9a400,{emissive:0x000000});
 const nerve=new THREE.Group();cell.add(nerve);
 [[V(7,-5,2.6),V(5,-3.6,2),V(3.6,-2.2,1.2)],[V(5,-3.6,2),V(4.4,-2.6,.2),V(4.6,-2,-.6)],[V(5,-3.6,2),V(6.2,-2.4,1.6),V(5.4,-1.6,1.4)]].forEach(p=>nerve.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),24,.09,8,false),nerveMat)));
 const nerveTip=V(3.9,-1.9,1.05);
+// NAD⁺ 托盘：白色圆片 = 空托盘，带绿点 = 满托盘（NADH）
+const trayGeo=new THREE.CylinderGeometry(.17,.17,.045,20),trayE=std(0xf1f3f5,{emissive:0x2a2a2a}),trayFm=std(0xbfe5cb,{emissive:0x0c2a16}),beadM=std(0x2e9b57,{emissive:0x0d3a1c});
+const TR=[];for(let i=0;i<26;i++){const g=new THREE.Group();const d=new THREE.Mesh(trayGeo,trayE);g.add(d);const b=new THREE.Mesh(SPH,beadM);b.scale.setScalar(.075);b.position.y=.07;g.add(b);b.visible=false;
+  g.position.set(-2.6+rnd()*3.4,(rnd()-.5)*2.2,(rnd()-.5)*2.2);g.rotation.set(rnd()*3,rnd()*3,rnd()*3);cell.add(g);TR.push({g,d,b,st:'empty',full:false,sp:.4+rnd()*.6});}
+const setFull=(t,f)=>{t.full=f;t.d.material=f?trayFm:trayE;t.b.visible=f;};
+let lastLdh=V(-1,-.4,.6),lastLdhT=-9,stickE=null,stickF=null;
 
 // ---------- 3. 肌节（第二天酸痛）----------
 const doms=new THREE.Group();scene.add(doms);
@@ -1292,13 +1299,13 @@ let parts=[];
 function spawn(t,pos){if(parts.length>520)return null;const m=new THREE.Mesh(SPH,PM[t]);m.scale.setScalar(PT[t][1]);m.position.copy(pos);cell.add(m);const p={t,m,age:0,st:'',tgt:null,v:V(0,0,0)};parts.push(p);return p;}
 function kill(p){cell.remove(p.m);p.dead=true;}
 const sparkTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,240,150,1)');g.addColorStop(.4,'rgba(242,194,48,.8)');g.addColorStop(1,'rgba(242,194,48,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
-const sparks=[];function spark(pos,s){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:sparkTex,transparent:true,depthWrite:false}));sp.position.copy(pos);sp.scale.setScalar(s);cell.add(sp);sparks.push({sp,age:0,s});}
+const sparks=[];function spark(pos,s,col){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:sparkTex,transparent:true,depthWrite:false,color:col||0xffffff}));sp.position.copy(pos);sp.scale.setScalar(s);cell.add(sp);sparks.push({sp,age:0,s});}
 const moveTo=(p,tg,speed,dt)=>{const d=tg.clone().sub(p.m.position);const l=d.length();if(l<speed*dt+.02){p.m.position.copy(tg);return true;}p.m.position.addScaledVector(d,speed*dt/l);return false;};
 const jitter=(p,a,dt)=>{p.m.position.x+=(rnd()-.5)*a*dt;p.m.position.y+=(rnd()-.5)*a*dt;p.m.position.z+=(rnd()-.5)*a*dt;};
 const clampIn=v=>{const r=Math.hypot(v.y,v.z);if(r>R*.85){v.y*=R*.85/r;v.z*=R*.85/r;}v.x=Math.max(-L/2+.4,Math.min(L/2-.4,v.x));};
 
 // ---------- 模拟 ----------
-const sim={I:.35,trained:false,gly:1,acid:0,energy:1,rate:0,need:1,eAcc:0,acc:{glu:0,h:0,o2:0},fast:false};
+const sim={stall:0,I:.35,trained:false,gly:1,acid:0,energy:1,rate:0,need:1,eAcc:0,acc:{glu:0,h:0,o2:0},fast:false};
 function setTrained(t){sim.trained=t;MITO.forEach((o,i)=>o.on=t||i<5);MCT.forEach((o,i)=>o.on=t||i%2===0||i<2);capMesh[1].visible=t;}
 function stepSim(dt){
   const I=sim.I,T=sim.trained,rel=T?I*.6:I,fat=T?.3:.12;
@@ -1327,11 +1334,17 @@ function stepSim(dt){
   MCT.forEach(o=>{o.busy=Math.max(0,o.busy-dt);o.m.visible=o.on;o.m.material.emissive.setRGB(0,o.busy>0?.5:.15,o.busy>0?.45:.12);});
   const tp=T?.55:.95,tc=T?.35:.8;
   for(const p of parts){if(p.dead)continue;p.age+=dt;
-    if(p.t==='glu'){if(moveTo(p,p.tgt,3,dt)){const pos=p.m.position.clone();kill(p);spark(pos,.45);sim.eAcc+=.07;
-        for(let k=0;k<2;k++){const q=spawn('pyr',pos.clone().add(V((rnd()-.5)*.3,(rnd()-.5)*.3,(rnd()-.5)*.3)));if(q){q.st='seek';q.wait=0;}}}}
+    if(p.t==='glu'){if(p.st===''&&moveTo(p,p.tgt,3,dt))p.st='wantT';
+      if(p.st==='wantT'){const em=TR.filter(t=>t.st==='empty');if(em.length>=2){em.sort((a,b)=>a.g.position.distanceTo(p.m.position)-b.g.position.distanceTo(p.m.position));p.trs=[em[0],em[1]];p.trs.forEach(t=>{t.st='toG';t.glu=p;t.arr=false;});p.st='getT';}else{jitter(p,.6,dt);sim.stall+=dt;}}
+      if(p.st==='getT'&&p.trs.every(t=>t.arr)){const pos=p.m.position.clone();kill(p);spark(pos,.45);sim.eAcc+=.07;
+        for(let k=0;k<2;k++){const off=V((rnd()-.5)*.3,(rnd()-.5)*.3,(rnd()-.5)*.3);const q=spawn('pyr',pos.clone().add(off));if(q){q.st='seek';q.wait=0;}
+          const t=p.trs[k];setFull(t,true);t.st='full';t.g.position.copy(pos).sub(off);}}}
     else if(p.t==='pyr'){
       if(p.st==='seek'){const free=MITO.filter(o=>o.on&&o.s>.5&&o.q<2);if(free.length){free.sort((a,b)=>a.g.position.distanceTo(p.m.position)-b.g.position.distanceTo(p.m.position));p.mito=free[0];p.mito.q++;p.st='go';}
-        else{p.wait+=dt;jitter(p,1.5,dt);if(p.wait>.55){p.st='lac';}}}
+        else{p.wait+=dt;jitter(p,1.5,dt);if(p.wait>.55){p.st='needT';}}}
+      if(p.st==='needT'){if(!p.tr){const fr=TR.filter(t=>t.st==='full');if(fr.length){fr.sort((a,b)=>a.g.position.distanceTo(p.m.position)-b.g.position.distanceTo(p.m.position));p.tr=fr[0];p.tr.st='toP';p.tr.pyr=p;}else{jitter(p,1.2,dt);clampIn(p.m.position);}}
+        else if(p.tr.st==='atP'){const pos=p.m.position.clone();setFull(p.tr,false);p.tr.st='empty';p.tr.pyr=null;p.tr=null;spark(pos,.55,0xb89cff);lastLdh.copy(pos);{const hh=parts.filter(q=>q.t==='h'&&!q.dead&&q.st==='free').sort((a,b)=>a.m.position.distanceTo(pos)-b.m.position.distanceTo(pos))[0];if(hh){hh.st='co';hh.tgt=pos.clone();}}lastLdhT=perfT;p.st='lac';}
+        else jitter(p,.4,dt);}
       if(p.st==='go'){if(moveTo(p,p.mito.g.position,2.6,dt)){const o=p.mito;if(o.busy<=0){o.busy=tp;o.q--;kill(p);spark(o.g.position,1.05);sim.eAcc+=1;
           const near=CAPS[0].getPoint(.5);const q=spawn('o2',near);if(q){q.st='toM';q.mt=o;}}else{p.m.position.add(V((rnd()-.5)*.02,0,0));}}}
       if(p.st==='lac'){p.t='lac';p.m.material=PM.lac;p.m.scale.setScalar(PT.lac[1]);p.st='wander';}}
@@ -1348,6 +1361,15 @@ function stepSim(dt){
     else if(p.t==='o2'){
       if(p.st==='flow'){p.u+=dt*.12;if(p.u>=1){kill(p);continue;}p.m.position.copy(p.cv.getPoint(p.u));}
       else if(p.st==='toM'){if(moveTo(p,p.mt.g.position,3.5,dt))kill(p);}}}
+  const ut=T?.45:.85;
+  MITO.forEach(o=>{o.tb=Math.max(0,(o.tb||0)-dt);o.tq=o.tq||0;});
+  for(const t of TR){t.g.rotation.x+=dt*t.sp;t.g.rotation.y+=dt*t.sp*.7;const P={m:t.g};
+    if(t.st==='empty'){jitter(P,1.6,dt);t.g.position.lerp(V(-1.2,0,0),dt*.12);clampIn(t.g.position);}
+    else if(t.st==='toG'){if(t.glu.dead||t.glu.st!=='getT'){t.st='empty';continue;}if(moveTo(P,t.glu.m.position.clone().add(V(0,t===t.glu.trs[0]?.22:-.22,0)),4,dt))t.arr=true;}
+    else if(t.st==='full'){const fm=MITO.filter(o=>o.on&&o.s>.5&&o.tq<2);if(fm.length){fm.sort((a,b)=>a.g.position.distanceTo(t.g.position)-b.g.position.distanceTo(t.g.position));t.mt=fm[0];t.mt.tq++;t.st='toM';}else{jitter(P,1.2,dt);clampIn(t.g.position);}}
+    else if(t.st==='toM'){if(moveTo(P,t.mt.g.position.clone().add(V(0,.35,0)),2.4,dt)&&t.mt.tb<=0){t.mt.tb=ut;t.mt.tq--;setFull(t,false);t.st='empty';}}
+    else if(t.st==='toP'){if(t.pyr.dead||t.pyr.st!=='needT'){t.st='full';t.pyr=null;continue;}if(moveTo(P,t.pyr.m.position,3.2,dt))t.st='atP';}
+    else if(t.st==='atP'){if(!t.pyr||t.pyr.dead){t.st='full';}}}
   parts=parts.filter(p=>!p.dead);
   for(const s of sparks){s.age+=dt;s.sp.material.opacity=Math.max(0,1-s.age/.5);s.sp.scale.setScalar(s.s*(1+s.age*1.5));if(s.age>.5){cell.remove(s.sp);s.dead=true;}}
   for(let i=sparks.length-1;i>=0;i--)if(sparks[i].dead)sparks.splice(i,1);
@@ -1360,6 +1382,7 @@ function stepSim(dt){
   setMeter('E',Math.min(1,sim.energy),sim.energy>=.8?'够用':sim.energy>.45?'吃紧':'不足');
   setMeter('L',Math.min(1,lN/40),String(lN));
   setMeter('H',sim.acid,sim.acid>.6?'很酸':sim.acid>.3?'偏酸':'正常');
+  const eN=TR.filter(t=>!t.full).length;setMeter('T',eN/TR.length,eN+'/'+TR.length);
   setMeter('G',sim.gly,Math.round(sim.gly*100)+'%');
 }
 const m2w=o=>{const v=new THREE.Vector3();o.getWorldPosition(v);return cell.worldToLocal(v);};
@@ -1389,6 +1412,9 @@ const LB={
   fibHi:()=>FIB[hiF].position.clone().add(V(-2,0,FR)),capF:()=>CAPF[7][8].clone(),cellC:()=>V(0,0,0),
   gly:()=>V(-3,.9,0),mito:()=>MITO[0].g.position.clone(),mito2:()=>MITO[3].g.position.clone(),cap:()=>CAPS[0].getPoint(.25),
   mct:()=>MCT[4].m.position.clone(),nb:()=>V(2,1.6,-6.4),nerve:()=>nerveTip.clone(),fat:()=>FAT[0].position.clone(),glyz:()=>V(-.8,-.6,.5),
+  trE:()=>{if(!stickE||stickE.full)stickE=TR.find(t=>!t.full&&t.st==='empty')||TR.find(t=>!t.full)||TR[0];return stickE.g.position.clone();},
+  trF:()=>{if(!stickF||!stickF.full)stickF=TR.find(t=>t.full&&t.st==='full')||TR.find(t=>t.full)||TR[0];return stickF.g.position.clone();},
+  ldh:()=>lastLdh.clone(),
   z:()=>V(SARC[2].x,1.2,1.1),bad:()=>V((SARC[2].x+SARC[3].x)/2,-.6,1.1),imm:()=>V((SARC[2].x+SARC[5].x)/2,1.8,0)
 };
 const ST=[
@@ -1406,16 +1432,19 @@ const ST=[
   body:'<p>一个肌束里塞满了很多根细长的<b>肌纤维</b>。每一根肌纤维就是<b>一个肌肉细胞</b>：粗约 0.05–0.1 毫米，跟一根头发丝差不多，却能长达好几厘米。</p><p>纤维之间穿行着<b>毛细血管</b>（红色细管），把氧气和糖送到每个细胞旁边。肌肉收缩，就是这些纤维一起变短。我们挑出套着蓝色光圈的这一根，钻进它里面。</p>'},
  {k:'工厂',lvl:4,t:'钻进一根肌纤维：里面有一整套能量工厂',g:'cell',dive:'cellC',I:.35,cam:[V(0,0,-1),V(2,6,16)],
   labels:[['gly','糖原：存起来的糖','b',-120,-90],['mito','线粒体：用氧气烧东西的大炉子','r',-60,-150],['cap','毛细血管：送来氧气','r',-120,-60],['mct','乳酸通道（细胞膜上）','b',40,90],['nb','旁边的慢肌纤维','',80,-70],['nerve','神经末梢：感受酸','',60,60]],
-  body:'<p>现在我们在<b>一根肌纤维（一个肌肉细胞）里面</b>，外面那层半透明的膜就是它的细胞膜。<b>糖原</b>是肌肉里存的糖；<b>线粒体</b>是用氧气把东西彻底烧掉的大炉子；<b>毛细血管</b>贴着细胞送来氧气；细胞膜上的<b>乳酸通道</b>负责往外运东西；旁边还有线粒体更多的<b>慢肌纤维</b>；<b>神经末梢</b>负责报告“这里太酸了”。</p><p>右上角的四个表会实时显示这根肌纤维的状态，下面可以切换运动强度。</p>'},
- {k:'① 拆糖',lvl:4,dive:'cellC',t:'拆糖：快，但只给一点能量',g:'cell',I:.35,cam:[V(-1.8,0,0),V(-.5,3.5,9)],
-  labels:[['gly','糖原','b',-80,-70],['glyz','糖被拆成两个丙酮酸','r',-60,90]],
-  body:'<p>糖（蓝色）从糖原上取下来，在细胞里被快速拆开，变成两个<b>丙酮酸</b>（橙色），同时放出一点能量（小黄光）。</p><p>这一步不需要氧气，速度很快，但一个糖只拿到约 <b>2 份</b>能量。剩下的大部分能量，还锁在丙酮酸里。</p>'},
- {k:'② 线粒体',lvl:4,dive:'cellC',t:'主路：线粒体用氧气彻底烧掉，拿到大部分能量',g:'cell',I:.35,cam:[V(1,.3,0),V(3,4,9)],
-  labels:[['mito2','线粒体：丙酮酸 + 氧气 → 约 30 份能量','r',-40,-130],['cap','氧气从毛细血管来','b',-160,-40]],
-  body:'<p>丙酮酸被送进<b>线粒体</b>（棕色），配合毛细血管送来的<b>氧气</b>（浅蓝）彻底烧掉，放出约 <b>30 份</b>能量（大黄光），最后只剩二氧化碳和水。</p><p>轻松跑时，线粒体接得住，几乎所有丙酮酸都走这条路，乳酸很少，酸度正常。</p>'},
+  body:'<p>现在我们在<b>一根肌纤维（一个肌肉细胞）里面</b>，外面那层半透明的膜就是它的细胞膜。<b>糖原</b>是肌肉里存的糖；<b>线粒体</b>是用氧气把东西彻底烧掉的大炉子；<b>毛细血管</b>贴着细胞送来氧气；细胞膜上的<b>乳酸通道</b>负责往外运东西；旁边还有线粒体更多的<b>慢肌纤维</b>；<b>神经末梢</b>负责报告“这里太酸了”。</p><p>右上角的表会实时显示这根肌纤维的状态，下面可以切换运动强度。</p><p><b>关于“能量”和“ATP”：</b>糖、脂肪里存着能量，但肌肉不能直接用，必须先把它们换成 <b>ATP</b>（画面里的小黄光）。ATP 就像肌肉唯一收的“现金”：肌肉每拉一下，就花掉一个 ATP。下文说“拿到多少能量”，都是指做出了多少个 ATP。</p>'},
+ {k:'① 拆糖',lvl:4,dive:'cellC',t:'拆糖：快，但只给一点 ATP',g:'cell',I:.35,cam:[V(-1.8,0,0),V(-.5,3.5,9)],
+  labels:[['gly','糖原','b',-80,-70],['glyz','糖被拆成两个丙酮酸','r',-60,90],['trE','空托盘：拆糖时用来接氢','',70,-90]],
+  body:'<p>糖（蓝色）从糖原上取下来，就在这根肌纤维（小腿肌肉的一个肌肉细胞）里、线粒体外面的细胞质中被快速拆开，变成两个<b>丙酮酸</b>（橙色），同时做出一点 <b>ATP</b>（小黄光）。</p><p>拆的时候要用掉 2 个<b>空托盘</b>（白色圆片）接走拆下来的氢，托盘装满后带一个绿点。托盘这件事是后面“为什么会变成乳酸”的关键。</p><p>这一步不需要氧气，速度很快，但一个糖只做出约 <b>2 个 ATP</b>。剩下的大部分能量，还锁在丙酮酸里没取出来。</p>'},
+ {k:'② 线粒体',lvl:4,dive:'cellC',t:'主路：线粒体用氧气彻底烧掉，做出大部分 ATP',g:'cell',I:.35,cam:[V(1,.3,0),V(3,4,9)],
+  labels:[['mito2','线粒体：丙酮酸 + 氧气 → 再做出约 28 个 ATP','r',-40,-130],['cap','氧气从毛细血管来','b',-160,-40]],
+  body:'<p>丙酮酸被送进<b>线粒体</b>（棕色），配合毛细血管送来的<b>氧气</b>（浅蓝）彻底烧掉，再做出约 <b>28 个 ATP</b>（大黄光），加上拆糖的 2 个，一个糖一共约 30 个，最后只剩二氧化碳和水。装满的托盘（带绿点）也到线粒体旁边卸货，变回空托盘，再回去接着拆糖。</p><p>轻松跑时，线粒体接得住，几乎所有丙酮酸都走这条路，乳酸很少，酸度正常。</p>'},
  {k:'③ 乳酸',lvl:4,dive:'cellC',t:'岔路：用力过猛时，来不及烧的先变成乳酸',g:'cell',I:1,cam:[V(0,0,0),V(1.5,5,13)],
   labels:[['mito','线粒体忙不过来','r',-60,-120],['glyz','排队的丙酮酸 → 乳酸（紫色）','b',-60,110]],
-  body:'<p>冲坡、冲刺时，拆糖的速度超过了线粒体的处理能力。来不及进炉子的丙酮酸先转成<b>乳酸</b>（紫色）暂存，这样拆糖才能继续。乳酸不是废物，里面的能量还没取出来，之后还会被拿回去烧。</p><p>同时，大量分解 ATP 会产生<b>氢离子</b>（红色小点），细胞越来越酸，细胞膜也被染红。看右上角的“乳酸”和“酸度”。</p>'},
+  body:'<p>冲坡、冲刺时，拆糖的速度超过了线粒体的处理能力。来不及进炉子的丙酮酸先转成<b>乳酸</b>（紫色）暂存，这样拆糖才能继续（为什么会这样，下一步放慢细看）。乳酸不是废物，里面的能量还没取出来，之后还会被拿回去烧。</p><p>同时细胞越来越酸。酸来自<b>氢离子</b>（红色小点），它主要不是乳酸带来的，而是<b>花 ATP</b> 时放出来的：肌肉每拉一下，肌丝上的“小手”（肌球蛋白头）和把钙泵回去的泵都要把一个 ATP 拆成 ADP 和磷酸，取出能量来用，同时放出一个氢离子。</p><p>轻松跑时，线粒体重新做 ATP 时会把这个氢离子收回去，一出一进刚好抵消。冲刺时，花 ATP 远比线粒体重做得快，缺口靠拆糖补，氢离子来不及被收回，就越积越多，细胞膜也被染红。看右上角的“乳酸”和“酸度”。</p>'},
+ {k:'谁决定变乳酸',lvl:4,dive:'cellC',t:'没有谁在判断：托盘不够用，堆起来的东西自己就变成乳酸',g:'cell',I:1,slow:.4,cam:[V(-.9,0,0),V(-.2,3.2,8.5)],
+  labels:[['trE','空托盘 NAD⁺：拆糖必须用它接氢','',-130,-90],['trF','满托盘 NADH：排队等线粒体卸货','r',90,-80],['ldh','丙酮酸 + 满托盘 → 乳酸 + 空托盘','b',-60,100]],
+  body:'<p>拆一个糖，要用掉 2 个<b>空托盘</b>（白色圆片，学名 NAD⁺）接走拆下来的氢，装满后变成带绿点的<b>满托盘</b>（NADH）。细胞里的托盘数量有限，<b>空托盘一用完，拆糖就停</b>，能量也就断了。</p><p>平时，满托盘送到线粒体卸货，变回空托盘。冲刺时拆糖一下子快了几十倍，线粒体卸货跟不上：等着进炉子的<b>丙酮酸</b>和等着卸货的<b>满托盘</b>在细胞里越堆越多。两者一碰上，细胞里大量存在的一种酶（乳酸脱氢酶）就把它们变成<b>乳酸 + 空托盘</b>（紫色闪光），空托盘马上回去接着拆糖。这一步还会顺手<b>吃掉一个氢离子</b>，所以做乳酸本身反而在减酸。</p><p>所以“来不及进炉子”不需要谁去察觉：哪边东西堆得多，反应就往哪边跑，就像主出口排长队，后面的车自然拐进旁边的停车场。变成乳酸的真正作用是<b>把托盘还回来</b>，让快速供能不中断。右上角看“空托盘”：轻松跑时大多是空的，冲刺时大多是满的。这一步放慢了播放。</p>'},
  {k:'④ 通道',lvl:4,dive:'cellC',t:'乳酸通道：把乳酸连同氢离子运出去，给别人当燃料',g:'cell',I:.8,cam:[V(0,0,-3.2),V(3,17,5)],
   labels:[['mct','乳酸通道：一个乳酸 + 一个氢离子一起出去','b',-80,110],['nb','慢肌纤维把乳酸烧掉','r',60,-80]],
   body:'<p>细胞膜上的<b>乳酸通道</b>每运走一个乳酸，就顺带带走一个氢离子，让正在用力的细胞不那么快酸掉。</p><p>运出去的乳酸被旁边的<b>慢肌纤维</b>、心脏拿去烧掉，或者送到肝脏重新做成糖。通道越多，“堵车”越少。</p>'},
@@ -1496,7 +1525,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;perfT=now/100
   if(s.g==='fasc')FIB.forEach(f=>f.scale.set(1-.06*pul,1+.04*pul,1+.04*pul));
   if(s.g==='leg'){calfMat.emissive.setRGB(.25*pul,.02,.02);}
   if(s.g==='xsec'||s.g==='fasc'){const e=.15+.2*pul;fasHiMat.emissive.setRGB(0,e*.6,e*.7);fibHiMat.emissive.setRGB(0,e*.6,e*.7);}
-  if(s.g==='cell')stepSim(reduce?dt*.5:dt);
+  if(s.g==='cell')stepSim((reduce?dt*.5:dt)*(s.slow||1));
   if(s.g==='doms')domsFrame(reduce?perfT*.4:perfT);
   controls.update();renderer.render(scene,camera);placeLabels();requestAnimationFrame(loop);}
 go(0);requestAnimationFrame(loop);loadLeg();
