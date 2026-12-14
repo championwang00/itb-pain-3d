@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>小腿为什么会酸</title>
-<meta name="claude:search" content="一页可交互的 3D 科普：从小腿肌肉拉近到一根肌纤维里面，逐步演示糖被拆成丙酮酸、在线粒体里烧出能量、用力过猛时转成乳酸、氢离子堆积和乳酸通道外运，以及运动中的烧灼感、推不动和第二天酸痛的成因。可以调运动强度，切换未训练和训练后对比。类似生理学教科书里的能量代谢示意图。">
+<meta name="claude:search" content="一页可交互的 3D 科普：从整条腿的真实解剖模型开始，一层层放大到小腿肚、肌束、肌纤维，再钻进细胞里面，逐步演示糖被拆成丙酮酸、在线粒体里烧出能量、用力过猛时转成乳酸、氢离子堆积和乳酸通道外运，以及运动中的烧灼感、推不动和第二天酸痛的成因。可以调运动强度，切换未训练和训练后对比。类似生理学教科书里的能量代谢示意图。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;
@@ -34,13 +34,19 @@ h1{font:700 clamp(30px,4.4vw,46px)/1.08 var(--fh);margin:0 0 6px}
 .mt i{display:block;height:7px;border-radius:4px;background:var(--line);overflow:hidden}
 .mt b{display:block;height:100%;width:0;border-radius:4px;transition:width .3s}
 .mt span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
-.ctrl{position:absolute;left:10px;bottom:10px;right:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctrl{position:absolute;left:10px;bottom:10px;right:10px;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ctrl[hidden]{display:none}
 .seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:3px;gap:2px}
 .seg button{font:inherit;font-size:14px;border:0;background:none;color:var(--muted);padding:8px 12px;border-radius:7px;cursor:pointer;min-height:40px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
 .seg em{font-style:normal;font-size:12px;color:var(--muted);align-self:center;padding:0 6px}
-.note{position:absolute;left:10px;top:10px;font-size:12px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:3px 8px}
+.crumb{position:absolute;left:10px;top:10px;right:220px;display:flex;flex-direction:column;gap:3px;pointer-events:none}
+.crumb .path{display:flex;flex-wrap:wrap;gap:2px 4px;align-items:center;font-size:13px;color:var(--muted)}
+.crumb .path button{pointer-events:auto;font:inherit;font-size:13px;border:0;background:var(--card);color:var(--muted);border-radius:6px;padding:3px 7px;cursor:pointer;border:1px solid var(--line)}
+.crumb .path button[aria-current=true]{color:var(--card);background:var(--red);border-color:var(--red);font-weight:700}
+.crumb .sz{font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;align-self:flex-start}
+.fade{position:absolute;inset:0;background:var(--panel);opacity:0;pointer-events:none;transition:opacity .45s}
+.note{position:absolute;right:10px;bottom:62px;font-size:12px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:3px 8px}
 .side{display:flex;flex-direction:column;gap:12px}
 .chain{display:flex;flex-wrap:wrap;gap:4px}
 .chain button{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:6px;padding:6px 8px;cursor:pointer;min-height:36px}
@@ -73,13 +79,15 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 <body>
 <div class="wrap">
   <h1>小腿为什么会酸</h1>
-  <p class="lede">从小腿肌肉拉近到一根肌纤维里，一步步看糖怎样变成能量、乳酸和氢离子从哪来，以及运动中发烧、推不动和第二天酸痛分别是怎么回事。</p>
+  <p class="lede">从整条腿开始，一层层放大到小腿肚、肌束、肌纤维，再钻进细胞里，一步步看糖怎样变成能量、乳酸和氢离子从哪来，以及运动中发烧、推不动和第二天酸痛分别是怎么回事。</p>
   <div class="stage">
     <div class="fig" id="fig">
       <canvas id="c" aria-label="肌纤维内部能量代谢的 3D 示意，可拖动旋转"></canvas>
       <svg id="ov" aria-hidden="true"></svg>
       <div id="labels"></div>
+      <div class="crumb" id="crumb"></div>
       <div class="note" id="note">示意图，比例与数量不按真实尺寸 · 可拖动旋转</div>
+      <div class="fade" id="fade"></div>
       <div class="meters" id="meters" hidden>
         <div class="mt"><span>能量供应</span><i><b id="mE" style="background:#d9a400"></b></i><span id="vE"></span></div>
         <div class="mt"><span>乳酸</span><i><b id="mL" style="background:#7a4cc2"></b></i><span id="vL"></span></div>
@@ -121,15 +129,58 @@ const dl2=new THREE.DirectionalLight(0xffffff,.35);dl2.position.set(-8,-4,-6);sc
 const std=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.55},o));
 const SPH=new THREE.SphereGeometry(1,16,12);
 
-// ---------- 1. 肌束（第一步）----------
-const bundle=new THREE.Group();scene.add(bundle);
-const stripeTex=(()=>{const c=document.createElement('canvas');c.width=256;c.height=8;const x=c.getContext('2d');for(let i=0;i<256;i+=8){x.fillStyle=i%16?'#c0504a':'#a83c37';x.fillRect(i,0,8,8);}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(6,1);return t;})();
-const FIB=[];
-[[0,0],[1.9,0],[-1.9,0],[.95,1.65],[-.95,1.65],[.95,-1.65],[-.95,-1.65]].forEach(([y,z],i)=>{
-  const g=new THREE.Group();const m=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,14,32,1),std(0xffffff,{map:stripeTex}));m.rotation.z=Math.PI/2;g.add(m);
-  [-7,7].forEach(x=>{const cap=new THREE.Mesh(SPH,std(0xb84a44));cap.scale.setScalar(.9);cap.position.x=x;g.add(cap);});
-  g.position.set(0,y,z);bundle.add(g);FIB.push(g);});
-const tendon=new THREE.Mesh(new THREE.CylinderGeometry(1.2,.5,4,24),std(0xd9dde4,{roughness:.3,metalness:.1}));tendon.rotation.z=Math.PI/2;tendon.position.x=10;bundle.add(tendon);
+const stripeTex=(()=>{const c=document.createElement('canvas');c.width=256;c.height=8;const x=c.getContext('2d');for(let i=0;i<256;i+=8){x.fillStyle=i%16?'#c0504a':'#a83c37';x.fillRect(i,0,8,8);}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(10,1);return t;})();
+
+// ---------- 0. 整条腿：真实解剖模型（BodyParts3D）----------
+const leg=new THREE.Group();scene.add(leg);let legReady=false;const LEGA={};
+const CALF=['gasl','gasm','sol'],BONES=['hip','hipL','sacrum','l5','femur','tibia','fibula','patella','talus','calc'];
+const calfMat=std(0xc0392b,{emissive:0x000000}),muscMat=std(0xd8aaa4,{transparent:true,opacity:.28,depthWrite:false}),boneMat=std(0xe8dcc0),skinMat=std(0xe8b89c,{transparent:true,opacity:.1,depthWrite:false});
+const cutDisc=new THREE.Group();leg.add(cutDisc);cutDisc.visible=false;
+cutDisc.add(new THREE.Mesh(new THREE.CircleGeometry(.9,48),new THREE.MeshBasicMaterial({color:0xc1121f,transparent:true,opacity:.35,side:THREE.DoubleSide,depthWrite:false})));
+cutDisc.add(new THREE.Mesh(new THREE.TorusGeometry(.9,.025,8,64),new THREE.MeshBasicMaterial({color:0xc1121f})));
+cutDisc.rotation.x=-Math.PI/2;
+async function loadLeg(){
+  const note=document.getElementById('note');
+  try{let meta,b64;
+    if(window.__ANAT_META__){meta=window.__ANAT_META__;b64=window.__ANAT_B64__;}
+    else{note.textContent='正在加载解剖模型…';meta=await (await fetch('data/anat.json')).json();const r=await fetch('data/anat.b64.txt');if(!r.ok)throw new Error(r.status);b64=await r.text();}
+    const bin=atob(b64.replace(/\s+/g,''));const u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);const buf=u8.buffer;
+    const mn=meta.min,mx=meta.max;
+    for(const p of meta.parts){if(p.k==='arms')continue;
+      const q=new Int16Array(buf,p.vo,p.vn*3),pos=new Float32Array(p.vn*3);for(let i=0;i<p.vn*3;i++){const ax=i%3;pos[i]=((q[i]+32767)/65534*(mx[ax]-mn[ax])+mn[ax])*0.01;}
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(new THREE.BufferAttribute(new Uint32Array(buf,p.io,p.in),1));g.computeVertexNormals();
+      const mat=p.k==='skin'?skinMat:CALF.includes(p.k)?calfMat:BONES.includes(p.k)?boneMat:muscMat;
+      const m=new THREE.Mesh(g,mat);if(p.k==='skin')m.renderOrder=5;leg.add(m);
+      if(CALF.includes(p.k)||p.k==='calc'){let cx=0,cy=0,cz=0,ly=1e9,lp=null;const n=p.vn;for(let i=0;i<n;i++){cx+=pos[i*3];cy+=pos[i*3+1];cz+=pos[i*3+2];if(pos[i*3+1]<ly){ly=pos[i*3+1];lp=V(pos[i*3],pos[i*3+1],pos[i*3+2]);}}
+        LEGA[p.k]={c:V(cx/n,cy/n,cz/n),low:lp};}}
+    const gc=LEGA.gasl.c.clone().lerp(LEGA.gasm.c,.5);LEGA.cut=V(gc.x+.08,gc.y-.25,gc.z+.15);cutDisc.position.copy(LEGA.cut);
+    legReady=true;note.textContent='示意图，比例与数量不按真实尺寸 · 可拖动旋转';if(ST[cur]&&ST[cur].g==='leg'){applyCam(ST[cur],'jump');buildLabels(ST[cur]);}
+  }catch(e){note.textContent='解剖模型没能加载（离线时请用单文件版），其余步骤不受影响';}
+}
+
+// ---------- 1. 横切面：肌肉由一束束肌束组成 ----------
+const xsec=new THREE.Group();scene.add(xsec);
+xsec.add(new THREE.Mesh(new THREE.CylinderGeometry(3.25,3.25,3,64,1,true),std(0xdfe5ec,{roughness:.3,metalness:.15,transparent:true,opacity:.55,side:THREE.DoubleSide})));
+const xTop=new THREE.Mesh(new THREE.CircleGeometry(3.25,64),std(0xf1e4dc,{side:THREE.DoubleSide}));xTop.rotation.x=-Math.PI/2;xTop.position.y=1.49;xsec.add(xTop);
+const FAS=[];const fasMat=std(0xffffff,{map:stripeTex}),fasHiMat=std(0xd0574d,{emissive:0x0a5560});
+for(let i=0;i<40;i++){const r=Math.sqrt((i+.5)/40)*2.75,a=i*2.39996;const x=Math.cos(a)*r,z=Math.sin(a)*r,rf=.3+((i*37)%7)*.018;
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(rf,rf,3.1,24),i===33?fasHiMat:std(0xc0504a));m.position.set(x,.05,z);xsec.add(m);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(rf+.03,.018,6,32),std(0xf4f4f6,{roughness:.3}));ring.rotation.x=Math.PI/2;ring.position.set(x,1.61,z);xsec.add(ring);FAS.push({x,z,rf,m});}
+const hiSleeveMat=new THREE.MeshBasicMaterial({color:0x2f7fd6,transparent:true,opacity:.35,depthWrite:false});
+{const f=FAS[33];const sl=new THREE.Mesh(new THREE.CylinderGeometry(f.rf+.12,f.rf+.12,3.3,32,1,true),hiSleeveMat);sl.position.set(f.x,.05,f.z);xsec.add(sl);const rg=new THREE.Mesh(new THREE.TorusGeometry(f.rf+.1,.07,10,40),new THREE.MeshBasicMaterial({color:0x0b4f8a}));rg.rotation.x=Math.PI/2;rg.position.set(f.x,1.66,f.z);xsec.add(rg);}
+const ves=[[.6,-.2,0xb3122a,.16],[.75,.25,0x2b4fa0,.17],[.45,.15,0xd9a400,.08]].map(([x,z,c,r])=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,3.2,16),std(c));m.position.set(x*2.2,0,z*2.2+.2);xsec.add(m);return m;});
+
+// ---------- 2. 一个肌束放大：很多根肌纤维 + 毛细血管 ----------
+const fasc=new THREE.Group();scene.add(fasc);
+const FIB=[];const FR=.42,FL=13;const fibHiMat=std(0xd0574d,{emissive:0x0a5560});
+const fibPos=[[0,0]];for(let k=0;k<6;k++){const a=k*Math.PI/3;fibPos.push([Math.cos(a)*.92,Math.sin(a)*.92]);}for(let k=0;k<12;k++){const a=k*Math.PI/6+(k%2?0:0);const r=k%2?1.6:1.84;fibPos.push([Math.cos(a)*r,Math.sin(a)*r]);}
+let hiF=0,bestZ=-9;fibPos.forEach(([y,z],i)=>{if(z>bestZ&&Math.abs(y)<.6){bestZ=z;hiF=i;}});
+fibPos.forEach(([y,z],i)=>{const g=new THREE.Group();const m=new THREE.Mesh(new THREE.CylinderGeometry(FR,FR,FL,24,1),i===hiF?fibHiMat:fasMat);m.rotation.z=Math.PI/2;g.add(m);
+  [-FL/2,FL/2].forEach(x=>{const c=new THREE.Mesh(SPH,i===hiF?fibHiMat:std(0xb84a44));c.scale.setScalar(FR);c.position.x=x;g.add(c);});g.position.set(0,y,z);fasc.add(g);FIB.push(g);});
+{const sl=new THREE.Mesh(new THREE.CylinderGeometry(FR*1.35,FR*1.35,FL+.4,32,1,true),hiSleeveMat);sl.rotation.z=Math.PI/2;sl.position.copy(FIB[hiF].position);fasc.add(sl);}
+fasc.add(new THREE.Mesh(new THREE.CylinderGeometry(2.45,2.45,FL+.6,48,1,true),std(0xe6ebf0,{transparent:true,opacity:.18,side:THREE.DoubleSide,depthWrite:false})).rotateZ(Math.PI/2));
+const CAPF=[[.46,.8],[-.46,.8],[.92,0],[-.92,0],[.46,-.8],[-.46,-.8],[1.25,1.75],[-.2,2.2],[2.15,.55],[.85,2.15]].map(([y,z],i)=>{const pts=[];for(let k=0;k<=12;k++){const x=-FL/2+k*FL/12;pts.push(V(x,y+.08*Math.sin(k+i),z+.08*Math.cos(k*1.3+i)));}
+  const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),60,.07,8,false),std(0xb3122a));fasc.add(m);return pts;});
 
 // ---------- 2. 肌纤维内部（细胞）----------
 const cell=new THREE.Group();scene.add(cell);
@@ -281,40 +332,51 @@ let domsPhase='ecc';
 
 // ---------- 步骤 ----------
 const LB={
-  fiber:()=>V(-3,1.1,1),tend:()=>V(10.5,1.3,0),
+  calfL:()=>legReady?LEGA.gasl.c.clone().add(V(-.15,.2,-.1)):V(0,0,0),solL:()=>legReady?LEGA.sol.c.clone().add(V(-.1,-.3,0)):V(0,0,0),achL:()=>legReady?LEGA.sol.low.clone():V(0,0,0),cutC:()=>legReady?LEGA.cut.clone():V(0,0,0),
+  fasHi:()=>V(FAS[33].x,1.6,FAS[33].z),peri:()=>V(FAS[20].x+FAS[20].rf,1.6,FAS[20].z),vessel:()=>ves[0].position.clone().setY(1.6),epi:()=>V(-3.25,.8,.4),
+  fibHi:()=>FIB[hiF].position.clone().add(V(-2,0,FR)),capF:()=>CAPF[7][8].clone(),cellC:()=>V(0,0,0),
   gly:()=>V(-3,.9,0),mito:()=>MITO[0].g.position.clone(),mito2:()=>MITO[3].g.position.clone(),cap:()=>CAPS[0].getPoint(.25),
   mct:()=>MCT[4].m.position.clone(),nb:()=>V(2,1.6,-6.4),nerve:()=>nerveTip.clone(),fat:()=>FAT[0].position.clone(),glyz:()=>V(-.8,-.6,.5),
   z:()=>V(SARC[2].x,1.2,1.1),bad:()=>V((SARC[2].x+SARC[3].x)/2,-.6,1.1),imm:()=>V((SARC[2].x+SARC[5].x)/2,1.8,0)
 };
 const ST=[
- {k:'起点',t:'小腿每一步都在消耗能量',g:'bundle',cam:[V(2,0,0),V(8,11,32)],
-  labels:[['fiber','一根肌纤维 = 一个细长的肌肉细胞','r',-40,-120],['tend','连到跟腱','',-20,-70]],
-  body:'<p>跑步蹬地、跳绳弹起，靠的都是小腿肌肉一次次收缩。一次蹬地要扛好几倍体重，跳绳 5 分钟就是几百上千次。</p><p>每一次收缩都要花掉一种叫 <b>ATP</b> 的“能量货币”。肌肉里存的 ATP 只够用几秒，必须边用边造。点「下一步」，拉近到一根肌纤维里面，看它怎么造能量。</p>'},
- {k:'工厂',t:'一根肌纤维里，有一整套能量工厂',g:'cell',I:.35,cam:[V(0,0,-1),V(2,6,16)],
+ {k:'整条腿',lvl:0,t:'先看整条腿：跑步和跳绳，主要靠小腿肚发力',g:'leg',cam:[V(-.6,4.9,.4),V(-16,7,-8.5)],dive:'calfL',
+  labels:[['calfL','小腿肚：腓肠肌（表层）','r',-150,-60],['solL','比目鱼肌（深层）','r',-150,40],['achL','跟腱：拉住脚后跟','',-150,30]],
+  body:'<p>跑步蹬地、跳绳弹起时，主要是<b>小腿肚</b>在发力。表层鼓起来的那块叫<b>腓肠肌</b>，下面藏着一块<b>比目鱼肌</b>（红色），两块往下汇成<b>跟腱</b>，拉住脚后跟。</p><p>每蹬一步，它们收缩一次，把脚跟往上拉；跳绳 5 分钟就是几百上千次。下面一层层把小腿肚放大，看它为什么会酸。左上角会一直显示你现在在哪一层。</p>'},
+ {k:'小腿肌肉',lvl:1,t:'拉近小腿肚，在中间横着切一刀',g:'leg',cut:true,cam:[V(-.85,3.0,.45),V(-4.4,4.4,-2.6)],dive:'cutC',
+  labels:[['cutC','在这里横切','r',-140,-40],['calfL','腓肠肌','',60,-60],['solL','比目鱼肌','',60,40]],
+  body:'<p>把镜头拉近到小腿肚。想象在它中间横着切一刀（红色圆盘），看看肌肉里面是什么样的。</p><p>小腿肚整体大约有一个拳头粗。</p>'},
+ {k:'肌束',lvl:2,t:'切面上：一块肌肉，是一束束肌束捆起来的',g:'xsec',cam:[V(0,.9,0),V(.4,8.2,7.2)],dive:'fasHi',
+  labels:[['fasHi','选中这一束，继续放大','b',-60,-100],['peri','每一束外面包着一层薄膜','',-170,-40],['vessel','肌束之间：血管和神经','r',90,70],['epi','整块肌肉外面还有一层膜','',90,-90]],
+  body:'<p>切面上能看到，一块肌肉并不是一整坨肉，而是由很多<b>肌束</b>捆在一起的。每一束外面包着一层薄膜，整块肌肉外面还有一层更厚的膜。</p><p>肌束之间走着<b>血管和神经</b>：动脉送来氧气和糖，静脉带走废物，神经传递“用力”和“酸了”的信号。一束大约 1 毫米粗（这里放大了很多倍）。我们挑出套着蓝色光圈的这一束，再放大。</p>'},
+ {k:'肌纤维',lvl:3,t:'一个肌束里：很多根细长的肌纤维，每根就是一个细胞',g:'fasc',cam:[V(0,.3,.6),V(4.5,9,19)],dive:'fibHi',
+  labels:[['fibHi','一根肌纤维 = 一个肌肉细胞','b',-80,-110],['capF','毛细血管：在纤维之间穿行','r',60,90]],
+  body:'<p>一个肌束里塞满了很多根细长的<b>肌纤维</b>。每一根肌纤维就是<b>一个肌肉细胞</b>：粗约 0.05–0.1 毫米，跟一根头发丝差不多，却能长达好几厘米。</p><p>纤维之间穿行着<b>毛细血管</b>（红色细管），把氧气和糖送到每个细胞旁边。肌肉收缩，就是这些纤维一起变短。我们挑出套着蓝色光圈的这一根，钻进它里面。</p>'},
+ {k:'工厂',lvl:4,t:'钻进一根肌纤维：里面有一整套能量工厂',g:'cell',dive:'cellC',I:.35,cam:[V(0,0,-1),V(2,6,16)],
   labels:[['gly','糖原：存起来的糖','b',-120,-90],['mito','线粒体：用氧气烧东西的大炉子','r',-60,-150],['cap','毛细血管：送来氧气','r',-120,-60],['mct','乳酸通道（细胞膜上）','b',40,90],['nb','旁边的慢肌纤维','',80,-70],['nerve','神经末梢：感受酸','',60,60]],
-  body:'<p><b>糖原</b>是肌肉里存的糖；<b>线粒体</b>是用氧气把东西彻底烧掉的大炉子；<b>毛细血管</b>贴着细胞送来氧气；细胞膜上的<b>乳酸通道</b>负责往外运东西；旁边还有线粒体更多的<b>慢肌纤维</b>；<b>神经末梢</b>负责报告“这里太酸了”。</p><p>右上角的四个表会实时显示这根肌纤维的状态，下面可以切换运动强度。</p>'},
- {k:'① 拆糖',t:'拆糖：快，但只给一点能量',g:'cell',I:.35,cam:[V(-1.8,0,0),V(-.5,3.5,9)],
+  body:'<p>现在我们在<b>一根肌纤维（一个肌肉细胞）里面</b>，外面那层半透明的膜就是它的细胞膜。<b>糖原</b>是肌肉里存的糖；<b>线粒体</b>是用氧气把东西彻底烧掉的大炉子；<b>毛细血管</b>贴着细胞送来氧气；细胞膜上的<b>乳酸通道</b>负责往外运东西；旁边还有线粒体更多的<b>慢肌纤维</b>；<b>神经末梢</b>负责报告“这里太酸了”。</p><p>右上角的四个表会实时显示这根肌纤维的状态，下面可以切换运动强度。</p>'},
+ {k:'① 拆糖',lvl:4,dive:'cellC',t:'拆糖：快，但只给一点能量',g:'cell',I:.35,cam:[V(-1.8,0,0),V(-.5,3.5,9)],
   labels:[['gly','糖原','b',-80,-70],['glyz','糖被拆成两个丙酮酸','r',-60,90]],
   body:'<p>糖（蓝色）从糖原上取下来，在细胞里被快速拆开，变成两个<b>丙酮酸</b>（橙色），同时放出一点能量（小黄光）。</p><p>这一步不需要氧气，速度很快，但一个糖只拿到约 <b>2 份</b>能量。剩下的大部分能量，还锁在丙酮酸里。</p>'},
- {k:'② 线粒体',t:'主路：线粒体用氧气彻底烧掉，拿到大部分能量',g:'cell',I:.35,cam:[V(1,.3,0),V(3,4,9)],
+ {k:'② 线粒体',lvl:4,dive:'cellC',t:'主路：线粒体用氧气彻底烧掉，拿到大部分能量',g:'cell',I:.35,cam:[V(1,.3,0),V(3,4,9)],
   labels:[['mito2','线粒体：丙酮酸 + 氧气 → 约 30 份能量','r',-40,-130],['cap','氧气从毛细血管来','b',-160,-40]],
   body:'<p>丙酮酸被送进<b>线粒体</b>（棕色），配合毛细血管送来的<b>氧气</b>（浅蓝）彻底烧掉，放出约 <b>30 份</b>能量（大黄光），最后只剩二氧化碳和水。</p><p>轻松跑时，线粒体接得住，几乎所有丙酮酸都走这条路，乳酸很少，酸度正常。</p>'},
- {k:'③ 乳酸',t:'岔路：用力过猛时，来不及烧的先变成乳酸',g:'cell',I:1,cam:[V(0,0,0),V(1.5,5,13)],
+ {k:'③ 乳酸',lvl:4,dive:'cellC',t:'岔路：用力过猛时，来不及烧的先变成乳酸',g:'cell',I:1,cam:[V(0,0,0),V(1.5,5,13)],
   labels:[['mito','线粒体忙不过来','r',-60,-120],['glyz','排队的丙酮酸 → 乳酸（紫色）','b',-60,110]],
   body:'<p>冲坡、冲刺时，拆糖的速度超过了线粒体的处理能力。来不及进炉子的丙酮酸先转成<b>乳酸</b>（紫色）暂存，这样拆糖才能继续。乳酸不是废物，里面的能量还没取出来，之后还会被拿回去烧。</p><p>同时，大量分解 ATP 会产生<b>氢离子</b>（红色小点），细胞越来越酸，细胞膜也被染红。看右上角的“乳酸”和“酸度”。</p>'},
- {k:'④ 通道',t:'乳酸通道：把乳酸连同氢离子运出去，给别人当燃料',g:'cell',I:.8,cam:[V(0,0,-3.2),V(3,17,5)],
+ {k:'④ 通道',lvl:4,dive:'cellC',t:'乳酸通道：把乳酸连同氢离子运出去，给别人当燃料',g:'cell',I:.8,cam:[V(0,0,-3.2),V(3,17,5)],
   labels:[['mct','乳酸通道：一个乳酸 + 一个氢离子一起出去','b',-80,110],['nb','慢肌纤维把乳酸烧掉','r',60,-80]],
   body:'<p>细胞膜上的<b>乳酸通道</b>每运走一个乳酸，就顺带带走一个氢离子，让正在用力的细胞不那么快酸掉。</p><p>运出去的乳酸被旁边的<b>慢肌纤维</b>、心脏拿去烧掉，或者送到肝脏重新做成糖。通道越多，“堵车”越少。</p>'},
- {k:'痛① 烧',t:'运动中的“烧”，来自氢离子',g:'cell',I:1,cam:[V(3,-1.2,.6),V(9,1,11)],
+ {k:'痛① 烧',lvl:4,dive:'cellC',t:'运动中的“烧”，来自氢离子',g:'cell',I:1,cam:[V(3,-1.2,.6),V(9,1,11)],
   labels:[['nerve','酸感受器被激活 → 烧灼感','r',40,70]],
   body:'<p>氢离子越积越多时，肌肉里专门感受酸的<b>神经末梢</b>被激活（黄色神经闪烁），你就会感到发烫、发酸、烧灼。它是一个提醒：这个强度撑不了多久。</p><p>停下来几分钟，酸被运走、被中和，感觉就消退。<b>乳酸本身是燃料，不是这股“酸”的元凶。</b></p>'},
- {k:'痛② 推不动',t:'推不动、撞墙：酸、代谢产物和糖原见底',g:'cell',I:.65,fast:true,cam:[V(-.5,0,0),V(2,6,14)],
+ {k:'痛② 推不动',lvl:4,dive:'cellC',t:'推不动、撞墙：酸、代谢产物和糖原见底',g:'cell',I:.65,fast:true,cam:[V(-.5,0,0),V(2,6,14)],
   labels:[['gly','糖原越用越少','b',-110,-80],['fat','糖原见底后改烧脂肪：慢','r',30,-110]],
   body:'<p>长时间用力后，几件事一起让肌肉“推不动”：酸和其他代谢产物（比如无机磷酸）干扰肌肉收缩；糖原（深蓝颗粒）越用越少（这里快进演示）。</p><p>碳水补得不够、糖原见底时，身体只能改烧<b>脂肪</b>（黄色油滴），供能变慢，配速掉下来，人发软、撞墙。这时产生的乳酸反而更少：<b>缺碳水不是“产生乳酸”，而是没油。</b></p>'},
- {k:'痛③ 次日酸',t:'第二天的酸痛：下坡造成的微小损伤',g:'doms',cam:[V(0,0,0),V(2,4,15)],
+ {k:'痛③ 次日酸',lvl:5,t:'第二天的酸痛：下坡造成的微小损伤',g:'doms',cam:[V(0,0,0),V(2,4,15)],
   labels:[['z','肌节：肌纤维里一节一节的收缩单位','b',-60,-110],['bad','被拉过头的肌节 → 微小撕裂','r',-40,110],['imm','24–72 小时：修复细胞聚集，发炎、酸痛','r',40,-80]],
-  body:'<p>下坡时小腿一边被拉长一边用力刹车，叫<b>离心收缩</b>。肌纤维里一节节的<b>肌节</b>被反复拉长，有的被拉过头，出现微小撕裂（红色）。</p><p>之后 24–72 小时，身体来修复（白色修复细胞聚集），局部发炎、敏感，就是第二天下楼梯时的酸痛。它和乳酸无关：乳酸运动后一小时内就清掉了。</p>'},
- {k:'练好以后',t:'练好以后：同样的强度，少堵车、少酸、更省糖',g:'cell',I:.8,trained:true,cam:[V(0,-.3,-1.5),V(4,6,15)],cmp:true,
+  body:'<p>再往里放大一层：肌纤维里塞满了一条条肌原纤维，每条由一节节<b>肌节</b>串成，肌节是真正负责收缩的最小单位（蓝色隔板是两节之间的分界）。</p><p>下坡时小腿一边被拉长一边用力刹车，叫<b>离心收缩</b>。肌纤维里一节节的<b>肌节</b>被反复拉长，有的被拉过头，出现微小撕裂（红色）。</p><p>之后 24–72 小时，身体来修复（白色修复细胞聚集），局部发炎、敏感，就是第二天下楼梯时的酸痛。它和乳酸无关：乳酸运动后一小时内就清掉了。</p>'},
+ {k:'练好以后',lvl:4,dive:'cellC',t:'练好以后：同样的强度，少堵车、少酸、更省糖',g:'cell',I:.8,trained:true,cam:[V(0,-.3,-1.5),V(4,6,15)],cmp:true,
   labels:[['mito','线粒体更多','r',-60,-130],['mct','乳酸通道更多','b',40,100]],
   body:'<p>用下面的按钮切换“现在的小腿 / 练好以后”，看同一个强度下的差别：</p>',
   how:'<p class="how"><b>怎么练：</b>提踵系列（直腿、单腿、屈膝、离心）打底；臀部力量分担下坡；规律轻松跑长线粒体和毛细血管；膝外侧稳定后每周加一次短的爬坡重复。比赛里前半程别冲坡，按小时补碳水和电解质。</p>'}
@@ -335,37 +397,57 @@ tBtns.forEach(b=>b.addEventListener('click',()=>{setTrained(b.dataset.t==='1');m
 const labelsEl=document.getElementById('labels'),ov=document.getElementById('ov');let curL=[];
 function buildLabels(s){labelsEl.innerHTML='';ov.innerHTML='';curL=(s.labels||[]).map(([a,t,k,dx,dy])=>{const el=document.createElement('div');el.className='lb'+(k?' '+k:'');el.textContent=t;labelsEl.appendChild(el);
   const ln=document.createElementNS('http://www.w3.org/2000/svg','line'),dot=document.createElementNS('http://www.w3.org/2000/svg','circle');dot.setAttribute('r','4');ov.append(ln,dot);return {a,el,ln,dot,dx,dy,k};});}
+const GR={leg,xsec,fasc,cell,doms};
 function placeLabels(){const w=fig.clientWidth,h=fig.clientHeight,sc=w<560?.6:1,cs=getComputedStyle(document.documentElement);
   const col={r:cs.getPropertyValue('--red').trim(),b:cs.getPropertyValue('--blue').trim(),'':cs.getPropertyValue('--ink').trim()};
-  curL.forEach(l=>{const grp=ST[cur].g==='doms'?doms:ST[cur].g==='bundle'?bundle:cell;const v=grp.localToWorld(LB[l.a]()).project(camera);
+  curL.forEach(l=>{const grp=GR[ST[cur].g];const v=grp.localToWorld(LB[l.a]()).project(camera);
     const x=(v.x*.5+.5)*w,y=(-v.y*.5+.5)*h,ew=l.el.offsetWidth,eh=l.el.offsetHeight;
-    let lx=x+l.dx*sc,ly=y+l.dy*sc;lx=Math.max(6,Math.min(w-ew-6,l.dx<0?lx-ew:lx));ly=Math.max(36,Math.min(h-eh-60,ly-eh/2));
+    let lx=x+l.dx*sc,ly=y+l.dy*sc;lx=Math.max(6,Math.min(w-ew-6,l.dx<0?lx-ew:lx));ly=Math.max(74,Math.min(h-eh-60,ly-eh/2));
     l.el.style.transform=`translate(${lx}px,${ly}px)`;const ax=lx+ew/2<x?lx+ew:lx;
     const c=col[l.k||''];l.ln.setAttribute('x1',x);l.ln.setAttribute('y1',y);l.ln.setAttribute('x2',ax);l.ln.setAttribute('y2',ly+eh/2);l.ln.setAttribute('stroke',c);l.ln.setAttribute('stroke-width','1.5');
     l.dot.setAttribute('cx',x);l.dot.setAttribute('cy',y);l.dot.setAttribute('fill',c);});}
 let cur=-1,fly=null;
-function go(i){i=Math.max(0,Math.min(ST.length-1,i));if(i===cur)return;const first=cur<0;cur=i;const s=ST[i];
-  txt.innerHTML=`<div class="k">第 ${i+1} 步 · ${s.k}</div><h2>${s.t}</h2>${s.body}${s.cmp?cmpHTML:''}${s.how||''}`;
-  [...chain.querySelectorAll('button')].forEach((b,j)=>{if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
-  pg.textContent=`${i+1} / ${ST.length}`;document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===ST.length-1;
-  bundle.visible=s.g==='bundle';cell.visible=s.g==='cell';doms.visible=s.g==='doms';
+const LV=['整条腿','小腿肌肉','肌束','肌纤维','细胞内部','肌节'];
+const SZ=['这一层：整条腿，约 90 cm','这一层：小腿肚，约一个拳头粗','这一层：肌束，一束约 1 mm 粗','这一层：肌纤维，一根约 0.05–0.1 mm 粗','这一层：细胞内部，线粒体约 0.001 mm','这一层：肌节，一节约 0.002–0.003 mm'];
+const crumb=document.getElementById('crumb'),fade=document.getElementById('fade');
+function drawCrumb(lv){crumb.innerHTML='<div class="path">'+LV.map((n,i)=>(i?'<span>›</span>':'')+`<button type="button" data-l="${i}" aria-current="${i===lv}">${n}</button>`).join('')+'</div><div class="sz">'+SZ[lv]+'</div>';}
+crumb.addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;const l=+b.dataset.l;go(ST.findIndex(s=>s.lvl===l));});
+function applyCam(s,mode){const [t,p]=s.cam;const off=p.clone().sub(t);
+  if(mode==='jump'||reduce){controls.target.copy(t);camera.position.copy(p);fly=null;return;}
+  if(mode==='in'||mode==='out'){controls.target.copy(t);camera.position.copy(t).addScaledVector(off,mode==='in'?.22:2.4);}
+  fly={t0:controls.target.clone(),p0:camera.position.clone(),t1:t,p1:p,s:performance.now(),d:mode==='in'||mode==='out'?1300:1100};}
+function showStep(s,mode){for(const k in GR)GR[k].visible=k===s.g;cutDisc.visible=!!s.cut;
   meters.hidden=ctrl.hidden=s.g!=='cell';
   if(s.g==='cell'){sim.I=s.I;sim.fast=!!s.fast;setTrained(!!s.trained);if(s.fast||sim.gly<.3)sim.gly=1;markCtrl();}
-  buildLabels(s);const [t,p]=s.cam;
-  if(first||reduce){controls.target.copy(t);camera.position.copy(p);fly=null;}else fly={t0:controls.target.clone(),p0:camera.position.clone(),t1:t,p1:p,s:performance.now()};}
+  buildLabels(s);applyCam(s,mode);fade.style.opacity=0;}
+function go(i){i=Math.max(0,Math.min(ST.length-1,i));if(i===cur||i<0)return;const prev=cur<0?null:ST[cur];const first=!prev;cur=i;const s=ST[i];
+  txt.innerHTML=`<div class="k">第 ${i+1} 步 · ${s.k}</div><h2>${s.t}</h2>${s.body}${s.cmp?cmpHTML:''}${s.how||''}`;
+  [...chain.querySelectorAll('button')].forEach((b,j)=>{if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+  pg.textContent=`${i+1} / ${ST.length}`;document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===ST.length-1;drawCrumb(s.lvl);
+  if(first){showStep(s,'jump');return;}
+  if(prev.g===s.g||reduce){showStep(s,'fly');return;}
+  // 换层：先往当前层要放大的那一块里“钻”，淡出，再在新一层里从近处拉开
+  const inward=s.lvl>prev.lvl;buildLabels({labels:[]});
+  const grp=GR[prev.g],tg=inward&&prev.dive&&LB[prev.dive]?grp.localToWorld(LB[prev.dive]()):controls.target.clone();
+  const p1=inward?tg.clone().add(camera.position.clone().sub(tg).multiplyScalar(.12)):camera.position.clone().add(camera.position.clone().sub(controls.target).multiplyScalar(1.6));
+  fade.style.opacity=1;
+  fly={t0:controls.target.clone(),p0:camera.position.clone(),t1:tg,p1,s:performance.now(),d:650,then:()=>showStep(s,inward?'in':'out')};}
 
 function resize(){const w=fig.clientWidth,h=fig.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 new ResizeObserver(resize).observe(fig);resize();
 let perfT=0,last=performance.now();
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;perfT=now/1000;
-  if(fly){const k=Math.min(1,(now-fly.s)/1100),e=ease(k);controls.target.lerpVectors(fly.t0,fly.t1,e);camera.position.lerpVectors(fly.p0,fly.p1,e);if(k>=1)fly=null;}
+  if(fly){const k=Math.min(1,(now-fly.s)/(fly.d||1100)),e=ease(k);controls.target.lerpVectors(fly.t0,fly.t1,e);camera.position.lerpVectors(fly.p0,fly.p1,e);if(k>=1){const cb=fly.then;fly=null;if(cb)cb();}}
   const s=ST[cur];
-  if(s.g==='bundle'){const c=reduce?.5:.5+.5*Math.sin(perfT*3.2);FIB.forEach((f,i)=>{f.scale.set(1-.1*c,1+.06*c,1+.06*c);});tendon.position.x=10-1.2*c;}
+  const pul=reduce?.5:.5+.5*Math.sin(perfT*3.2);
+  if(s.g==='fasc')FIB.forEach(f=>f.scale.set(1-.06*pul,1+.04*pul,1+.04*pul));
+  if(s.g==='leg'){calfMat.emissive.setRGB(.25*pul,.02,.02);}
+  if(s.g==='xsec'||s.g==='fasc'){const e=.15+.2*pul;fasHiMat.emissive.setRGB(0,e*.6,e*.7);fibHiMat.emissive.setRGB(0,e*.6,e*.7);}
   if(s.g==='cell')stepSim(reduce?dt*.5:dt);
   if(s.g==='doms')domsFrame(reduce?perfT*.4:perfT);
   controls.update();renderer.render(scene,camera);placeLabels();requestAnimationFrame(loop);}
-go(0);requestAnimationFrame(loop);
+go(0);requestAnimationFrame(loop);loadLeg();
 }
 </script>
 </body>
