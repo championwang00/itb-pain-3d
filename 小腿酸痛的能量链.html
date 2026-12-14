@@ -1336,16 +1336,16 @@ function stepSim(dt){
   for(const p of parts){if(p.dead)continue;p.age+=dt;
     if(p.t==='glu'){if(p.st===''&&moveTo(p,p.tgt,3,dt))p.st='wantT';
       if(p.st==='wantT'){const em=TR.filter(t=>t.st==='empty');if(em.length>=2){em.sort((a,b)=>a.g.position.distanceTo(p.m.position)-b.g.position.distanceTo(p.m.position));p.trs=[em[0],em[1]];p.trs.forEach(t=>{t.st='toG';t.glu=p;t.arr=false;});p.st='getT';}else{jitter(p,.6,dt);sim.stall+=dt;}}
-      if(p.st==='getT'&&p.trs.every(t=>t.arr)){const pos=p.m.position.clone();kill(p);spark(pos,.45);sim.eAcc+=.07;
+      if(p.st==='getT'&&p.trs.every(t=>t.arr)){const pos=p.m.position.clone();kill(p);spark(pos,.45);sim.eAcc+=.07;for(let k=0;k<2;k++){const h=spawn('h',pos.clone().add(V((rnd()-.5)*.5,(rnd()-.5)*.5,(rnd()-.5)*.5)));if(h)h.st='free';}
         for(let k=0;k<2;k++){const off=V((rnd()-.5)*.3,(rnd()-.5)*.3,(rnd()-.5)*.3);const q=spawn('pyr',pos.clone().add(off));if(q){q.st='seek';q.wait=0;}
           const t=p.trs[k];setFull(t,true);t.st='full';t.g.position.copy(pos).sub(off);}}}
     else if(p.t==='pyr'){
       if(p.st==='seek'){const free=MITO.filter(o=>o.on&&o.s>.5&&o.q<2);if(free.length){free.sort((a,b)=>a.g.position.distanceTo(p.m.position)-b.g.position.distanceTo(p.m.position));p.mito=free[0];p.mito.q++;p.st='go';}
         else{p.wait+=dt;jitter(p,1.5,dt);if(p.wait>.55){p.st='needT';}}}
       if(p.st==='needT'){if(!p.tr){const fr=TR.filter(t=>t.st==='full');if(fr.length){fr.sort((a,b)=>a.g.position.distanceTo(p.m.position)-b.g.position.distanceTo(p.m.position));p.tr=fr[0];p.tr.st='toP';p.tr.pyr=p;}else{jitter(p,1.2,dt);clampIn(p.m.position);}}
-        else if(p.tr.st==='atP'){const pos=p.m.position.clone();setFull(p.tr,false);p.tr.st='empty';p.tr.pyr=null;p.tr=null;spark(pos,.55,0xb89cff);lastLdh.copy(pos);{const hh=parts.filter(q=>q.t==='h'&&!q.dead&&q.st==='free').sort((a,b)=>a.m.position.distanceTo(pos)-b.m.position.distanceTo(pos))[0];if(hh){hh.st='co';hh.tgt=pos.clone();}}lastLdhT=perfT;p.st='lac';}
+        else if(p.tr.st==='atP'){const pos=p.m.position.clone();setFull(p.tr,false);p.tr.st='empty';p.tr.pyr=null;p.tr=null;spark(pos,.55,0xb89cff);lastLdh.copy(pos);eatH(pos);lastLdhT=perfT;p.st='lac';}
         else jitter(p,.4,dt);}
-      if(p.st==='go'){if(moveTo(p,p.mito.g.position,2.6,dt)){const o=p.mito;if(o.busy<=0){o.busy=tp;o.q--;kill(p);spark(o.g.position,1.05);sim.eAcc+=1;
+      if(p.st==='go'){if(moveTo(p,p.mito.g.position,2.6,dt)){const o=p.mito;if(o.busy<=0){o.busy=tp;o.q--;kill(p);spark(o.g.position,1.05);sim.eAcc+=1;eatH(o.g.position);
           const near=CAPS[0].getPoint(.5);const q=spawn('o2',near);if(q){q.st='toM';q.mt=o;}}else{p.m.position.add(V((rnd()-.5)*.02,0,0));}}}
       if(p.st==='lac'){p.t='lac';p.m.material=PM.lac;p.m.scale.setScalar(PT.lac[1]);p.st='wander';}}
     else if(p.t==='lac'){
@@ -1385,6 +1385,7 @@ function stepSim(dt){
   const eN=TR.filter(t=>!t.full).length;setMeter('T',eN/TR.length,eN+'/'+TR.length);
   setMeter('G',sim.gly,Math.round(sim.gly*100)+'%');
 }
+const eatH=pos=>{const hh=parts.filter(q=>q.t==='h'&&!q.dead&&q.st==='free').sort((a,b)=>a.m.position.distanceTo(pos)-b.m.position.distanceTo(pos))[0];if(hh){hh.st='co';hh.tgt=pos.clone();}};
 const m2w=o=>{const v=new THREE.Vector3();o.getWorldPosition(v);return cell.worldToLocal(v);};
 function setMeter(k,v,t){document.getElementById('m'+k).style.width=(v*100).toFixed(0)+'%';document.getElementById('v'+k).textContent=t;}
 
@@ -1441,10 +1442,10 @@ const ST=[
   body:'<p>丙酮酸被送进<b>线粒体</b>（棕色），配合毛细血管送来的<b>氧气</b>（浅蓝）彻底烧掉，再做出约 <b>28 个 ATP</b>（大黄光），加上拆糖的 2 个，一个糖一共约 30 个，最后只剩二氧化碳和水。装满的托盘（带绿点）也到线粒体旁边卸货，变回空托盘，再回去接着拆糖。</p><p>轻松跑时，线粒体接得住，几乎所有丙酮酸都走这条路，乳酸很少，酸度正常。</p>'},
  {k:'③ 乳酸',lvl:4,dive:'cellC',t:'岔路：用力过猛时，来不及烧的先变成乳酸',g:'cell',I:1,cam:[V(0,0,0),V(1.5,5,13)],
   labels:[['mito','线粒体忙不过来','r',-60,-120],['glyz','排队的丙酮酸 → 乳酸（紫色）','b',-60,110]],
-  body:'<p>冲坡、冲刺时，拆糖的速度超过了线粒体的处理能力。来不及进炉子的丙酮酸先转成<b>乳酸</b>（紫色）暂存，这样拆糖才能继续（为什么会这样，下一步放慢细看）。乳酸不是废物，里面的能量还没取出来，之后还会被拿回去烧。</p><p>同时细胞越来越酸。酸来自<b>氢离子</b>（红色小点），它主要不是乳酸带来的，而是<b>花 ATP</b> 时放出来的：肌肉每拉一下，肌丝上的“小手”（肌球蛋白头）和把钙泵回去的泵都要把一个 ATP 拆成 ADP 和磷酸，取出能量来用，同时放出一个氢离子。</p><p>轻松跑时，线粒体重新做 ATP 时会把这个氢离子收回去，一出一进刚好抵消。冲刺时，花 ATP 远比线粒体重做得快，缺口靠拆糖补，氢离子来不及被收回，就越积越多，细胞膜也被染红。看右上角的“乳酸”和“酸度”。</p>'},
+  body:'<p>冲坡、冲刺时，拆糖的速度超过了线粒体的处理能力。来不及进炉子的丙酮酸先转成<b>乳酸</b>（紫色）暂存，这样拆糖才能继续（为什么会这样，下一步放慢细看）。乳酸不是废物，里面的能量还没取出来，之后还会被拿回去烧。</p><p>同时细胞越来越酸。酸来自<b>氢离子</b>（红色小点），它主要不是乳酸带来的，而是<b>花 ATP</b> 时放出来的：肌肉每拉一下，肌丝上的“小手”（肌球蛋白头）和把钙泵回去的泵都要把一个 ATP 拆成 ADP 和磷酸，取出能量来用，同时放出一个氢离子；拆糖这一步本身也会放出一些。</p><p>轻松跑时，线粒体重新做 ATP 时会把这些氢离子收回去，一出一进基本抵消。冲刺时，花 ATP 远比线粒体重做得快，缺口靠拆糖补，氢离子来不及被收回，就越积越多，细胞膜也被染红。看右上角的“乳酸”和“酸度”。</p>'},
  {k:'谁决定变乳酸',lvl:4,dive:'cellC',t:'没有谁在判断：托盘不够用，堆起来的东西自己就变成乳酸',g:'cell',I:1,slow:.4,cam:[V(-.9,0,0),V(-.2,3.2,8.5)],
   labels:[['trE','空托盘 NAD⁺：拆糖必须用它接氢','',-130,-90],['trF','满托盘 NADH：排队等线粒体卸货','r',90,-80],['ldh','丙酮酸 + 满托盘 → 乳酸 + 空托盘','b',-60,100]],
-  body:'<p>拆一个糖，要用掉 2 个<b>空托盘</b>（白色圆片，学名 NAD⁺）接走拆下来的氢，装满后变成带绿点的<b>满托盘</b>（NADH）。细胞里的托盘数量有限，<b>空托盘一用完，拆糖就停</b>，能量也就断了。</p><p>平时，满托盘送到线粒体卸货，变回空托盘。冲刺时拆糖一下子快了几十倍，线粒体卸货跟不上：等着进炉子的<b>丙酮酸</b>和等着卸货的<b>满托盘</b>在细胞里越堆越多。两者一碰上，细胞里大量存在的一种酶（乳酸脱氢酶）就把它们变成<b>乳酸 + 空托盘</b>（紫色闪光），空托盘马上回去接着拆糖。这一步还会顺手<b>吃掉一个氢离子</b>，所以做乳酸本身反而在减酸。</p><p>所以“来不及进炉子”不需要谁去察觉：哪边东西堆得多，反应就往哪边跑，就像主出口排长队，后面的车自然拐进旁边的停车场。变成乳酸的真正作用是<b>把托盘还回来</b>，让快速供能不中断。右上角看“空托盘”：轻松跑时大多是空的，冲刺时大多是满的。这一步放慢了播放。</p>'},
+  body:'<p>拆一个糖，要用掉 2 个<b>空托盘</b>（白色圆片，学名 NAD⁺）接走拆下来的氢，装满后变成带绿点的<b>满托盘</b>（NADH）。细胞里的托盘数量有限，<b>空托盘一用完，拆糖就停</b>，能量也就断了。</p><p>平时，满托盘送到线粒体卸货，变回空托盘。冲刺时拆糖一下子快了几十倍，线粒体卸货跟不上：等着进炉子的<b>丙酮酸</b>和等着卸货的<b>满托盘</b>在细胞里越堆越多。两者一碰上，细胞里大量存在的一种酶（乳酸脱氢酶）就把它们变成<b>乳酸 + 空托盘</b>（紫色闪光），空托盘马上回去接着拆糖。这一步还会顺手<b>吃掉一个氢离子</b>，所以做乳酸本身反而在减酸。</p><p>所以“来不及进炉子”不需要谁去察觉：哪边东西堆得多，反应就往哪边跑，就像主出口排长队，后面的车自然拐进旁边的停车场。变成乳酸的真正作用是<b>把托盘还回来</b>，让快速供能不中断。右上角看“空托盘”：轻松跑时几乎全是空的，冲刺时空的明显变少。这一步放慢了播放。</p>'},
  {k:'④ 通道',lvl:4,dive:'cellC',t:'乳酸通道：把乳酸连同氢离子运出去，给别人当燃料',g:'cell',I:.8,cam:[V(0,0,-3.2),V(3,17,5)],
   labels:[['mct','乳酸通道：一个乳酸 + 一个氢离子一起出去','b',-80,110],['nb','慢肌纤维把乳酸烧掉','r',60,-80]],
   body:'<p>细胞膜上的<b>乳酸通道</b>每运走一个乳酸，就顺带带走一个氢离子，让正在用力的细胞不那么快酸掉。</p><p>运出去的乳酸被旁边的<b>慢肌纤维</b>、心脏拿去烧掉，或者送到肝脏重新做成糖。通道越多，“堵车”越少。</p>'},
