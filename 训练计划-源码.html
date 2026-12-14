@@ -192,6 +192,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
       <div><b>唯一的刹车：</b>膝外侧 ≥2/10、下楼梯痛、第二天还残留痛，任何一条出现 → 停跑 48 小时，回到上一周的重量。<b>疼痛不是用来「练过去」的。</b></div>
       <div><b>右脚外侧着地：</b>坐着时右脚外侧先着地、内侧要用力才踩得下去 → 每天加了「大脚趾下压 / 弹力带外翻 / 三点踩地」。小腿外侧或脚背发麻、抬脚尖无力 → 别练，先看医生。</div>
       <div><b>左脚内踝下方痛：</b>先做「胫骨后肌等长内翻」，小腿提踵左侧减量；穿支撑好的鞋，暂不跑越野、不下坡、不走横坡。练时 ≤3/10、第二天早上不更痛才加量。按骨头最痛、明显肿、脚底发麻 → 先看医生。<a href="左脚内踝疼痛分析.html">看 3D 讲解 →</a></div>
+      <div><b>跳绳 5 分钟小腿下半段酸：</b>小腿（腓肠肌 + 比目鱼肌）耐力不够 → B 日加了「直腿提踵 → 单腿直腿提踵」，配合屈膝提踵；内踝下方减轻后加「夹球提踵」；第 3 周起加「快速弹跳提踵」。跳绳先改成跳 30 秒、歇 30 秒，每周加长。骨头上有固定压痛点、休息或夜里也痛 → 先看医生。</div>
       <div><b>加重规则：</b>每组最后 2 次很吃力、但动作不变形，就是对的重量；连续两次都能轻松做完，下次加 2–5 kg 或加一组。</div>
     </div>
     <div class="legend2"><span class="t-A">A 臀力量</span><span class="t-B">B 单腿 + 小腿</span><span class="t-R">R 跑步</span><span class="t-E">恢复</span><span class="t-T">自测</span><span class="sm">点任意动作 → 跳到下方 3D 讲解 · 勾选完成会保存在本机</span></div>
@@ -481,7 +482,7 @@ function exB(o){
   <p><button class="btn ghost" onclick="window.__back&&window.__back()">← 回到日程表</button></p>`;
 }
 const CAM={hipSide:{t:[-110,860,0],o:[-1700,150,500]},hipBack:{t:[-110,780,-20],o:[-1900,250,-2100]},calfBack:{t:[-90,330,20],o:[-1900,200,-1300]},
-  leg:{t:[-60,520,40],o:[-2500,300,1400]},front:{t:[0,620,60],o:[-300,80,3000]},tfl:{t:[-110,740,70],o:[-1150,120,300]},legBack:{t:[-60,520,0],o:[-1600,300,-2600]},lyF:{t:[-300,1000,250],o:[-1200,1150,1600]},lyS:{t:[-100,1020,380],o:[-3000,550,250]},lyT:{t:[-100,800,380],o:[-3000,550,250]},lyP:{t:[-200,1050,100],o:[-300,500,2700]},lyU:{t:[-400,1150,100],o:[-1300,1100,1900]},side:{t:[-60,480,60],o:[-2700,250,900]},foot:{t:[-90,260,120],o:[-1500,350,900]}};
+  leg:{t:[-60,520,40],o:[-2500,300,1400]},front:{t:[0,620,60],o:[-300,80,3000]},tfl:{t:[-110,740,70],o:[-1150,120,300]},legBack:{t:[-60,520,0],o:[-1600,300,-2600]},lyF:{t:[-300,1000,250],o:[-1200,1150,1600]},lyS:{t:[-100,1020,380],o:[-3000,550,250]},lyT:{t:[-100,800,380],o:[-3000,550,250]},lyP:{t:[-200,1050,100],o:[-300,500,2700]},lyU:{t:[-400,1150,100],o:[-1300,1100,1900]},side:{t:[-60,480,60],o:[-2700,250,900]},foot:{t:[-90,260,120],o:[-1500,350,900]},calfSide:{t:[-90,170,60],o:[-1350,90,260]},heelBack:{t:[-40,170,40],o:[-250,180,-1450]}};
 const SL=[
  {id:'clam',k:'臀中肌',t:'蚌式开合',cam:CAM.lyF,skin:.15,muscles:'normal',focus:['gmed','gmin'],hl:{gmed:'a',gmin:'a'},glow:0,lay:{rz:-90},pose:{hR:45,kR:90,hL:45,kL:90,clam:[0,40]},poseT:3,
   heat:{glute:.95,quad:.4,calf:.4,itb:0},
@@ -549,7 +550,31 @@ const SL=[
    dose:'每侧 30 秒×2–3。进阶门槛：单脚稳定站 30 秒',
    stop:'站不稳时扶墙，不要硬撑到身体乱晃。'})},
 
- {id:'calf',k:'小腿',t:'离心提踵（慢慢放下）',cam:CAM.calfBack,skin:.15,muscles:'normal',focus:['gasl','gasm','sol'],hl:{gasl:'a',gasm:'a',sol:'a'},glow:0,
+ {id:'scalf',k:'小腿',t:'直腿提踵（双脚）',cam:CAM.calfSide,skin:.4,muscles:'normal',focus:['gasl','gasm'],hl:{gasl:'a',gasm:'a'},glow:0,pose:{aR:[0,-38],aL:[0,-38]},tiptoe:true,poseT:4.2,
+  heat:{calf:1,glute:.2,quad:.2},
+  labels:[['calf','腓肠肌：膝盖伸直时出全力','act',-190,-30],['heel','脚跟垂直往上抬','',-170,30]],
+  body:exB({target:'<b>腓肠肌</b>（小腿肚表层、鼓起来的那块）为主，比目鱼肌协助',
+   why:'腓肠肌的上端连在大腿骨的股骨髁上，跨过了膝关节，所以<b>只有膝盖伸直时它才被拉到合适的长度、能出全力</b>；膝盖一弯它就松了，活儿交给深层的比目鱼肌（那是「屈膝提踵」练的）。跳绳和跑步蹬地时膝盖接近伸直，主要靠的就是腓肠肌。你跳绳 5 分钟小腿下半段就酸，说明这组小腿肌肉的耐力还不够，直腿和屈膝两种提踵都要练。',
+   steps:['光脚或穿平底鞋，双脚与髋同宽站好，脚尖朝前，手轻扶墙只为保持平衡。','膝盖伸直但不锁死，从头到脚跟保持一条直线。','用 2 秒把脚跟抬到最高，重量压在大脚趾根和第二脚趾根之间。','在最高点停 1 秒，感觉小腿肚收紧。','用 3 秒慢慢放下，脚跟轻轻落地，不要「砸」下去。','能轻松做 20 次以后，改成前脚掌站在台阶边缘做：放下时让脚跟低于台阶一点，幅度更大。'],
+   cues:['全程膝盖伸直，不要靠屈膝弹起来借力','从后面看，脚跟垂直往上走，不歪向小脚趾一侧（脚踝不外翻）','身体是往上升，不是往前倒','放下比抬起慢：抬 2 秒，停 1 秒，放 3 秒'],
+   wrong:['做得很快、一弹一弹的（练不到力量和耐力）','脚跟往外翻，重量跑到小脚趾','只抬一半就放下','手用力拉墙，靠手把自己拽上去'],
+   feel:'小腿肚上半部、表层。做到后面几次发酸发烫是对的。',
+   dose:'第 1 周双脚 15×3 → 能轻松做 20 次后改到台阶边缘做全幅度 → 第 2 周起进阶到「单腿直腿提踵」。<b>左内踝下方还痛时</b>：左侧放慢、减到 10 次，痛 ≤3/10。',
+   stop:'跟腱或小腿出现刺痛（不是酸）；内踝下方痛超过 3/10；第二天早上明显更痛。'})},
+
+ {id:'scalf1',k:'小腿',t:'单腿直腿提踵',cam:CAM.calfSide,skin:.4,muscles:'normal',focus:['gasl','gasm','sol'],hl:{gasl:'a',gasm:'a'},glow:0,pose:{aR:[0,-36],hL:8,kL:80},tiptoe:true,poseT:4.2,
+  heat:{calf:1,glute:.4,quad:.2},
+  labels:[['calf','单腿扛全部体重','act',-180,-30],['heel','脚跟垂直往上，不外翻','',-170,30]],
+  body:exB({target:'<b>腓肠肌</b> + 比目鱼肌的单腿力量和耐力，顺带练支撑侧臀中肌',
+   why:'跳绳、跑步都是一条腿一条腿地承重，每一下落地小腿要扛的是全身体重的好几倍。双脚提踵每条腿只扛一半体重，单腿才接近真实负荷。单腿做还能看出左右哪边更弱。',
+   steps:['单脚站在地上（进阶时站台阶边缘），另一只脚勾在支撑腿后面，手扶墙。','支撑腿膝盖伸直，用 2 秒踮到最高，停 1 秒。','用 3 秒慢慢放下。','做完一侧换另一侧，弱的一侧先做。'],
+   cues:['骨盆保持水平，不往抬起的那一侧掉（同时练到臀中肌）','脚跟垂直往上，不外翻','扶墙只为平衡，不借力'],
+   wrong:['支撑腿膝盖弯了，用大腿借力','身体往前倒','做得太快'],
+   feel:'支撑腿小腿肚；臀部外侧也会有一点感觉。',
+   dose:'双脚直腿提踵能做 20×3 后开始。每侧 10–12×3，弱侧多 1 组 → 第 3 周手拿哑铃 12×3。目标：每侧能连续做 25 次，这是跑步者常用的小腿耐力基准，达到后跳绳 5 分钟一般就不会那么快酸了。<b>左内踝下方还痛时，左侧先不做单腿</b>，继续双脚版。',
+   stop:'跟腱或小腿刺痛；内踝下方痛加重；某一点按骨头特别痛。'})},
+
+ {id:'calf',k:'小腿',t:'离心提踵（慢慢放下）',cam:CAM.calfBack,skin:.4,muscles:'normal',focus:['gasl','gasm','sol'],hl:{gasl:'a',gasm:'a',sol:'a'},glow:0,pose:{aR:[0,-38],aL:[0,-38]},tiptoe:true,poseT:5,
   heat:{calf:1,glute:.4,quad:.4},
   labels:[['calf','腓肠肌：练「刹车」耐力','act',-180,-20],['heel','脚跟：慢慢放下去','',-160,10]],
   body:exB({target:'<b>腓肠肌</b> + <b>比目鱼肌</b>的离心力量',
@@ -573,7 +598,7 @@ const SL=[
    dose:'左侧 30–45 秒 × 5，每天 1–2 轮（B 日和恢复日都做），右侧也可以做 3 组。内踝下方连续 3 天明显减轻后，加「两脚跟夹小球提踵」15×3。',
    stop:'练完更痛、第二天早上更痛；内踝下方明显肿起；脚底发麻烧灼；按骨头本身最痛（要排除应力性骨折）。'})},
 
- {id:'bentcalf',k:'小腿',t:'屈膝提踵',cam:CAM.calfBack,skin:.15,muscles:'normal',focus:['sol'],hl:{sol:'a'},glow:0,pose:{kR:25,kL:25,hR:10,hL:10},plant:15,
+ {id:'bentcalf',k:'小腿',t:'屈膝提踵',cam:CAM.calfBack,skin:.4,muscles:'normal',focus:['sol'],hl:{sol:'a'},glow:0,pose:{kR:25,kL:25,hR:10,hL:10,aR:[0,-32],aL:[0,-32]},tiptoe:true,poseT:4.2,
   heat:{calf:1,glute:.4,quad:.6},
   labels:[['sol','比目鱼肌：屈膝时的主力','act',-180,-10]],
   body:exB({target:'<b>比目鱼肌</b>（小腿深层）',
@@ -582,6 +607,30 @@ const SL=[
    cues:['整个过程膝盖角度不变','重量在大脚趾根，不往外翻'],
    feel:'小腿肚下半部、靠近跟腱上方。',
    dose:'第 1 周 15×3 → 第 2 周起抱哑铃或单腿 15×3'})},
+
+ {id:'ballcalf',k:'小腿',t:'夹球提踵',cam:CAM.heelBack,skin:.4,muscles:'normal',focus:['gasl','gasm','sol','tibia'],hl:{gasl:'a',gasm:'a'},glow:0,pose:{aR:[0,-36],aL:[0,-36]},tiptoe:true,poseT:4.2,squeezeBall:true,
+  heat:{calf:1,glute:.2,quad:.2},
+  labels:[['ball','两脚跟夹住一个网球','',-170,-20],['shin','胫骨后肌：把脚跟往里收','act',-190,20]],
+  body:exB({target:'腓肠肌、比目鱼肌 + <b>胫骨后肌</b>（小腿最深层，托住足弓）',
+   why:'两脚跟夹住一个小球，踮脚时脚跟就不会往外翻，重量自然落在大脚趾一侧，胫骨后肌也会参与进来。这对你左脚内踝下方（胫骨后肌腱）和右脚外侧先着地的习惯都有帮助，也让普通提踵做得更「正」。',
+   steps:['双脚并拢站，两脚跟之间夹一个网球（或卷起来的小毛巾），手扶墙。','夹紧球，用 2 秒踮到最高，停 1 秒。','用 3 秒慢慢放下，全程球不能掉。'],
+   cues:['夹球的力量一直不松','重量在大脚趾根','膝盖伸直'],
+   wrong:['踮起时脚跟分开、球掉下来','重量跑到小脚趾一侧'],
+   feel:'小腿肚，以及小腿内侧深处、内踝后方。',
+   dose:'左内踝下方连续 3 天明显减轻后开始：15×3，B 日做。',
+   stop:'内踝下方痛加重，或第二天早上更痛。'})},
+
+ {id:'pogo',k:'小腿',t:'快速弹跳提踵（为跳绳准备）',cam:CAM.calfSide,skin:.4,muscles:'normal',focus:['gasl','gasm','sol'],hl:{gasl:'a',gasm:'a',sol:'a'},glow:0,pose:{aR:[-5,-28],aL:[-5,-28],kR:6,kL:6},tiptoe:true,hop:3,poseT:.55,
+  heat:{calf:1,glute:.2,quad:.3},
+  labels:[['calf','小腿和跟腱：像弹簧','act',-180,-30],['heel','脚跟基本不着地','',-170,30]],
+  body:exB({target:'小腿和跟腱的<b>弹性</b>（快速、连续的小幅度蹬地）',
+   why:'跳绳不是慢慢踮脚，而是脚踝像弹簧一样快速、连续地弹。前面的提踵练的是力量和耐力，这一个把它变成跳绳要的弹性。先用小幅度、短时间练熟，再逐步加长，小腿就不会跳到 5 分钟就酸得跳不动。',
+   steps:['双脚与髋同宽，膝盖微弯（不是伸直锁死），重心在前脚掌。','只用脚踝发力，小幅度快速地原地弹跳，离地 2–3 厘米。','落地要轻、声音要小，脚跟基本不着地。','跳 20 秒，休息 40 秒，算 1 组。'],
+   cues:['像踩在弹簧上，触地时间越短越好','膝盖只微弯，不要变成蹲跳','声音越小，说明缓冲越好','在木地板或跳绳垫上做，不在水泥地上'],
+   wrong:['跳得太高','脚跟重重砸地','膝盖完全锁直，冲击全落在小腿和胫骨上'],
+   feel:'小腿下半段、跟腱一带有「弹」的感觉，可以发酸，不该刺痛。',
+   dose:'第 3 周起，单腿直腿提踵每侧能做 15 次以上、跟腱和内踝都不痛时开始：20 秒×5 组 → 每周延长到 30–40 秒。跳绳同步改成跳 30 秒、歇 30 秒，逐周加长连续时间。<b>左内踝下方还痛时先不做。</b>',
+   stop:'跟腱、胫骨或内踝刺痛；骨头上有固定的压痛点；休息时、夜里也痛。'})},
 
  {id:'toe',k:'足踝',t:'坐姿大脚趾下压',cam:CAM.foot,skin:.15,muscles:'normal',focus:['fl'],hl:{fl:'a'},glow:0,pose:{hR:90,kR:90,hL:90,kL:90},plant:0,
   heat:{calf:.6,glute:0,quad:0,ham:0},
@@ -1068,6 +1117,14 @@ window.__pipInfo=()=>({sq,pT});
 // ---------- 清迈分析：受力热力图、左腿镜像、冲击箭头、赛段回放 ----------
 const ctr=k=>{const b=P[k].base;let x=0,y=0,z=0;const n=b.length/3;for(let i=0;i<b.length;i+=3){x+=b[i];y+=b[i+1];z+=b[i+2];}return new THREE.Vector3(x/n,y/n,z/n);};
 const CALC_C=ctr('calc'),TIB_C=ctr('tibia'),GAS_C=ctr('gasl').lerp(ctr('gasm'),.5),RF_C=ctr('rf');
+// 右脚前脚掌（跖骨头一带）：踮脚时以它为支点。单位：1 = 100 mm
+const BALL=(()=>{const b=P.skin.base,inR=x=>x<-.3&&x>-2.2;let gy=1e9;for(let i=0;i<b.length;i+=3)if(inR(b[i]))gy=Math.min(gy,b[i+1]);
+  let zt=-1e9;for(let i=0;i<b.length;i+=3)if(inR(b[i])&&b[i+1]<gy+.12)zt=Math.max(zt,b[i+2]);
+  let xs=0,n=0;for(let i=0;i<b.length;i+=3)if(inR(b[i])&&b[i+1]<gy+.12&&b[i+2]>zt-1&&b[i+2]<zt-.4){xs+=b[i];n++;}
+  return new THREE.Vector3(n?xs/n:KXR,gy,zt-.6);})();
+const tball=new THREE.Mesh(new THREE.SphereGeometry(.33,32,20),new THREE.MeshStandardMaterial({color:0xc9e04a,roughness:.8}));tball.visible=false;scene.add(tball);
+AN.ball=()=>tball.position.clone();
+const ground=new THREE.Mesh(new THREE.CircleGeometry(3.2,64),new THREE.MeshBasicMaterial({color:0x8a949b,transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide}));ground.rotation.x=-Math.PI/2;ground.visible=false;scene.add(ground);
 AN.heel=()=>defP(CALC_C,'calc');AN.shin=()=>defP(TIB_C,'tibia');AN.calf=()=>defP(GAS_C,'gasl');AN.quad=()=>defP(RF_C,'rf');
 AN.lcalf=()=>{const c=GAS_C.clone();c.x=-c.x;return c;};
 const HAM_C=ctr('bfl'),SOL_C=ctr('sol');AN.ham=()=>defP(HAM_C,'bfl');AN.sol=()=>defP(SOL_C,'sol');const FL_C=ctr('fl');AN.fl=()=>defP(FL_C,'fl');
@@ -1218,7 +1275,14 @@ const SH_C=(()=>{const a=P.arms.base;let top=-1e9;for(let i=1;i<a.length;i+=3)to
 const lerpP=(v,pt)=>Array.isArray(v)?v[0]+(v[1]-v[0])*pt:v;
 function resetScene(){if(scene.position.lengthSq()||scene.quaternion.w<0.99999){scene.position.set(0,0,0);scene.quaternion.copy(Q0);scene.updateMatrixWorld();}}
 function plantFrame(s,pt){
-  if(running||!(s.plant!=null||s.lay||s.bridge!=null)){resetScene();return;}
+  tball.visible=!running&&!!s.squeezeBall;ground.visible=!running&&!!s.tiptoe;
+  if(running||!(s.plant!=null||s.lay||s.bridge!=null||s.tiptoe)){resetScene();return;}
+  if(s.tiptoe){ // 踮脚：前脚掌踩住地面，脚跟抬起，整个人随之升高
+    const b=defP(BALL,'skin');scene.quaternion.copy(Q0);scene.position.set(0,BALL.y-b.y,BALL.z-b.z);
+    if(s.hop)scene.position.y+=s.hop*0.1*pt*pt;
+    if(s.squeezeBall){const h=defP(CALC_C,'calc');tball.position.set(h.x+.55,h.y+.1,h.z+.05);}
+    ground.position.set(BALL.x+.6,BALL.y-scene.position.y-.01,BALL.z-1.2-scene.position.z);
+    scene.updateMatrixWorld();return;}
   if(s.lay){const l=s.lay;EU.set(lerpP(l.rx||0,pt)*D2R,0,lerpP(l.rz||0,pt)*D2R);scene.quaternion.setFromEuler(EU);
     const pv=new THREE.Vector3(0,HY,HZ);scene.position.copy(pv).sub(pv.clone().applyQuaternion(scene.quaternion));
     if(l.y)scene.position.y+=l.y*0.01;scene.updateMatrixWorld();return;}
@@ -1427,11 +1491,11 @@ requestAnimationFrame(loop);
 (function(){
 const START=new Date(2026,11,9);
 const A1=[['band','热身 12 步×3 来回'],['toe','每侧 5 秒×10'],['clam','带子 15×3'],['thrust','自重 / 轻哑铃 12×4'],['slbridge','12×3（每侧）'],['sideplank','屈膝版 30 秒×3'],['side','15×3']];
-const B1=[['tpiso','左侧 45 秒×5'],['calf','双脚 15×3（左内踝痛时左侧减量）'],['bentcalf','15×3'],['split','自重 10×3'],['rdl','自重 10×3'],['sls','闭眼 30 秒×3'],['evert','轻带 15×3（右侧多 1 组）']];
+const B1=[['tpiso','左侧 45 秒×5'],['scalf','双脚 15×3（左内踝痛时左侧减量）'],['bentcalf','15×3'],['split','自重 10×3'],['rdl','自重 10×3'],['sls','闭眼 30 秒×3'],['evert','轻带 15×3（右侧多 1 组）']];
 const A2=[['band','热身 15 步×3'],['toe','每侧 5 秒×10'],['thrust','加重 10×4'],['slbridge','15×3'],['sideplank','直腿 40 秒×3'],['stepup','哑铃 10×3']];
-const B2=[['tpiso','左内踝还痛就做：45 秒×5'],['split','哑铃 10×3'],['calf','单腿离心 12×3（左内踝痛时左侧减量）'],['bentcalf','抱哑铃 15×3'],['rdl','哑铃 10×3'],['step','15 cm 10×3'],['evert','中等带 15×3'],['tripod','每侧 30 秒×3']];
+const B2=[['tpiso','左内踝还痛就做：45 秒×5'],['split','哑铃 10×3'],['scalf1','每侧 10×3，弱侧多 1 组（左内踝痛时左侧改双脚）'],['calf','单腿离心 10×2（左内踝痛时左侧减量）'],['bentcalf','抱哑铃 15×3'],['ballcalf','内踝下方减轻后 15×3'],['rdl','哑铃 10×3'],['step','15 cm 10×3'],['evert','中等带 15×3'],['tripod','每侧 30 秒×3']];
 const A3=[['band','热身 15 步×3'],['toe','每侧 5 秒×10'],['thrust','再加重 8×4'],['slbridge','髋上放哑铃 15×3'],['sideplank','侧撑抬腿 12×3'],['stepup','加重 8×4']];
-const B3=[['split','加重 8×4'],['calf','手拿哑铃单腿 12×4'],['bentcalf','负重 15×3'],['rdl','加重 8×3'],['step','20 cm 慢 4 秒 12×3'],['evert','加强带 12×4 慢放'],['tripod','闭眼 / 软垫 30 秒×3']];
+const B3=[['split','加重 8×4'],['scalf1','手拿哑铃每侧 12×3'],['calf','手拿哑铃单腿离心 10×3'],['bentcalf','负重 15×3'],['ballcalf','15×3'],['pogo','20 秒×5（跟腱、内踝都不痛时）'],['rdl','加重 8×3'],['step','20 cm 慢 4 秒 12×3'],['evert','加强带 12×4 慢放'],['tripod','闭眼 / 软垫 30 秒×3']];
 const W=[
  {t:'第 1 周 · 重新接线',g:'赛后第 3 天起。不跑步、不下坡；臀的训练直接开始，小腿等不酸了再加量。',days:[
   {y:'E',n:'恢复',it:[['walk','平地 20–30 分钟'],['clam','带子 15×3'],['sls','30 秒×3'],['tfl','每侧 1 分钟'],['toe','每侧 5 秒×10'],['tpiso','左侧 45 秒×5']],note:'左小腿还痛就只走到不加重为止'},
@@ -1439,7 +1503,7 @@ const W=[
   {y:'E',n:'恢复',it:[['walk','平地 40 分钟'],['tfl','每侧 1–2 分钟'],['toe','每侧 5 秒×10'],['tripod','每侧 30 秒×3']]},
   {y:'B',n:'B 单腿 + 小腿',it:B1},
   {y:'A',n:'A 臀力量',it:A1.map(x=>x[0]==='thrust'?['thrust','比上次重一点 12×4']:x)},
-  {y:'B',n:'B 单腿 + 小腿',it:[['tpiso','左侧 45 秒×5'],['calf','双起单落 12×3（左内踝痛时左侧减量）'],['bentcalf','15×3'],['split','自重 10×3'],['step','低台阶 10×2'],['rdl','自重 10×3'],['evert','轻带 15×3（右侧多 1 组）']]},
+  {y:'B',n:'B 单腿 + 小腿',it:[['tpiso','左侧 45 秒×5'],['scalf','双脚 15×3'],['calf','双起单落 10×2（左内踝痛时左侧减量）'],['bentcalf','15×3'],['split','自重 10×3'],['step','低台阶 10×2'],['rdl','自重 10×3'],['evert','轻带 15×3（右侧多 1 组）']]},
   {y:'T',n:'自测 + 快走',it:[['test','四项自测'],['walk','平地 40 分钟']],note:'过关 → 第 2 周开始跑'}]},
  {t:'第 2 周 · 加负重 + 平地跑',g:'所有主要动作开始拿哑铃；恢复平地跑。',days:[
   {y:'A',n:'A 臀力量',it:A2},
