@@ -31,6 +31,22 @@ header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bott
 h1{font-size:clamp(24px,3.2vw,34px);font-weight:900;line-height:1.2;margin:0;letter-spacing:-.01em}
 .sub{color:var(--muted);font-size:14px}
 
+.exnav{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.exnav-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:10px}
+.exnav-head h2{font-size:18px;margin:0}
+.exnav .sm{font-size:12px;color:var(--muted)}
+.exnav .grp{display:grid;grid-template-columns:92px 1fr;gap:6px 12px;padding:8px 0;border-top:1px solid var(--line)}
+.exnav .grp:first-of-type{border-top:0}
+.exnav .gk{font-size:13px;font-weight:700;color:var(--muted);padding-top:6px}
+.exnav .gl{display:flex;flex-wrap:wrap;gap:6px}
+.exnav button{font:inherit;font-size:14px;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.exnav button:hover{border-color:var(--accent)}
+.exnav button[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.exnav button[aria-current="true"] i{background:var(--surface);color:var(--accent)}
+.exnav i,.exnav .mv,.exnav .hd{font-style:normal;font-size:11px;padding:0 5px;border-radius:4px;line-height:17px}
+.exnav .mv,.exnav i.mv{background:var(--accent-soft);color:var(--accent)}
+.exnav .hd,.exnav i.hd{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+@media (max-width:600px){.exnav .grp{grid-template-columns:1fr}.exnav .gk{padding-top:0}}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;align-items:start}
 @media (max-width:960px){.stage{grid-template-columns:1fr}}
 .viewer{position:relative;height:min(80vh,760px);min-height:460px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(var(--scene-top),var(--scene-bot));min-width:0}
@@ -264,6 +280,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
       </div>
     </section>
   </div>
+
+  <section class="exnav" id="exnav" aria-label="全部动作">
+    <div class="exnav-head"><h2>全部动作</h2><span class="sm">点一个动作，上面的 3D 就切过去 · <span class="mv">动态</span> 会循环演示整个动作，<span class="hd">静态保持</span> 是保持住不动的动作</span></div>
+    <div id="exnavList"></div>
+  </section>
 
   <p class="foot">解剖模型来自 BodyParts3D，© The Database Center for Life Science，CC BY-SA 2.1 Japan。模型上的颜色表示该动作主要练到的肌肉（示意），模型姿势是近似动作，不是标准示范。训练计划依据你的《髂筋束恢复记录》和 12-06 赛后分析制定，不能代替医生或康复治疗师面诊；出现卡住、打软腿、明显肿热或痛点在关节缝上，请先就医。</p>
 </div>
@@ -528,7 +549,7 @@ const SL=[
    feel:'支撑侧臀部。',
    dose:'第 1 周 12×3（每侧）→ 之后 15×3，可在髋上放哑铃'})},
 
- {id:'band',k:'臀中肌',t:'弹力带侧向走',cam:CAM.front,skin:.2,muscles:'normal',focus:['gmed','gmin'],hl:{gmed:'a'},glow:0,pose:{kR:15,kL:15,hR:12,hL:12},plant:8,
+ {id:'band',k:'臀中肌',t:'弹力带侧向走',cam:CAM.front,skin:.2,muscles:'normal',focus:['gmed','gmin'],hl:{gmed:'a'},glow:0,pose:{kR:15,kL:15,hR:12,hL:12,abd:[0,16]},poseT:1.8,
   heat:{glute:.95,quad:.6,calf:.4},
   labels:[['gmed','臀中肌：一直在撑','act',-170,-30],['kneeIn','膝盖不往里扣','hot',-160,30]],
   body:exB({target:'<b>臀中肌</b>，站立位的骨盆和膝盖控制',
@@ -790,7 +811,15 @@ const SL=[
   <p class="warn"><b>回退条件：</b>膝痛 ≥2/10、下楼梯痛、小腿发飘、第二天仍有残留痛、步态改变。出现任何一条，回到上一周的内容，停跑 48 小时。</p>
   <p><button class="btn ghost" onclick="window.__back&&window.__back()">← 回到日程表</button></p>`}
 ];
-window.__exIdx=Object.fromEntries(SL.map((s,i)=>[s.id,i]));window.__exName=Object.fromEntries(SL.map(s=>[s.id,s.t]));
+window.__exIdx=Object.fromEntries(SL.map((s,i)=>[s.id,i]));
+// ---------- 全部动作导航 ----------
+const isMoving=s=>!!(s.autoRun||s.hop||(s.pose&&Object.values(s.pose).some(Array.isArray)));
+(()=>{const box=document.getElementById('exnavList');if(!box)return;const groups=[];const at={};
+  SL.forEach((s,i)=>{if(!(s.k in at)){at[s.k]=groups.length;groups.push({k:s.k,it:[]});}groups[at[s.k]].it.push(i);});
+  box.innerHTML=groups.map(g=>'<div class="grp"><div class="gk">'+g.k+'</div><div class="gl">'+g.it.map(i=>{const s=SL[i],m=isMoving(s);
+    return '<button type="button" data-i="'+i+'">'+s.t+'<i class="'+(m?'mv':'hd')+'">'+(m?'动态':'静态保持')+'</i></button>';}).join('')+'</div></div>').join('');
+  box.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;go(+b.dataset.i);document.querySelector('.stage').scrollIntoView({behavior:'smooth',block:'start'});});})();
+function markNav(i){document.querySelectorAll('#exnavList button[data-i]').forEach(b=>b.setAttribute('aria-current',String(+b.dataset.i===i)));}window.__exName=Object.fromEntries(SL.map(s=>[s.id,s.t]));
 
 // ---------- 状态与视觉 ----------
 const muted=new THREE.Color(0x9a9a9a);
@@ -893,7 +922,7 @@ function go(i){
   stopPlay();setFlex(s.flex?28:0);
   setHoverKey(null);setLook(s);buildLabels(s);flyTo(s,first);
   glowTarget=s.glow==='flex'?null:s.glow;
-  afterGo(s);
+  afterGo(s);markNav(i);
 }
 document.getElementById('prev').addEventListener('click',()=>go(cur-1));
 document.getElementById('next').addEventListener('click',()=>go(cur+1));
